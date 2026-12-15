@@ -15,10 +15,11 @@ COPY --from=build /app/backend/prisma ./prisma
 COPY backend/package.json ./
 COPY backend/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 COPY neo4j/seed /app/neo4j/seed
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+# Windows checkouts may turn the script into CRLF, which breaks the shebang: strip it
+RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh && chmod +x /usr/local/bin/docker-entrypoint.sh
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=5 \
   CMD wget -qO- http://127.0.0.1:3000/api/time >/dev/null || exit 1
-ENTRYPOINT ["docker-entrypoint.sh"]
+ENTRYPOINT ["sh", "/usr/local/bin/docker-entrypoint.sh"]
 CMD ["node", "dist/src/main.js"]
