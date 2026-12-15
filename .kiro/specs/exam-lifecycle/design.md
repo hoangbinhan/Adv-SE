@@ -1,0 +1,54 @@
+# Design Document – Vòng đời đề
+
+## Overview
+Trạng thái được lưu trong `Exam.status` nhưng nguồn sự thật là hàm thuần `nextExamStatus(exam, now)`. Hai nơi gọi nó:
+1. `ExamStatusScheduler` (`@Interval(5000)`): quét đề `SCHEDULED`/`OPEN` có mốc giờ đã qua, cập nhật và tự nộp lượt khi đóng.
+2. `ExamsService.sync(exam)`: mỗi lần đọc đề (vào thi, xem đề) tính lại và ghi nếu khác, nên trễ của job không làm sai hành vi (Req 2.3).
+
+```mermaid
+stateDiagram-v2
+  [*] --> DRAFT
+  DRAFT --> SCHEDULED: publish (openAt > now)
+  DRAFT --> OPEN: publish (openAt <= now hoặc QUIZ không giờ)
+  SCHEDULED --> OPEN: now >= openAt
+  OPEN --> CLOSED: now >= closeAt / đóng sớm
+  CLOSED --> PUBLISHED: công bố kết quả (results-statistics)
+```
+
+## Components and Interfaces
+| Route | Mô tả |
+|---|---|
+| `POST /exams/:id/publish` | kiểm tra `canPublish` → sinh mã → snapshot từ Neo4j → cập nhật trạng thái trong một transaction Postgres |
+| `PATCH /exams/:id` | khi đã xuất bản: `allowedEditsFor(status)` chỉ cho `title`, `closeAt` (lùi) |
+| `GET /exams/:id/close-preview` | `{inProgressCount}` cho hộp xác nhận |
+| `POST /exams/:id/close` | đóng sớm, tự nộp |
+| `POST /exams/:id/duplicate` | tạo Nháp mới |
+| `POST /exams/:id/archive` / `DELETE /exams/:id` | lưu trữ / xóa theo BR-24 |
+
+### Hàm thuần
+- `nextExamStatus({status, type, openAt, closeAt}, now)`: chỉ đi tiến, không bao giờ lùi.
+- `statusAfterPublish(exam, now)`.
+- `canPublish({questionCount, totalPoints, closeAt}, now)` → `{ok, errors}`.
+- `generateExamCode(rng)`: 6 ký tự từ `A-Z0-9`; service thử lại tối đa 10 lần khi trùng (ràng buộc `@unique`).
+- `allowedEditsFor(status)` → `'ALL' | 'TITLE_AND_EXTEND_CLOSE' | 'NONE'`.
+- `canDeleteExam({status, attemptCount})`, `canArchiveExam({status, attemptCount})`.
+
+### Snapshot khi xuất bản
+`QuestionRepository.getMany(ids)` → với mỗi `ExamQuestion` ghi `content, type, options[{id, code, content, isCorrect}], levelId, topicId`. Nếu một câu đã bị xóa khỏi Neo4j → chặn xuất bản với `QUESTION_MISSING`.
+
+### Lùi giờ đóng
+`AttemptsService.recomputeDeadlines(examId)`: với mỗi lượt `IN_PROGRESS`, `deadlineAt = computeDeadline(startedAt, duration, closeAt)`; phát sự kiện Socket.IO `deadline-changed` tới phòng `attempt:<id>`.
+
+## Error Handling
+| Mã | Thông điệp |
+|---|---|
+| `EXAM_EMPTY` | Đề chưa có câu hỏi |
+| `TOTAL_POINTS_NOT_10` | Tổng điểm hiện tại là 9,5. Tổng điểm phải bằng 10. |
+| `EXAM_ALREADY_CLOSED` | Bài thi đã đóng, không thể mở lại |
+| `EDIT_NOT_ALLOWED` | Đề đã xuất bản chỉ cho sửa tiêu đề và lùi giờ đóng |
+| `EXAM_HAS_ATTEMPTS` | Đề đã có người làm, chỉ có thể lưu trữ |
+| `EXAM_STILL_OPEN` | Đóng bài trước khi lưu trữ |
+
+## Testing Strategy
+- Unit: `nextExamStatus` cho mọi cạnh và không đi lùi; `canPublish` với tổng 9,99/10/0 câu; `generateExamCode` đúng định dạng; `allowedEditsFor`.
+- E2E: xuất bản sinh mã; sửa giờ mở sau khi xuất bản → 400; đóng sớm tự nộp lượt đang làm; xóa đề có lượt làm → 409.

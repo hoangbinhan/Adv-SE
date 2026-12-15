@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Chạy test luật nghiệp vụ",
+  "description": "Khi sửa hàm thuần trong backend/src/domain, chạy lại unit test tương ứng và báo luật BR nào bị ảnh hưởng.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["backend/src/domain/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A domain rule file was edited. Run `cd backend && npx jest src/domain` and report which BR-xx tests fail. If a rule's behaviour changed, update the matching acceptance criteria in .kiro/specs and the table in .kiro/steering/business-rules.md."
+  }
+}

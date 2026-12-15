@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Đồng bộ tasks.md",
+  "description": "Khi thêm hoặc sửa controller/service, nhắc agent tick task tương ứng trong .kiro/specs/*/tasks.md.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["backend/src/**/*.service.ts", "backend/src/**/*.controller.ts", "frontend/src/features/**/*.tsx"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Check which task in .kiro/specs/*/tasks.md this change implements. If the task is now complete, mark it [x]. Do not tick tasks that are only partly done."
+  }
+}

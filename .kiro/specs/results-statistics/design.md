@@ -1,0 +1,29 @@
+# Design Document – Công bố, kết quả và thống kê
+
+## Overview
+Mọi quyết định "được thấy gì" tập trung trong một hàm thuần `resultVisibility()`, dùng chung cho API lịch sử, API chi tiết lượt làm và màn hình sau khi nộp, để không có đường nào lộ điểm/đáp án sớm.
+
+## Hàm thuần
+- `resultVisibility({exam: {type, status, showAnswers, showScoreImmediately, maxAttempts}, attempt: {status}, attemptsUsed, now})` → `{showScore, showAnswers}`:
+  - `showScore` = `attempt GRADED` và (`exam.status = PUBLISHED` hoặc (`QUIZ` và `showScoreImmediately`)) (BR-22).
+  - `showAnswers` = `showAnswers` bật và `attempt GRADED` và: `EXAM` → `PUBLISHED`; `QUIZ` → (`attemptsUsed >= maxAttempts` hoặc đề `CLOSED/PUBLISHED`) (BR-22, BR-28).
+- `officialScore(scores[] theo thứ tự lượt, method, step)` → HIGHEST/LATEST/AVERAGE, trung bình làm tròn theo bước (BR-21).
+- `canPublishResults({status, ungradedCount})` (BR-23).
+- `buildStats(officialScores[], perQuestion[])` → `{submitted, avg, max, min, histogram[10], questionCorrectRate[]}`; bin cuối gồm cả 10.
+
+## Components and Interfaces
+| Route | Vai trò | Mô tả |
+|---|---|---|
+| `POST /exams/:id/publish-results` | TEACHER | BR-23 |
+| `GET /me/attempts` | STUDENT | lịch sử, điểm theo `resultVisibility` |
+| `GET /attempts/:id/result` | STUDENT | chi tiết lượt; câu trả lời của mình; đáp án đúng nếu `showAnswers` |
+| `GET /exams/:id/stats` | TEACHER | thống kê; `{empty: true}` → "Chưa có bài nộp" |
+| `GET /exams/:id/attempts` | TEACHER | danh sách lượt (học sinh, lần, nộp lúc, lý do nộp, điểm, rời màn hình) |
+| `GET /exams/:id/attempts/:attemptId` | TEACHER | chi tiết bài làm + nhật ký `AttemptEvent` |
+| `GET /exams/:id/export` | TEACHER | `bang-diem-<mã>.xlsx` (exceljs) |
+
+Không có route xóa `Attempt`/`Answer`; quan hệ Prisma dùng `onDelete: Restrict` (BR-24).
+
+## Testing Strategy
+- Unit: `resultVisibility` đủ nhánh EXAM/QUIZ; `officialScore` 3 cách; `buildStats` rỗng và có dữ liệu; `canPublishResults`.
+- E2E: học sinh không thấy điểm trước công bố; sau công bố thấy; thống kê đúng số liệu; xuất Excel trả file.
