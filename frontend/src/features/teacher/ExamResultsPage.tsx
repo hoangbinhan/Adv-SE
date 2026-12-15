@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Download } from 'lucide-react';
+import { Download, Gauge, Inbox, TrendingDown, TrendingUp, Users } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, download, errorMessage } from '@/api/client';
@@ -7,11 +7,11 @@ import { curriculumLookup, useCurriculum } from '@/api/hooks';
 import type { AttemptRow, ExamDetail, ExamStats, ResultQuestion } from '@/api/types';
 import { ResultPaper } from '@/components/ResultPaper';
 import { Alert } from '@/components/ui/alert';
-import { Badge, StatusBadge } from '@/components/ui/badge';
+import { Badge, LevelBadge, StatusBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ConfirmDialog, Dialog } from '@/components/ui/dialog';
-import { Empty, Spinner } from '@/components/ui/misc';
+import { Empty, Spinner, StatCard } from '@/components/ui/misc';
 import { Table, Td, Th } from '@/components/ui/table';
 import { EVENT_LABEL, formatScore, formatVN, SUBMIT_REASON } from '@/lib/format';
 import { useToast } from '@/lib/toast';
@@ -56,11 +56,11 @@ export function ExamResultsPage() {
   const maxBin = Math.max(1, ...(s?.histogram ?? []));
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
-          <Link to={`/teacher/exams/${id}`} className="text-sm text-blue-700 hover:underline">← Về đề thi</Link>
-          <h1 className="mt-1 flex flex-wrap items-center gap-2 text-xl font-semibold">
+          <Link to={`/teacher/exams/${id}`} className="text-sm text-indigo-700 hover:underline">← Về đề thi</Link>
+          <h1 className="mt-1 flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight">
             Kết quả: {exam.data.title} <StatusBadge status={exam.data.status} />
           </h1>
         </div>
@@ -88,23 +88,14 @@ export function ExamResultsPage() {
       {!s ? (
         <Spinner />
       ) : s.empty ? (
-        <Empty>Chưa có bài nộp nào</Empty>
+        <Empty icon={Inbox} title="Chưa có bài nộp nào">Kết quả sẽ hiện ở đây khi học sinh nộp bài.</Empty>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[
-              ['Số bài nộp', String(s.submitted)],
-              ['Điểm trung bình', formatScore(s.average)],
-              ['Cao nhất', formatScore(s.highest)],
-              ['Thấp nhất', formatScore(s.lowest)],
-            ].map(([k, v]) => (
-              <Card key={k}>
-                <CardContent>
-                  <p className="text-xs text-slate-500">{k}</p>
-                  <p className="text-2xl font-semibold">{v}</p>
-                </CardContent>
-              </Card>
-            ))}
+            <StatCard icon={Users} label="Số bài nộp" value={String(s.submitted)} />
+            <StatCard icon={Gauge} tone="sky" label="Điểm trung bình" value={formatScore(s.average)} />
+            <StatCard icon={TrendingUp} tone="emerald" label="Cao nhất" value={formatScore(s.highest)} />
+            <StatCard icon={TrendingDown} tone="rose" label="Thấp nhất" value={formatScore(s.lowest)} />
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
@@ -114,7 +105,7 @@ export function ExamResultsPage() {
                   {s.histogram.map((n, i) => (
                     <div key={i} className="flex flex-1 flex-col items-center gap-1">
                       <span className="text-xs text-slate-600">{n || ''}</span>
-                      <div className="w-full rounded-t bg-blue-600" style={{ height: `${(n / maxBin) * 120}px` }} />
+                      <div className="w-full rounded-t-md bg-gradient-to-t from-indigo-600 to-violet-500" style={{ height: `${(n / maxBin) * 120}px` }} />
                     </div>
                   ))}
                 </div>
@@ -126,17 +117,19 @@ export function ExamResultsPage() {
             <Card>
               <CardHeader><CardTitle>Tỉ lệ đúng theo câu</CardTitle></CardHeader>
               <CardContent className="max-h-72 overflow-y-auto">
-                <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col gap-3.5">
                   {s.questions.map((q) => (
                     <li key={q.examQuestionId} className="text-sm">
-                      <div className="flex justify-between gap-2">
-                        <span className="truncate">Câu {q.position}. {q.content}</span>
-                        <span className="shrink-0 text-slate-600">{String(q.rate).replace('.', ',')}%</span>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex min-w-0 items-center gap-2">
+                          {q.levelId && <LevelBadge levelId={q.levelId} name={lk.levels.get(q.levelId)} />}
+                          <span className="truncate">Câu {q.position}. {q.content}</span>
+                        </span>
+                        <span className="shrink-0 font-medium text-slate-700">{String(q.rate).replace('.', ',')}%</span>
                       </div>
-                      <div className="mt-1 h-2 rounded bg-slate-100">
-                        <div className={q.rate < 30 ? 'h-2 rounded bg-red-500' : 'h-2 rounded bg-green-600'} style={{ width: `${q.rate}%` }} />
+                      <div className="mt-1.5 h-2 rounded-full bg-slate-100">
+                        <div className={q.rate < 30 ? 'h-2 rounded-full bg-rose-500' : 'h-2 rounded-full bg-emerald-500'} style={{ width: `${q.rate}%` }} />
                       </div>
-                      {q.levelId && <span className="text-xs text-slate-500">{lk.levels.get(q.levelId) ?? q.levelId}</span>}
                     </li>
                   ))}
                 </ul>

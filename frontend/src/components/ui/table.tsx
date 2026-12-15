@@ -7,8 +7,8 @@ export const Table = ({ className, ...p }: HTMLAttributes<HTMLTableElement>) => 
   </div>
 );
 export const Th = ({ className, ...p }: ThHTMLAttributes<HTMLTableCellElement>) => (
-  <th className={cn('border-b border-slate-200 bg-slate-50 px-3 py-2 text-left font-medium whitespace-nowrap text-slate-600', className)} {...p} />
+  <th className={cn('border-b border-slate-200 bg-slate-50/80 px-3 py-2.5 text-left text-xs font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase', className)} {...p} />
 );
 export const Td = ({ className, ...p }: TdHTMLAttributes<HTMLTableCellElement>) => (
-  <td className={cn('border-b border-slate-100 px-3 py-2 align-top', className)} {...p} />
+  <td className={cn('border-b border-slate-100 px-3 py-2.5 align-top', className)} {...p} />
 );

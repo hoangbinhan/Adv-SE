@@ -32,8 +32,8 @@ export function RegisterPage() {
   };
 
   return (
-    <AuthShell title="Đăng ký học sinh">
-      <form className="flex flex-col gap-3" onSubmit={submit}>
+    <AuthShell title="Đăng ký học sinh" subtitle="Tạo tài khoản để vào thi bằng mã đề giáo viên gửi.">
+      <form className="flex flex-col gap-4" onSubmit={submit}>
         {error && <Alert kind="error">{error}</Alert>}
         <Field label="Họ và tên">
           <Input autoFocus value={form.fullName} onChange={set('fullName')} required maxLength={100} />
@@ -47,12 +47,12 @@ export function RegisterPage() {
         <Field label="Nhập lại mật khẩu">
           <Input type="password" autoComplete="new-password" value={form.confirm} onChange={set('confirm')} required />
         </Field>
-        <Button type="submit" loading={loading}>
+        <Button type="submit" size="lg" loading={loading}>
           Tạo tài khoản
         </Button>
         <p className="text-center text-sm text-slate-600">
           Đã có tài khoản?{' '}
-          <Link to="/login" className="font-medium text-blue-700 hover:underline">
+          <Link to="/login" className="font-medium text-indigo-700 hover:underline">
             Đăng nhập
           </Link>
         </p>

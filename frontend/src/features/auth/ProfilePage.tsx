@@ -49,7 +49,7 @@ export function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <PageHeader title="Hồ sơ cá nhân" />
+      <PageHeader title="Hồ sơ cá nhân" description="Cập nhật họ tên và đổi mật khẩu." />
       {error && <Alert kind="error" className="mb-4">{error}</Alert>}
       <Card className="mb-4">
         <CardHeader>
