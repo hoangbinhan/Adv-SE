@@ -15,5 +15,5 @@
 - [x] 5. Đảm bảo không có đường xóa lượt làm/câu trả lời (`onDelete: Restrict`)
   - _Requirements: 3.5_
 
-- [ ] 6. Giao diện: `MyResultsPage`, `AttemptResultPage`, `ExamResultsPage` (thẻ số liệu, biểu đồ phổ điểm, tỉ lệ đúng từng câu, bảng bài làm, nút xuất Excel, nút công bố)
+- [x] 6. Giao diện: `MyResultsPage`, `AttemptResultPage`, `ExamResultsPage` (thẻ số liệu, biểu đồ phổ điểm, tỉ lệ đúng từng câu, bảng bài làm, nút xuất Excel, nút công bố)
   - _Requirements: 1.1, 2.3, 3.1, 3.3, 3.4_

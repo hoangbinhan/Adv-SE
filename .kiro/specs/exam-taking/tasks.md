@@ -25,12 +25,12 @@
 - [x] 5. Realtime: `AttemptsGateway` (phòng theo lượt, `time`, `locked`, `deadline-changed`, `submitted`)
   - _Requirements: 3.2, 3.3, 4.4_
 
-- [ ] 6. Frontend
-- [ ] 6.1 `JoinPage` nhập mã, trang thông tin đề và nút Bắt đầu/Tiếp tục
+- [x] 6. Frontend
+- [x] 6.1 `JoinPage` nhập mã, trang thông tin đề và nút Bắt đầu/Tiếp tục
   - _Requirements: 1.1–1.7_
-- [ ] 6.2 `useServerClock`, `answer-queue` có localStorage và gửi lại
+- [x] 6.2 `ServerClock` + `useNow` (lib/server-clock.ts), `answer-queue` có localStorage và gửi lại
   - _Requirements: 3.3, 4.1, 4.2_
-- [ ] 6.3 `TakeExamPage`: câu hỏi, bảng số câu, đánh dấu, đồng hồ, banner mất kết nối, màn hình khóa thiết bị, chống gian lận
+- [x] 6.3 `TakeExamPage`: câu hỏi, bảng số câu, đánh dấu, đồng hồ, banner mất kết nối, màn hình khóa thiết bị, chống gian lận
   - _Requirements: 2.1, 2.2, 4.4, 5.1_
 
 - [x] 7. E2E cho vào thi, tiếp tục lượt, khóa thiết bị, lưu trễ

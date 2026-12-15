@@ -28,7 +28,7 @@
 - [x] 5. Nhập Excel: file mẫu, đọc từng dòng, báo dòng lỗi
   - _Requirements: 3.1, 3.2_
 
-- [ ] 6. Giao diện `QuestionBankPage` (lọc theo cây, tìm kiếm, phân trang), `QuestionFormDialog`, `ImportDialog`
+- [x] 6. Giao diện `QuestionBankPage` (lọc theo cây, tìm kiếm, phân trang), `QuestionFormDialog`, `ImportDialog`
   - _Requirements: 1.1, 2.1, 3.1_
 
 - [x] 7. E2E cho quyền sở hữu và BR-04

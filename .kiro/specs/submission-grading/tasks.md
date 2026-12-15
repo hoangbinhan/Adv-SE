@@ -12,7 +12,7 @@
 - [x] 4. Tự nộp khi khóa tài khoản (gọi từ `UsersService`)
   - _Requirements: 2.4_
 
-- [ ] 5. Frontend: hộp xác nhận nộp có số câu chưa làm, xả hàng đợi trước khi nộp, màn hình "Đã nộp bài"
+- [x] 5. Frontend: hộp xác nhận nộp có số câu chưa làm, xả hàng đợi trước khi nộp, màn hình "Đã nộp bài"
   - _Requirements: 1.1, 1.2_
 
 - [x] 6. E2E nộp tay, nộp lặp, tự nộp quá hạn, khóa tài khoản
