@@ -26,5 +26,5 @@
 - [x] 6. Nhân bản, lưu trữ, xóa theo BR-24
   - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-- [ ] 7. Giao diện: thanh hành động theo trạng thái trên `ExamEditorPage`, hộp xác nhận đóng sớm, hiển thị mã vào thi để sao chép, huy hiệu trạng thái
+- [x] 7. Giao diện: thanh hành động theo trạng thái trên `ExamEditorPage`, hộp xác nhận đóng sớm, hiển thị mã vào thi để sao chép, huy hiệu trạng thái
   - _Requirements: 1.2, 4.1, 5.1_

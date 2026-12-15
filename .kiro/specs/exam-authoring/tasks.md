@@ -23,5 +23,5 @@
 - [x] 3.5 Xem trước dạng học sinh, không lộ đáp án
   - _Requirements: 4.1_
 
-- [ ] 4. Giao diện `ExamEditorPage`: form cài đặt (ẩn/khóa trường theo BR-11), bảng câu hỏi có điểm, `QuestionPickerDialog`, `RandomPickDialog`, nút "Chia đều 10 điểm", trang xem trước
+- [x] 4. Giao diện `ExamEditorPage`: form cài đặt (ẩn/khóa trường theo BR-11), bảng câu hỏi có điểm, `QuestionPickerDialog`, `RandomPickDialog`, nút "Chia đều 10 điểm", trang xem trước
   - _Requirements: 1.1, 2.1, 2.2, 3.2, 4.1_

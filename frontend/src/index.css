@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --color-primary: #1d4ed8;
+  --color-primary-foreground: #ffffff;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}

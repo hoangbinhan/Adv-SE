@@ -22,7 +22,7 @@
 - [x] 4. Hồ sơ cá nhân: đổi họ tên, đổi mật khẩu có xác nhận mật khẩu cũ
   - _Requirements: 4.1_
 
-- [ ] 5. Giao diện
+- [x] 5. Giao diện
   - `LoginPage`, `RegisterPage`, `ProfilePage`, `AdminUsersPage`, `AuthProvider`, `RequireRole`, menu theo vai trò
   - _Requirements: 1.1, 1.3, 2.1, 3.1, 4.1_
 
