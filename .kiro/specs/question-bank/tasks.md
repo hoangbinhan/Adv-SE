@@ -7,6 +7,8 @@
   - _Requirements: 1.4, 1.5, 2.1_
 - [x] 1.3 Script `npm run seed:neo4j` nạp hai file trên, bỏ qua nếu đã có dữ liệu
   - _Requirements: 2.3_
+- [x] 1.4 Sửa chữ dính liền trong dữ liệu gốc ("dữliệu" -> "dữ liệu") bằng `neo4j/tools/fix_glued_words.py` (tách theo âm tiết tiếng Việt), chỗ không chắc ghi ra `neo4j/tools/reports/glued-words-review.md`; CI chạy `--check`
+  - _Requirements: 1.2_
 
 - [x] 2. Hàm thuần `validateQuestion` + unit test
   - _Requirements: 1.2, 1.3_

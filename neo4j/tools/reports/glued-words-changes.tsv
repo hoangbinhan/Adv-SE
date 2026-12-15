@@ -1,0 +1,604 @@
+line	label	property	before	after
+336	Question	noi_dung	Khoa học dữliệu (Data Science) là lĩnh vực liên ngành sửdụng các phương pháp, quy trình, thuật toán và hệthống khoa học đểlàm gì?	Khoa học dữ liệu (Data Science) là lĩnh vực liên ngành sử dụng các phương pháp, quy trình, thuật toán và hệ thống khoa học để làm gì?
+337	Question	noi_dung	Trong quy trình Khoa học dữliệu, bước nào thường chiếm nhiều thời gian nhất và đóng vai trò quyết định đến chất lượng mô hình?	Trong quy trình Khoa học dữ liệu, bước nào thường chiếm nhiều thời gian nhất và đóng vai trò quyết định đến chất lượng mô hình?
+338	Question	noi_dung	Đặc trưng '5Vs' của Dữliệu lớn (Big Data) bao gồm những yếu tốnào?	Đặc trưng '5Vs' của Dữ liệu lớn (Big Data) bao gồm những yếu tố nào?
+339	Question	noi_dung	Đặc trưng 'Velocity' trong Dữliệu lớn thểhiện điều gì?	Đặc trưng 'Velocity' trong Dữ liệu lớn thể hiện điều gì?
+340	Question	noi_dung	Đặc trưng 'Variety' trong Dữliệu lớn cập nhật khía cạnh nào?	Đặc trưng 'Variety' trong Dữ liệu lớn cập nhật khía cạnh nào?
+341	Question	noi_dung	Dữliệu nào sau đây được xếp vào loại dữliệu có cấu trúc (Structured Data)?	Dữ liệu nào sau đây được xếp vào loại dữ liệu có cấu trúc (Structured Data)?
+342	Question	noi_dung	Dữliệu phi cấu trúc (Unstructured Data) chiếm phần lớn dữliệu hiện nay, ví dụtiêu biểu là gì?	Dữ liệu phi cấu trúc (Unstructured Data) chiếm phần lớn dữ liệu hiện nay, ví dụ tiêu biểu là gì?
+343	Question	noi_dung	Giai đoạn 'Làm sạch dữliệu' (Data Cleaning) bao gồm công việc nào sau đây?	Giai đoạn 'Làm sạch dữ liệu' (Data Cleaning) bao gồm công việc nào sau đây?
+344	Question	noi_dung	Trực quan hóa dữliệu (Data Visualization) nhằm mục đích chính là gì?	Trực quan hóa dữ liệu (Data Visualization) nhằm mục đích chính là gì?
+345	Question	noi_dung	Biểu đồnào thích hợp nhất đểhiển thịxu hướng thay đổi của một biến sốtheo thời gian?	Biểu đồ nào thích hợp nhất để hiển thị xu hướng thay đổi của một biến số theo thời gian?
+346	Question	noi_dung	Biểu đồphân tán (Scatter Plot) thường được sửdụng đểlàm gì trong phân tích dữliệu?	Biểu đồ phân tán (Scatter Plot) thường được sử dụng để làm gì trong phân tích dữ liệu?
+347	Question	noi_dung	Nguồn dữliệu nào sau đây được gọi là dữliệu thứcấp (Secondary Data)?	Nguồn dữ liệu nào sau đây được gọi là dữ liệu thứ cấp (Secondary Data)?
+348	Question	noi_dung	Thuật ngữ'Data Mining' (Khai phá dữliệu) có nghĩa là gì?	Thuật ngữ'Data Mining' (Khai phá dữ liệu) có nghĩa là gì?
+349	Question	noi_dung	Định dạng tệp nào phổbiến nhất được sửdụng đểtrao đổi dữliệu bảng đơn giản giữa các hệthống phân tích?	Định dạng tệp nào phổ biến nhất được sử dụng để trao đổi dữ liệu bảng đơn giản giữa các hệ thống phân tích?
+350	Question	noi_dung	Công cụ/Thư viện mã nguồn mởnào trong ngôn ngữPython được dùng phổbiến nhất cho thao tác xửlý và phân tích dữliệu bảng?	Công cụ/Thư viện mã nguồn mở nào trong ngôn ngữ Python được dùng phổ biến nhất cho thao tác xử lý và phân tích dữ liệu bảng?
+351	Question	noi_dung	Học máy (Machine Learning) là một nhánh của Trí tuệnhân tạo (AI) tập trung vào việc gì?	Học máy (Machine Learning) là một nhánh của Trí tuệ nhân tạo (AI) tập trung vào việc gì?
+354	Question	noi_dung	Bài toán Phân loại (Classification) trong Học có giám sát có nhiệm vụgì?	Bài toán Phân loại (Classification) trong Học có giám sát có nhiệm vụ gì?
+358	Question	noi_dung	Học tăng cường (Reinforcement Learning) dựa trên cơ chếhoạt động nào?	Học tăng cường (Reinforcement Learning) dựa trên cơ chế hoạt động nào?
+359	Question	noi_dung	Ứng dụng nào sau đây sửdụng thuật toán Phân loại (Classification)?	Ứng dụng nào sau đây sử dụng thuật toán Phân loại (Classification)?
+365	Question	noi_dung	Đểđánh giá hiệu quảcủa mô hình Học máy một cách khách quan, tập dữliệu ban đầu thường được chia thành 2 tập chính là gì?	Để đánh giá hiệu quả của mô hình Học máy một cách khách quan, tập dữ liệu ban đầu thường được chia thành 2 tập chính là gì?
+366	Question	noi_dung	Tập dữliệu huấn luyện (Training set) có vai trò gì?	Tập dữ liệu huấn luyện (Training set) có vai trò gì?
+367	Question	noi_dung	Độchính xác (Accuracy) của mô hình phân loại được tính bằng công thức nào?	Độ chính xác (Accuracy) của mô hình phân loại được tính bằng công thức nào?
+368	Question	noi_dung	Thư viện học máy nổi tiếng nào trong ngôn ngữPython cung cấp sẵn hầu hết các thuật toán học máy kinh điển (KNN, Decision Tree, Linear Regression, K-Means...)?	Thư viện học máy nổi tiếng nào trong ngôn ngữ Python cung cấp sẵn hầu hết các thuật toán học máy kinh điển (KNN, Decision Tree, Linear Regression, K-Means...)?
+370	Question	noi_dung	Hệthống gợi ý (Recommendation System) của Netflix hay Youtube sửdụng công nghệnào đểđềxuất phim/video tiếp theo cho người dùng?	Hệ thống gợi ý (Recommendation System) của Netflix hay Youtube sử dụng công nghệ nào để đề xuất phim/video tiếp theo cho người dùng?
+372	Question	noi_dung	Công nghệnhận dạng khuôn mặt trên điện thoại thông minh (FaceID) ứng dụng loại học máy/học sâu nào chủyếu?	Công nghệ nhận dạng khuôn mặt trên điện thoại thông minh (FaceID) ứng dụng loại học máy/học sâu nào chủ yếu?
+373	Question	noi_dung	Ứng dụng ChatGPT hoặc các mô hình ngôn ngữlớn (LLM) thuộc lĩnh vực nào của Trí tuệnhân tạo?	Ứng dụng ChatGPT hoặc các mô hình ngôn ngữ lớn (LLM) thuộc lĩnh vực nào của Trí tuệ nhân tạo?
+374	Question	noi_dung	Định kiến dữliệu (Data Bias) trong học máy xảy ra do nguyên nhân chính nào?	Định kiến dữ liệu (Data Bias) trong học máy xảy ra do nguyên nhân chính nào?
+375	Question	noi_dung	Hậu quảcủa việc mô hình tuyển dụng AI bịđịnh kiến dữliệu (Data Bias) là gì?	Hậu quả của việc mô hình tuyển dụng AI bị định kiến dữ liệu (Data Bias) là gì?
+376	Question	noi_dung	Quyền riêng tư dữliệu (Data Privacy) đòi hỏi điều gì khi triển khai các dựán Khoa học dữliệu?	Quyền riêng tư dữ liệu (Data Privacy) đòi hỏi điều gì khi triển khai các dự án Khoa học dữ liệu?
+377	Question	noi_dung	Quy trình xây dựng một mô hình Học máy hoàn chỉnh gồm các bước theo thứtựhợp lý nào?	Quy trình xây dựng một mô hình Học máy hoàn chỉnh gồm các bước theo thứ tự hợp lý nào?
+378	Question	noi_dung	Hiện tượng 'Data Drift' (Trôi dữliệu) trong quá trình triển khai mô hình học máy thực tếcó nghĩa là gì?	Hiện tượng 'Data Drift' (Trôi dữ liệu) trong quá trình triển khai mô hình học máy thực tế có nghĩa là gì?
+380	Question	noi_dung	Trong bài toán lọc thư rác, nếu thư quan trọng của bạn bịmô hình xếp nhầm vào thư rác (Spam), đây là loại lỗi gì?	Trong bài toán lọc thư rác, nếu thư quan trọng của bạn bị mô hình xếp nhầm vào thư rác (Spam), đây là loại lỗi gì?
+381	Question	noi_dung	Khái niệm 'Generative AI' (AI tạo sinh) đềcập đến các mô hình có khảnăng gì?	Khái niệm 'Generative AI' (AI tạo sinh) đề cập đến các mô hình có khả năng gì?
+382	Question	noi_dung	Vai trò của 'Kỹsư dữliệu' (Data Engineer) trong một dựán Khoa học dữliệu là gì?	Vai trò của 'Kỹ sư dữ liệu' (Data Engineer) trong một dự án Khoa học dữ liệu là gì?
+383	Question	noi_dung	Lý do chính khiến Dữliệu được coi là 'Nhiên liệu mới' (New Oil) của nền kinh tếsốlà gì?	Lý do chính khiến Dữ liệu được coi là 'Nhiên liệu mới' (New Oil) của nền kinh tế số là gì?
+384	Question	noi_dung	Yếu tốnào quan trọng nhất đảm bảo một dựán Học máy thành công?	Yếu tố nào quan trọng nhất đảm bảo một dự án Học máy thành công?
+385	Question	noi_dung	Mục tiêu cuối cùng của việc ứng dụng Học máy và Khoa học dữliệu trong giáo dục và đời sống là gì?	Mục tiêu cuối cùng của việc ứng dụng Học máy và Khoa học dữ liệu trong giáo dục và đời sống là gì?
+386	Question	noi_dung	Thiết bịmạng nào có chức năng khuếch đại tín hiệu và phát tán tín hiệu tới tất cảcác cổng còn lại, dễgây ra hiện tượng xung đột (collision)?	Thiết bị mạng nào có chức năng khuếch đại tín hiệu và phát tán tín hiệu tới tất cả các cổng còn lại, dễ gây ra hiện tượng xung đột (collision)?
+388	Question	noi_dung	Thiết bịWireless Access Point (WAP) đóng vai trò gì trong hệthống mạng cục bộ?	Thiết bị Wireless Access Point (WAP) đóng vai trò gì trong hệ thống mạng cục bộ?
+389	Question	noi_dung	Chức năng chính của thiết bịModem là gì?	Chức năng chính của thiết bị Modem là gì?
+391	Question	noi_dung	Địa chỉMAC (Media Access Control Address) có đặc điểm nào sau đây?	Địa chỉ MAC (Media Access Control Address) có đặc điểm nào sau đây?
+393	Question	noi_dung	Bộgiao thức đóng vai trò làm nền tảng hoạt động cho toàn bộmạng Internet toàn cầu là gì?	Bộ giao thức đóng vai trò làm nền tảng hoạt động cho toàn bộ mạng Internet toàn cầu là gì?
+394	Question	noi_dung	Địa chỉIPv4 chuẩn có độdài bao nhiêu bit và byte?	Địa chỉ IPv4 chuẩn có độ dài bao nhiêu bit và byte?
+395	Question	noi_dung	Vai trò cốt lõi của giao thức IP trong bộgiao thức TCP/IP là gì?	Vai trò cốt lõi của giao thức IP trong bộ giao thức TCP/IP là gì?
+396	Question	noi_dung	Giao thức TCP đảm bảo quá trình truyền dữliệu đạt được tiêu chí nào?	Giao thức TCP đảm bảo quá trình truyền dữ liệu đạt được tiêu chí nào?
+397	Question	noi_dung	Dịch vụphân giải tên miền DNS (Domain Name System) giúp người dùng điều gì?	Dịch vụ phân giải tên miền DNS (Domain Name System) giúp người dùng điều gì?
+398	Question	noi_dung	Đểchuẩn bịmôi trường chia sẻtệp và máy in trong mạng LAN trên hệđiều hành Windows, thao tác nào cần thực hiện?	Để chuẩn bị môi trường chia sẻ tệp và máy in trong mạng LAN trên hệ điều hành Windows, thao tác nào cần thực hiện?
+399	Question	noi_dung	Khi phân quyền chia sẻthư mục trên Windows, quyền Read (Permission Level: Read) cho phép người truy cập làm gì?	Khi phân quyền chia sẻ thư mục trên Windows, quyền Read (Permission Level: Read) cho phép người truy cập làm gì?
+400	Question	noi_dung	Máy chủdịch vụin (Print Server) trong mạng cục bộcó vai trò chính là gì?	Máy chủ dịch vụ in (Print Server) trong mạng cục bộ có vai trò chính là gì?
+402	Question	noi_dung	Trên thiết bịRouter, cổng WAN (Wide Area Network) dùng đểlàm gì?	Trên thiết bị Router, cổng WAN (Wide Area Network) dùng để làm gì?
+403	Question	noi_dung	Thiết bịbộlặp (Repeater) được sửdụng trong mạng LAN nhằm mục đích gì?	Thiết bị bộ lặp (Repeater) được sử dụng trong mạng LAN nhằm mục đích gì?
+404	Question	noi_dung	Cáp mạng đôi xoắn UTP có khoảng cách truyền dẫn dữliệu hiệu quảtối đa là bao nhiêu?	Cáp mạng đôi xoắn UTP có khoảng cách truyền dẫn dữ liệu hiệu quả tối đa là bao nhiêu?
+405	Question	noi_dung	Nguyên lý hoạt động cơ bản của cáp quang trong truyền dẫn dữliệu là gì?	Nguyên lý hoạt động cơ bản của cáp quang trong truyền dẫn dữ liệu là gì?
+407	Question	noi_dung	Công nghệkết nối không dây Bluetooth thích hợp nhất với phạm vi và mục đích nào?	Công nghệ kết nối không dây Bluetooth thích hợp nhất với phạm vi và mục đích nào?
+408	Question	noi_dung	Chuẩn mạng Wi-Fi 802.11ac hoạt động ởdải tần 5 GHz có thểđạt tốc độtối đa khoảng bao nhiêu?	Chuẩn mạng Wi-Fi 802.11ac hoạt động ở dải tần 5 GHz có thể đạt tốc độ tối đa khoảng bao nhiêu?
+409	Question	noi_dung	Trong quy trình thiết kếmạng máy tính cho một tổchức, bước đầu tiên cần thực hiện là gì?	Trong quy trình thiết kế mạng máy tính cho một tổ chức, bước đầu tiên cần thực hiện là gì?
+410	Question	noi_dung	Cấu trúc mạng hình sao (Star topology) phổbiến hiện nay kết nối các máy tính đầu cuối vào thiết bịtrung tâm nào?	Cấu trúc mạng hình sao (Star topology) phổ biến hiện nay kết nối các máy tính đầu cuối vào thiết bị trung tâm nào?
+411	Question	noi_dung	Quy tắc \"5-4-3\" trong thiết kếmạng mởrộng bằng Repeater quy định điều gì?	Quy tắc \"5-4-3\" trong thiết kế mạng mở rộng bằng Repeater quy định điều gì?
+413	Question	noi_dung	Việc sửdụng Switch thay cho Hub giúp chia nhỏmiền xung đột như thếnào?	Việc sử dụng Switch thay cho Hub giúp chia nhỏ miền xung đột như thế nào?
+414	Question	noi_dung	Trong mạng cục bộEthernet, dữliệu được đóng gói vào các khung (frame) và gửi tới đích dựa vào địa chỉnào?	Trong mạng cục bộ Ethernet, dữ liệu được đóng gói vào các khung (frame) và gửi tới đích dựa vào địa chỉ nào?
+416	Question	noi_dung	Dịch vụDHCP (Dynamic Host Configuration Protocol) trong mạng máy tính đảm nhận chức năng gì?	Dịch vụ DHCP (Dynamic Host Configuration Protocol) trong mạng máy tính đảm nhận chức năng gì?
+417	Question	noi_dung	Tường lửa (Firewall) tích hợp sẵn trên hệđiều hành Windows đóng vai trò gì?	Tường lửa (Firewall) tích hợp sẵn trên hệ điều hành Windows đóng vai trò gì?
+418	Question	noi_dung	Đểkết nối một máy tính đểbàn (PC) không có sẵn Wi-Fi vào mạng không dây, ta cần trang bị thêm linh kiện nào?	Để kết nối một máy tính để bàn (PC) không có sẵn Wi-Fi vào mạng không dây, ta cần trang bị thêm linh kiện nào?
+419	Question	noi_dung	Loại Modem nào sửdụng thẻSIM di động đểtruy cập Internet và phát lại Wi-Fi?	Loại Modem nào sử dụng thẻ SIM di động để truy cập Internet và phát lại Wi-Fi?
+420	Question	noi_dung	Trong bảng định tuyến (Routing Table) của Router, nếu địa chỉIP đích của gói tin không khớp với bất kỳdòng nào, Router sẽxửlý ra sao?	Trong bảng định tuyến (Routing Table) của Router, nếu địa chỉ IP đích của gói tin không khớp với bất kỳ dòng nào, Router sẽ xử lý ra sao?
+421	Question	noi_dung	Thuật ngữ\"Modem\" được ghép từhai từtiếng Anh nào mô tảchức năng của nó?	Thuật ngữ\"Modem\" được ghép từ hai từ tiếng Anh nào mô tả chức năng của nó?
+423	Question	noi_dung	Mạng thông tin di động toàn cầu (GSM/3G/4G/5G) chuyển tiếp tín hiệu giữa các thiết bịdi động thông qua hệthống nào?	Mạng thông tin di động toàn cầu (GSM/3G/4G/5G) chuyển tiếp tín hiệu giữa các thiết bị di động thông qua hệ thống nào?
+424	Question	noi_dung	Công nghệkết nối không dây NFC (Near Field Communication) có đặc điểm nào sau đây?	Công nghệ kết nối không dây NFC (Near Field Communication) có đặc điểm nào sau đây?
+425	Question	noi_dung	Mô hình quản lý mạng Workgroup (nhóm làm việc) khác với mô hình Domain (miền) ởđiểm mấu chốt nào?	Mô hình quản lý mạng Workgroup (nhóm làm việc) khác với mô hình Domain (miền) ở điểm mấu chốt nào?
+427	Question	noi_dung	Khi chia sẻmột thư mục trên Windows và chọn nhóm người dùng \"Everyone\", điều này có nghĩa là gì?	Khi chia sẻ một thư mục trên Windows và chọn nhóm người dùng \"Everyone\", điều này có nghĩa là gì?
+428	Question	noi_dung	Địa chỉIP nào sau đây thuộc cấu trúc IPv4 hợp lệ?	Địa chỉ IP nào sau đây thuộc cấu trúc IPv4 hợp lệ?
+429	Question	noi_dung	Đơn vịđo tốc độtruyền dữliệu phổbiến trên đường truyền mạng là gì?	Đơn vị đo tốc độ truyền dữ liệu phổ biến trên đường truyền mạng là gì?
+430	Question	noi_dung	Bộthu phát Wi-Fi hỗtrợ\"băng tần kép\" (Dual-band) đồng thời phát sóng ởhai dải tần sốnào?	Bộ thu phát Wi-Fi hỗ trợ\"băng tần kép\" (Dual-band) đồng thời phát sóng ở hai dải tần số nào?
+431	Question	noi_dung	Cấu trúc mạng dạng tuyến (Bus topology) trong lịch sửthường sửdụng loại cáp truyền dẫn nào?	Cấu trúc mạng dạng tuyến (Bus topology) trong lịch sử thường sử dụng loại cáp truyền dẫn nào?
+433	Question	noi_dung	Trong mạng LAN, nếu xảy ra hiện tượng hai máy tính bịtrùng địa chỉIP (IP conflict) thì hậu quảlà gì?	Trong mạng LAN, nếu xảy ra hiện tượng hai máy tính bị trùng địa chỉ IP (IP conflict) thì hậu quả là gì?
+434	Question	noi_dung	Giao thức HTTP/HTTPS thuộc tầng ứng dụng được dùng chủyếu cho dịch vụnào trên Internet?	Giao thức HTTP/HTTPS thuộc tầng ứng dụng được dùng chủ yếu cho dịch vụ nào trên Internet?
+435	Question	noi_dung	Lợi ích lớn nhất của việc phân đoạn mạng (Network Segmentation) trong thiết kếmạng là gì?	Lợi ích lớn nhất của việc phân đoạn mạng (Network Segmentation) trong thiết kế mạng là gì?
+436	Question	noi_dung	Ngôn ngữHTML là viết tắt của cụm từnào sau đây?	Ngôn ngữ HTML là viết tắt của cụm từ nào sau đây?
+437	Question	noi_dung	Thẻnào sau đây là thẻbắt buộc đóng vai trò là phần tửgốc (root) chứa toàn bộnội dung của trang web?	Thẻ nào sau đây là thẻ bắt buộc đóng vai trò là phần tử gốc (root) chứa toàn bộ nội dung của trang web?
+438	Question	noi_dung	Thẻnào trong tệp HTML được sửdụng đểmô tảthông tin bổsung của trang web như mã hóa kí tự(Unicode UTF-8)?	Thẻ nào trong tệp HTML được sử dụng để mô tả thông tin bổ sung của trang web như mã hóa kí tự(Unicode UTF-8)?
+439	Question	noi_dung	Phát biểu nào sau đây là ĐÚNG vềdòng khai báo <!DOCTYPE html> ởđầu tệp HTML?	Phát biểu nào sau đây là ĐÚNG về dòng khai báo <!DOCTYPE html> ở đầu tệp HTML?
+441	Question	noi_dung	Đểtạo các tiêu đềvăn bản từmức cao đến mức thấp giảm dần trong HTML, ta sửdụng các thẻ nào?	Để tạo các tiêu đề văn bản từ mức cao đến mức thấp giảm dần trong HTML, ta sử dụng các thẻ nào?
+442	Question	noi_dung	Thẻnào sau đây dùng đểnhấn mạnh nội dung văn bản dưới dạng chữin đậm và có ý nghĩa ngữ nghĩa cao trong HTML5?	Thẻ nào sau đây dùng để nhấn mạnh nội dung văn bản dưới dạng chữ in đậm và có ý nghĩa ngữ nghĩa cao trong HTML5?
+443	Question	noi_dung	ThẻHTML nào được sửdụng đểngắt dòng (xuลงdòng) trong đoạn văn bản?	Thẻ HTML nào được sử dụng để ngắt dòng (xuลงdòng) trong đoạn văn bản?
+444	Question	noi_dung	Đểtạo một đường kẻngang phân cách giữa các phần trong trang web, ta sửdụng thẻđơn nào?	Để tạo một đường kẻ ngang phân cách giữa các phần trong trang web, ta sử dụng thẻ đơn nào?
+445	Question	noi_dung	Cú pháp thiết lập thuộc tính style đểđịnh dạng màu chữđỏvà phông chữTahoma cho một đoạn văn <p> nào dưới đây là ĐÚNG?	Cú pháp thiết lập thuộc tính style để định dạng màu chữ đỏ và phông chữ Tahoma cho một đoạn văn <p> nào dưới đây là ĐÚNG?
+446	Question	noi_dung	Thẻnào được sửdụng đểtạo một danh sách có thứtự(được đánh số/chữ) trong HTML?	Thẻ nào được sử dụng để tạo một danh sách có thứ tự(được đánh số/chữ) trong HTML?
+447	Question	noi_dung	Trong thẻ<table>, thẻnào được sửdụng đểtạo một ô tiêu đềcủa bảng (chữin đậm và căn giữa mặc định)?	Trong thẻ<table>, thẻ nào được sử dụng để tạo một ô tiêu đề của bảng (chữ in đậm và căn giữa mặc định)?
+448	Question	noi_dung	Đểgộp 3 cột liên tiếp trên cùng một hàng trong bảng HTML, ta sửdụng thuộc tính nào?	Để gộp 3 cột liên tiếp trên cùng một hàng trong bảng HTML, ta sử dụng thuộc tính nào?
+450	Question	noi_dung	Thẻ<caption> trong bảng HTML phải được đặt ởvịtrí nào?	Thẻ<caption> trong bảng HTML phải được đặt ở vị trí nào?
+451	Question	noi_dung	ThẻHTML nào được sửdụng đểtạo siêu liên kết (hyperlink)?	Thẻ HTML nào được sử dụng để tạo siêu liên kết (hyperlink)?
+452	Question	noi_dung	Thuộc tính bắt buộc nào trong thẻ<a> dùng đểcung cấp địa chỉtrang web hoặc tài liệu được liên kết tới?	Thuộc tính bắt buộc nào trong thẻ<a> dùng để cung cấp địa chỉ trang web hoặc tài liệu được liên kết tới?
+453	Question	noi_dung	Địa chỉđường dẫn nào sau đây là đường dẫn tuyệt đối?	Địa chỉ đường dẫn nào sau đây là đường dẫn tuyệt đối?
+454	Question	noi_dung	Đểtạo liên kết nhảy đến một vịtrí có id=\"section2\" trong cùng một trang web, cú pháp thẻ <a> nào đúng?	Để tạo liên kết nhảy đến một vị trí có id=\"section2\" trong cùng một trang web, cú pháp thẻ <a> nào đúng?
+456	Question	noi_dung	Thẻnào được sửdụng trong HTML5 đểnhúng tệp video vào trang web?	Thẻ nào được sử dụng trong HTML5 để nhúng tệp video vào trang web?
+458	Question	noi_dung	Thẻ<iframe> được sửdụng đểlàm gì trong thiết kếweb?	Thẻ<iframe> được sử dụng để làm gì trong thiết kế web?
+459	Question	noi_dung	Thẻnào bao bọc toàn bộcác phần tửnhập dữliệu của một biểu mẫu web?	Thẻ nào bao bọc toàn bộ các phần tử nhập dữ liệu của một biểu mẫu web?
+461	Question	noi_dung	Đểliên kết nhãn <label> với ô nhập dữliệu <input id=\"username\"> tương ứng, thuộc tính nào của <label> được sửdụng?	Để liên kết nhãn <label> với ô nhập dữ liệu <input id=\"username\"> tương ứng, thuộc tính nào của <label> được sử dụng?
+462	Question	noi_dung	Thẻnào được sửdụng đểtạo danh sách lựa chọn thảxuống (dropdown list) trong biểu mẫu?	Thẻ nào được sử dụng để tạo danh sách lựa chọn thả xuống (dropdown list) trong biểu mẫu?
+463	Question	noi_dung	Cụm từCSS là viết tắt của thuật ngữnào trong thiết kếweb?	Cụm từ CSS là viết tắt của thuật ngữ nào trong thiết kế web?
+465	Question	noi_dung	Cách thiết lập CSS nào được viết trực tiếp bên trong phần tửHTML thông qua thuộc tính style?	Cách thiết lập CSS nào được viết trực tiếp bên trong phần tử HTML thông qua thuộc tính style?
+466	Question	noi_dung	Đểliên kết một tệp CSS ngoài (styles.css) vào trang HTML, câu lệnh nào sau đây đặt trong thẻ <head> là ĐÚNG?	Để liên kết một tệp CSS ngoài (styles.css) vào trang HTML, câu lệnh nào sau đây đặt trong thẻ <head> là ĐÚNG?
+467	Question	noi_dung	Thuộc tính CSS nào được dùng đểthiết lập phông chữcho phần tửvăn bản?	Thuộc tính CSS nào được dùng để thiết lập phông chữ cho phần tử văn bản?
+468	Question	noi_dung	Giá trịnào của thuộc tính text-align giúp căn đều văn bản ởcảhai lềtrái và phải?	Giá trị nào của thuộc tính text-align giúp căn đều văn bản ở cả hai lề trái và phải?
+470	Question	noi_dung	Trong CSS, đơn vịđo cỡchữem được tính theo căn cứnào?	Trong CSS, đơn vị đo cỡ chữ em được tính theo căn cứ nào?
+471	Question	noi_dung	Hệmàu RGB biểu diễn màu sắc bằng tổhợp 3 giá trịmàu cơ bản nào?	Hệ màu RGB biểu diễn màu sắc bằng tổ hợp 3 giá trị màu cơ bản nào?
+472	Question	noi_dung	Trong CSS, thuộc tính nào được sửdụng đểthiết lập màu nền cho một phần tử?	Trong CSS, thuộc tính nào được sử dụng để thiết lập màu nền cho một phần tử?
+474	Question	noi_dung	Bộchọn tổhợp dạng E > F trong CSS áp dụng mẫu định dạng cho các phần tửF thỏa mãn điều kiện nào?	Bộ chọn tổ hợp dạng E > F trong CSS áp dụng mẫu định dạng cho các phần tử F thỏa mãn điều kiện nào?
+475	Question	noi_dung	Phần tửkhối (block-level element) trong HTML có đặc điểm cơ bản nào sau đây?	Phần tử khối (block-level element) trong HTML có đặc điểm cơ bản nào sau đây?
+477	Question	noi_dung	Cú pháp bộchọn lớp (class) trong CSS bắt đầu bằng ký tựđặc biệt nào?	Cú pháp bộ chọn lớp (class) trong CSS bắt đầu bằng ký tự đặc biệt nào?
+478	Question	noi_dung	Đểchuyển đổi một phần tửnội tuyến (inline) như <span> thành phần tửkhối (block), ta dùng khai báo CSS nào?	Để chuyển đổi một phần tử nội tuyến (inline) như <span> thành phần tử khối (block), ta dùng khai báo CSS nào?
+479	Question	noi_dung	Bộchọn lớp giả:hover trong CSS có tác dụng khi nào?	Bộ chọn lớp giả:hover trong CSS có tác dụng khi nào?
+480	Question	noi_dung	Bộchọn phần tửgiảnào được dùng đểđịnh dạng riêng cho dòng đầu tiên của đoạn văn bản?	Bộ chọn phần tử giả nào được dùng để định dạng riêng cho dòng đầu tiên của đoạn văn bản?
+481	Question	noi_dung	Khai báo từkhóa nào trong CSS giúp mẫu định dạng có mức ưu tiên CAO NHẤT, đè lên mọi quy tắc ưu tiên thông thường khác?	Khai báo từ khóa nào trong CSS giúp mẫu định dạng có mức ưu tiên CAO NHẤT, đè lên mọi quy tắc ưu tiên thông thường khác?
+482	Question	noi_dung	Sắp xếp thứtựưu tiên của các loại bộchọn CSS từCAO đến THẤP nào sau đây là ĐÚNG?	Sắp xếp thứ tự ưu tiên của các loại bộ chọn CSS từ CAO đến THẤP nào sau đây là ĐÚNG?
+483	Question	noi_dung	Bốcục chung chuẩn của một trang web thường bao gồm các thành phần cơ bản nào theo thứ tựtừtrên xuống?	Bố cục chung chuẩn của một trang web thường bao gồm các thành phần cơ bản nào theo thứ tự từ trên xuống?
+485	Question	noi_dung	Trong CSS, thuộc tính display: flex; kết hợp với flex-wrap: wrap; thường được sửdụng đểlàm gì?	Trong CSS, thuộc tính display: flex; kết hợp với flex-wrap: wrap; thường được sử dụng để làm gì?
+490	Question	noi_dung	Trí tuệnhân tạo (AI - Artificial Intelligence) là gì?	Trí tuệ nhân tạo (AI - Artificial Intelligence) là gì?
+491	Question	noi_dung	Mục tiêu chính của lĩnh vực nghiên cứu Trí tuệnhân tạo là gì?	Mục tiêu chính của lĩnh vực nghiên cứu Trí tuệ nhân tạo là gì?
+492	Question	noi_dung	Thuật ngữ'Trí tuệnhân tạo' (Artificial Intelligence) chính thức được đềxuất tại sựkiện nào?	Thuật ngữ'Trí tuệ nhân tạo' (Artificial Intelligence) chính thức được đề xuất tại sự kiện nào?
+493	Question	noi_dung	Ai là người được xem là nhà khoa học đã đặt nền móng cho lý thuyết vềAI với bài kiểm tra trí thông minh của máy tính vào năm 1950?	Ai là người được xem là nhà khoa học đã đặt nền móng cho lý thuyết về AI với bài kiểm tra trí thông minh của máy tính vào năm 1950?
+494	Question	noi_dung	Phép thửTuring (Turing Test) được thiết kếnhằm mục đích gì?	Phép thử Turing (Turing Test) được thiết kế nhằm mục đích gì?
+495	Question	noi_dung	Năng lực nào sau đây KHÔNG phải là một đặc trưng cốt lõi của Trí tuệnhân tạo?	Năng lực nào sau đây KHÔNG phải là một đặc trưng cốt lõi của Trí tuệ nhân tạo?
+496	Question	noi_dung	Trí tuệnhân tạo hẹp (Narrow AI hay Weak AI) là gì?	Trí tuệ nhân tạo hẹp (Narrow AI hay Weak AI) là gì?
+497	Question	noi_dung	Hệthống AI nào sau đây là một ví dụđiển hình vềTrí tuệnhân tạo hẹp (Narrow AI)?	Hệ thống AI nào sau đây là một ví dụ điển hình về Trí tuệ nhân tạo hẹp (Narrow AI)?
+498	Question	noi_dung	Trí tuệnhân tạo tổng quát (General AI hay Strong AI) được hiểu là gì?	Trí tuệ nhân tạo tổng quát (General AI hay Strong AI) được hiểu là gì?
+499	Question	noi_dung	Trạng thái hiện tại của công nghệAI trên thếgiới đang ởgiai đoạn nào?	Trạng thái hiện tại của công nghệ AI trên thế giới đang ở giai đoạn nào?
+500	Question	noi_dung	Sựkiện nào năm 1997 đã đánh dấu mốc lịch sửlớn khi AI chiến thắng nhà vô địch cờ vua thếgiới Garry Kasparov?	Sự kiện nào năm 1997 đã đánh dấu mốc lịch sử lớn khi AI chiến thắng nhà vô địch cờ vua thế giới Garry Kasparov?
+501	Question	noi_dung	Sựkiện năm 2016 gây chấn động giới công nghệkhi chương trình AlphaGo của Google DeepMind đánh bại đại kiện tướng cờ围(cờthếgiới nào)?	Sự kiện năm 2016 gây chấn động giới công nghệ khi chương trình AlphaGo của Google DeepMind đánh bại đại kiện tướng cờ围(cờ thế giới nào)?
+502	Question	noi_dung	Tại sao bài toán Cờvây lại khó hơn nhiều so với Cờvua đối với AI trước năm 2016?	Tại sao bài toán Cờ vây lại khó hơn nhiều so với Cờ vua đối với AI trước năm 2016?
+503	Question	noi_dung	Yếu tốthen chốt nào thúc đẩy sựbùng nổcủa AI trong thập kỷvừa qua?	Yếu tố then chốt nào thúc đẩy sự bùng nổ của AI trong thập kỷ vừa qua?
+505	Question	noi_dung	ChatGPT (ra mắt cuối năm 2022 bởi OpenAI) thuộc dòng công nghệAI nào?	ChatGPT (ra mắt cuối năm 2022 bởi OpenAI) thuộc dòng công nghệ AI nào?
+506	Question	noi_dung	Thuật ngữ'Mùa đông AI' (AI Winter) trong lịch sửphát triển AI dùng đểchỉgiai đoạn nào?	Thuật ngữ'Mùa đông AI' (AI Winter) trong lịch sử phát triển AI dùng để chỉ giai đoạn nào?
+507	Question	noi_dung	Học máy (Machine Learning) có quan hệnhư thếnào với Trí tuệnhân tạo (AI)?	Học máy (Machine Learning) có quan hệ như thế nào với Trí tuệ nhân tạo (AI)?
+509	Question	noi_dung	Sắp xếp nào sau đây thểhiện đúng mối quan hệbao hàm giữa AI, Machine Learning (ML) và Deep Learning (DL)?	Sắp xếp nào sau đây thể hiện đúng mối quan hệ bao hàm giữa AI, Machine Learning (ML) và Deep Learning (DL)?
+510	Question	noi_dung	Lĩnh vực Thịgiác máy tính (Computer Vision) ứng dụng AI đểgiải quyết bài toán nào?	Lĩnh vực Thị giác máy tính (Computer Vision) ứng dụng AI để giải quyết bài toán nào?
+511	Question	noi_dung	Ứng dụng nào sau đây dựa trên công nghệThịgiác máy tính (Computer Vision)?	Ứng dụng nào sau đây dựa trên công nghệ Thị giác máy tính (Computer Vision)?
+512	Question	noi_dung	Lĩnh vực Xửlý ngôn ngữtựnhiên (NLP - Natural Language Processing) nghiên cứu vấn đềgì?	Lĩnh vực Xử lý ngôn ngữ tự nhiên (NLP - Natural Language Processing) nghiên cứu vấn đề gì?
+513	Question	noi_dung	Ứng dụng Google Translate (Google Dịch) là ví dụđiển hình của lĩnh vực AI nào?	Ứng dụng Google Translate (Google Dịch) là ví dụ điển hình của lĩnh vực AI nào?
+514	Question	noi_dung	Trợlý ảo như Apple Siri, Google Assistant hay Amazon Alexa tích hợp những công nghệ AI nào?	Trợ lý ảo như Apple Siri, Google Assistant hay Amazon Alexa tích hợp những công nghệ AI nào?
+515	Question	noi_dung	Công nghệxe tựlái (Autonomous Vehicles) kết hợp nhiều kỹthuật AI, trong đó nhiệm vụphát hiện người đi bộvà biển báo giao thông chủyếu nhờvào:	Công nghệ xe tự lái (Autonomous Vehicles) kết hợp nhiều kỹ thuật AI, trong đó nhiệm vụ phát hiện người đi bộ và biển báo giao thông chủ yếu nhờ vào:
+516	Question	noi_dung	Trong y tế, AI hỗtrợcác bác sĩ nhiều nhất ởcông việc nào sau đây?	Trong y tế, AI hỗ trợ các bác sĩ nhiều nhất ở công việc nào sau đây?
+517	Question	noi_dung	Hệthống gợi ý (Recommendation System) trên YouTube, Netflix hay TikTok sửdụng AI đểlàm gì?	Hệ thống gợi ý (Recommendation System) trên YouTube, Netflix hay TikTok sử dụng AI để làm gì?
+518	Question	noi_dung	Trong lĩnh vực tài chính - ngân hàng, AI được ứng dụng hiệu quảtrong việc gì?	Trong lĩnh vực tài chính - ngân hàng, AI được ứng dụng hiệu quả trong việc gì?
+519	Question	noi_dung	Hệchuyên gia (Expert System) là gì?	Hệ chuyên gia (Expert System) là gì?
+520	Question	noi_dung	Khảnăng 'nhận dạng giọng nói' (Speech Recognition) giúp máy tính thực hiện nhiệm vụ gì?	Khả năng 'nhận dạng giọng nói' (Speech Recognition) giúp máy tính thực hiện nhiệm vụ gì?
+521	Question	noi_dung	Nhà thông minh (Smart Home) ứng dụng AI đểlàm gì?	Nhà thông minh (Smart Home) ứng dụng AI để làm gì?
+522	Question	noi_dung	Chatbot chăm sóc khách hàng tựđộng trên các trang thương mại điện tửgiúp doanh nghiệp điều gì?	Chatbot chăm sóc khách hàng tự động trên các trang thương mại điện tử giúp doanh nghiệp điều gì?
+523	Question	noi_dung	Công nghệOCR (Optical Character Recognition - Nhận dạng ký tựquang học) ứng dụng AI để:	Công nghệ OCR (Optical Character Recognition - Nhận dạng ký tự quang học) ứng dụng AI để:
+524	Question	noi_dung	Trong giáo dục, hệthống học tập thích ứng (Adaptive Learning) tích hợp AI có ưu điểm gì?	Trong giáo dục, hệ thống học tập thích ứng (Adaptive Learning) tích hợp AI có ưu điểm gì?
+525	Question	noi_dung	Tác động tích cực lớn nhất của AI đối với nền kinh tếvà sản xuất là gì?	Tác động tích cực lớn nhất của AI đối với nền kinh tế và sản xuất là gì?
+526	Question	noi_dung	Nguy cơ nào vềmặt việc làm do sựphát triển nhanh chóng của AI gây ra?	Nguy cơ nào về mặt việc làm do sự phát triển nhanh chóng của AI gây ra?
+527	Question	noi_dung	Công nghệDeepfake dựa trên AI gây ra rủi ro nguy hiểm nào sau đây?	Công nghệ Deepfake dựa trên AI gây ra rủi ro nguy hiểm nào sau đây?
+529	Question	noi_dung	Vấn đềbản quyền và sởhữu trí tuệliên quan đến AI tạo sinh (Generative AI) nảy sinh từđâu?	Vấn đề bản quyền và sở hữu trí tuệ liên quan đến AI tạo sinh (Generative AI) nảy sinh từ đâu?
+530	Question	noi_dung	Vấn đềquyền riêng tư dữliệu (Data Privacy) bịđe dọa như thếnào trong kỷnguyên AI?	Vấn đề quyền riêng tư dữ liệu (Data Privacy) bị đe dọa như thế nào trong kỷ nguyên AI?
+531	Question	noi_dung	Tại sao tính minh bạch và khảnăng giải thích được (Explainable AI - XAI) lại quan trọng?	Tại sao tính minh bạch và khả năng giải thích được (Explainable AI - XAI) lại quan trọng?
+532	Question	noi_dung	Nguyên tắc nào là một tiêu chuẩn đạo đức quan trọng khi thiết kếvà triển khai các hệ thống AI?	Nguyên tắc nào là một tiêu chuẩn đạo đức quan trọng khi thiết kế và triển khai các hệ thống AI?
+533	Question	noi_dung	Vũ khí tựhành tích hợp AI (Autonomous Weapons) gây ra mối lo ngại gì lớn nhất cho nhân loại?	Vũ khí tự hành tích hợp AI (Autonomous Weapons) gây ra mối lo ngại gì lớn nhất cho nhân loại?
+534	Question	noi_dung	Đểhạn chếrủi ro tin giảdo AI tạo ra, người dùng mạng Internet cần làm gì?	Để hạn chế rủi ro tin giả do AI tạo ra, người dùng mạng Internet cần làm gì?
+535	Question	noi_dung	Học sinh cần chuẩn bịkỹnăng gì đểthích ứng tốt nhất trong kỷnguyên phát triển mạnh mẽcủa AI?	Học sinh cần chuẩn bị kỹ năng gì để thích ứng tốt nhất trong kỷ nguyên phát triển mạnh mẽ của AI?
+536	Question	noi_dung	Khái niệm 'Ảo giác AI' (AI Hallucination) trong các mô hình ngôn ngữlớn chỉhiện tượng gì?	Khái niệm 'Ảo giác AI' (AI Hallucination) trong các mô hình ngôn ngữ lớn chỉ hiện tượng gì?
+537	Question	noi_dung	Trong quản lý và pháp luật, chính phủcác nước đang làm gì đối với công nghệAI?	Trong quản lý và pháp luật, chính phủ các nước đang làm gì đối với công nghệ AI?
+538	Question	noi_dung	Quan điểm đúng đắn nhất vềmối quan hệgiữa Con người và Trí tuệnhân tạo là gì?	Quan điểm đúng đắn nhất về mối quan hệ giữa Con người và Trí tuệ nhân tạo là gì?
+539	Question	noi_dung	Thuật ngữ'Prompt Engineering' (Kỹthuật nhắc) mới xuất hiện gần đây chỉcông việc gì?	Thuật ngữ'Prompt Engineering' (Kỹ thuật nhắc) mới xuất hiện gần đây chỉ công việc gì?
+869	AnswerOption	content	Chỉđểlưu trữdữliệu dung lượng lớn trên đám mây.	Chỉ để lưu trữ dữ liệu dung lượng lớn trên đám mây.
+870	AnswerOption	content	Trích xuất tri thức và hiểu biết sâu sắc từdữliệu có cấu trúc và phi cấu trúc.	Trích xuất tri thức và hiểu biết sâu sắc từ dữ liệu có cấu trúc và phi cấu trúc.
+871	AnswerOption	content	Sửa chữa các sựcốphần cứng máy tính.	Sửa chữa các sự cố phần cứng máy tính.
+875	AnswerOption	content	Thu thập và làm sạch/tiền xửlý dữliệu.	Thu thập và làm sạch/tiền xử lý dữ liệu.
+881	AnswerOption	content	Kích thước khối lượng khổng lồcủa dữliệu.	Kích thước khối lượng khổng lồ của dữ liệu.
+882	AnswerOption	content	Tốc độgia tăng và xửlý dữliệu vô cùng nhanh chóng.	Tốc độ gia tăng và xử lý dữ liệu vô cùng nhanh chóng.
+883	AnswerOption	content	Sựđa dạng vềđịnh dạng dữliệu (văn bản, hình ảnh, video).	Sự đa dạng về định dạng dữ liệu (văn bản, hình ảnh, video).
+884	AnswerOption	content	Độtin cậy và chính xác của dữliệu.	Độ tin cậy và chính xác của dữ liệu.
+885	AnswerOption	content	Sựđa dạng vềcác dạng dữliệu khác nhau (cấu trúc, bán cấu trúc, phi cấu trúc).	Sự đa dạng về các dạng dữ liệu khác nhau (cấu trúc, bán cấu trúc, phi cấu trúc).
+886	AnswerOption	content	Đơn giá chi phí mua bán dữliệu trên thịtrường.	Đơn giá chi phí mua bán dữ liệu trên thị trường.
+887	AnswerOption	content	Tốc độtruyền tải dữliệu qua mạng cáp quang.	Tốc độ truyền tải dữ liệu qua mạng cáp quang.
+888	AnswerOption	content	Mức độbảo mật của cơ sởdữliệu.	Mức độ bảo mật của cơ sở dữ liệu.
+890	AnswerOption	content	Hình ảnh quét từthiết bịy tế.	Hình ảnh quét từ thiết bị y tế.
+891	AnswerOption	content	Bảng dữliệu quản lý học sinh trong CSDL SQL.	Bảng dữ liệu quản lý học sinh trong CSDL SQL.
+895	AnswerOption	content	Cơ sởdữliệu quan hệMySQL.	Cơ sở dữ liệu quan hệ MySQL.
+897	AnswerOption	content	Xóa bỏhoặc xửlý các giá trịkhuyết thiếu (missing values), dữliệu nhiễu và dữliệu trùng lặp.	Xóa bỏ hoặc xử lý các giá trị khuyết thiếu (missing values), dữ liệu nhiễu và dữ liệu trùng lặp.
+898	AnswerOption	content	Thu tiền phí sửdụng dữliệu từngười dùng.	Thu tiền phí sử dụng dữ liệu từ người dùng.
+899	AnswerOption	content	Thiết kếgiao diện người dùng cho ứng dụng web.	Thiết kế giao diện người dùng cho ứng dụng web.
+900	AnswerOption	content	Tăng tốc độvọt cho vi xửlý CPU.	Tăng tốc độ vọt cho vi xử lý CPU.
+901	AnswerOption	content	Mã hóa dữliệu đểbảo mật thông tin.	Mã hóa dữ liệu để bảo mật thông tin.
+902	AnswerOption	content	Chuyển đổi dữliệu phức tạp thành biểu đồ, hình ảnh trực quan giúp dễhiểu và ra quyết định.	Chuyển đổi dữ liệu phức tạp thành biểu đồ, hình ảnh trực quan giúp dễ hiểu và ra quyết định.
+904	AnswerOption	content	Chuyển dữliệu văn bản thành giọng nói.	Chuyển dữ liệu văn bản thành giọng nói.
+905	AnswerOption	content	Biểu đồtròn (Pie chart).	Biểu đồ tròn (Pie chart).
+906	AnswerOption	content	Biểu đồđường (Line chart).	Biểu đồ đường (Line chart).
+907	AnswerOption	content	Biểu đồphân tán (Scatter plot).	Biểu đồ phân tán (Scatter plot).
+908	AnswerOption	content	Biểu đồđám mây từ(Word cloud).	Biểu đồ đám mây từ(Word cloud).
+909	AnswerOption	content	So sánh tỷlệphần trăm các thành phần trong một tổng thể.	So sánh tỷ lệ phần trăm các thành phần trong một tổng thể.
+910	AnswerOption	content	Thểhiện mối tương quan giữa hai biến định lượng.	Thể hiện mối tương quan giữa hai biến định lượng.
+911	AnswerOption	content	Hiển thịquy trình từng bước của dựán.	Hiển thị quy trình từng bước của dự án.
+912	AnswerOption	content	Đếm sốlượng từxuất hiện trong văn bản.	Đếm số lượng từ xuất hiện trong văn bản.
+913	AnswerOption	content	Dữliệu do chính nhà nghiên cứu tiến hành khảo sát trực tiếp thu được.	Dữ liệu do chính nhà nghiên cứu tiến hành khảo sát trực tiếp thu được.
+914	AnswerOption	content	Dữliệu được thu thập từcác báo cáo, thống kê đã công bốtrước đó của cơ quan chức năng.	Dữ liệu được thu thập từ các báo cáo, thống kê đã công bố trước đó của cơ quan chức năng.
+915	AnswerOption	content	Dữliệu thu được từcảm biến đo nhiệt độthời gian thực.	Dữ liệu thu được từ cảm biến đo nhiệt độ thời gian thực.
+916	AnswerOption	content	Dữliệu qua phỏng vấn trực tiếp đối tượng.	Dữ liệu qua phỏng vấn trực tiếp đối tượng.
+917	AnswerOption	content	Quá trình đào tạo người dùng cách nhập dữliệu thủcông.	Quá trình đào tạo người dùng cách nhập dữ liệu thủ công.
+918	AnswerOption	content	Quá trình tựđộng khám phá các mẫu, quy luật ẩn và tri thức hữu ích từtập dữliệu lớn.	Quá trình tự động khám phá các mẫu, quy luật ẩn và tri thức hữu ích từ tập dữ liệu lớn.
+919	AnswerOption	content	Quá trình nén và lưu trữdữliệu vào đĩa cứng.	Quá trình nén và lưu trữ dữ liệu vào đĩa cứng.
+920	AnswerOption	content	Quá trình khôi phục dữliệu đã bịxóa vĩnh viễn.	Quá trình khôi phục dữ liệu đã bị xóa vĩnh viễn.
+929	AnswerOption	content	Lập trình cốđịnh mọi quy tắc xửlý cho máy tính.	Lập trình cố định mọi quy tắc xử lý cho máy tính.
+930	AnswerOption	content	Xây dựng các thuật toán cho phép máy tính tựhọc hỏi và cải thiện hiệu suất từdữliệu mà không cần lập trình chi tiết từng bước.	Xây dựng các thuật toán cho phép máy tính tự học hỏi và cải thiện hiệu suất từ dữ liệu mà không cần lập trình chi tiết từng bước.
+931	AnswerOption	content	Chếtạo linh kiện phần cứng cho máy tính học sinh.	Chế tạo linh kiện phần cứng cho máy tính học sinh.
+932	AnswerOption	content	Thiết kếcác trang web thương mại điện tử.	Thiết kế các trang web thương mại điện tử.
+934	AnswerOption	content	Học chủđộng, Học thụđộng, Học kết hợp.	Học chủ động, Học thụ động, Học kết hợp.
+937	AnswerOption	content	Dữliệu huấn luyện chỉgồm dữliệu đầu vào, không có nhãn kết quả.	Dữ liệu huấn luyện chỉ gồm dữ liệu đầu vào, không có nhãn kết quả.
+938	AnswerOption	content	Dữliệu huấn luyện bao gồm cảdữliệu đầu vào và nhãn kết quảtương ứng (Label).	Dữ liệu huấn luyện bao gồm cả dữ liệu đầu vào và nhãn kết quả tương ứng (Label).
+939	AnswerOption	content	Máy tính tựtương tác với môi trường và nhận thưởng/phạt.	Máy tính tự tương tác với môi trường và nhận thưởng/phạt.
+940	AnswerOption	content	Máy tính không cần bất kỳdữliệu huấn luyện nào.	Máy tính không cần bất kỳ dữ liệu huấn luyện nào.
+941	AnswerOption	content	Dựđoán một giá trịsốliên tục (ví dụ: giá nhà, nhiệt độ).	Dự đoán một giá trị số liên tục (ví dụ: giá nhà, nhiệt độ).
+942	AnswerOption	content	Gom các đối tượng dữliệu vào các nhóm dựa trên sựtương đồng.	Gom các đối tượng dữ liệu vào các nhóm dựa trên sự tương đồng.
+943	AnswerOption	content	Dựđoán nhãn danh mục rời rạc cho dữliệu đầu vào (ví dụ: Spam hoặc Không Spam).	Dự đoán nhãn danh mục rời rạc cho dữ liệu đầu vào (ví dụ: Spam hoặc Không Spam).
+944	AnswerOption	content	Giảm sốlượng chiều dữliệu.	Giảm số lượng chiều dữ liệu.
+945	AnswerOption	content	Dựđoán một giá trịđịnh lượng/sốliên tục (ví dụ: doanh số, giá cổphiếu).	Dự đoán một giá trị định lượng/số liên tục (ví dụ: doanh số, giá cổ phiếu).
+948	AnswerOption	content	Phân nhóm khách hàng theo sởthích.	Phân nhóm khách hàng theo sở thích.
+949	AnswerOption	content	Dữliệu đầu vào đã được gán nhãn chính xác bởi con người.	Dữ liệu đầu vào đã được gán nhãn chính xác bởi con người.
+950	AnswerOption	content	Dữliệu đầu vào KHÔNG có nhãn kết quả, thuật toán tựtìm ra cấu trúc/mẫu ẩn trong dữliệu.	Dữ liệu đầu vào KHÔNG có nhãn kết quả, thuật toán tự tìm ra cấu trúc/mẫu ẩn trong dữ liệu.
+951	AnswerOption	content	Thuật toán liên tục nhận phần thưởng từmôi trường.	Thuật toán liên tục nhận phần thưởng từ môi trường.
+957	AnswerOption	content	Học từtập dữliệu có nhãn sẵn.	Học từ tập dữ liệu có nhãn sẵn.
+958	AnswerOption	content	Tác nhân (Agent) tựhọc thông qua tương tác với môi trường bằng cơ chếThưởng (Reward) và Phạt (Penalty).	Tác nhân (Agent) tự học thông qua tương tác với môi trường bằng cơ chế Thưởng (Reward) và Phạt (Penalty).
+959	AnswerOption	content	Tựđộng phân nhóm văn bản theo chủđề.	Tự động phân nhóm văn bản theo chủ đề.
+960	AnswerOption	content	Dựđoán chỉsốthời tiết dựa trên lịch sử.	Dự đoán chỉ số thời tiết dựa trên lịch sử.
+961	AnswerOption	content	Dựđoán nhiệt độngày mai là 32.5 độC.	Dự đoán nhiệt độ ngày mai là 32.5 độC.
+964	AnswerOption	content	Dựđoán giá vàng tuần tới.	Dự đoán giá vàng tuần tới.
+966	AnswerOption	content	Dựđoán diện tích căn nhà dựa trên sốphòng.	Dự đoán diện tích căn nhà dựa trên số phòng.
+967	AnswerOption	content	Dựđoán giá bán thực tếcủa một chiếc ô tô cũ dựa trên sốkm đã đi và năm sản xuất.	Dự đoán giá bán thực tế của một chiếc ô tô cũ dựa trên số km đã đi và năm sản xuất.
+968	AnswerOption	content	Nhận dạng chữsốviết tay từ0 đến 9.	Nhận dạng chữ số viết tay từ 0 đến 9.
+969	AnswerOption	content	Xây dựng cây quyết định dựa trên độhỗn loạn thông tin.	Xây dựng cây quyết định dựa trên độ hỗn loạn thông tin.
+970	AnswerOption	content	Dựa vào độkhoảng cách (như khoảng cách Euclidean) đểphân loại đối tượng mới theo đa sốhàng xóm gần nó nhất.	Dựa vào độ khoảng cách (như khoảng cách Euclidean) để phân loại đối tượng mới theo đa số hàng xóm gần nó nhất.
+973	AnswerOption	content	Phân chia dữliệu vào K cụm bằng cách tối thiểu hóa khoảng cách từcác điểm dữliệu đến tâm cụm (Centroid).	Phân chia dữ liệu vào K cụm bằng cách tối thiểu hóa khoảng cách từ các điểm dữ liệu đến tâm cụm (Centroid).
+974	AnswerOption	content	Dựđoán chuỗi thời gian dựa trên độdốc.	Dự đoán chuỗi thời gian dựa trên độ dốc.
+976	AnswerOption	content	Gán nhãn dữliệu dựa trên phản hồi của người dùng.	Gán nhãn dữ liệu dựa trên phản hồi của người dùng.
+977	AnswerOption	content	Mô hình học rất tốt trên tập huấn luyện nhưng lại dựđoán kém trên tập dữliệu kiểm thửmới.	Mô hình học rất tốt trên tập huấn luyện nhưng lại dự đoán kém trên tập dữ liệu kiểm thử mới.
+978	AnswerOption	content	Mô hình hoạt động kém trên cảtập huấn luyện và tập kiểm thử.	Mô hình hoạt động kém trên cả tập huấn luyện và tập kiểm thử.
+979	AnswerOption	content	Mô hình học quá chậm do thiếu dữliệu.	Mô hình học quá chậm do thiếu dữ liệu.
+980	AnswerOption	content	Mô hình dựđoán chính xác 100% trên mọi tập dữliệu trong thực tế.	Mô hình dự đoán chính xác 100% trên mọi tập dữ liệu trong thực tế.
+981	AnswerOption	content	Mô hình quá phức tạp và ghi nhớluôn cảnhiễu dữliệu.	Mô hình quá phức tạp và ghi nhớ luôn cả nhiễu dữ liệu.
+982	AnswerOption	content	Mô hình quá đơn giản, không học được quy luật cơ bản nên đạt độchính xác thấp ngay trên tập huấn luyện.	Mô hình quá đơn giản, không học được quy luật cơ bản nên đạt độ chính xác thấp ngay trên tập huấn luyện.
+984	AnswerOption	content	Mô hình sửdụng quá nhiều tài nguyên máy tính.	Mô hình sử dụng quá nhiều tài nguyên máy tính.
+985	AnswerOption	content	Tập dữliệu gốc và tập dữliệu sao lưu.	Tập dữ liệu gốc và tập dữ liệu sao lưu.
+987	AnswerOption	content	Tập dữliệu đầu vào và tập dữliệu đầu ra.	Tập dữ liệu đầu vào và tập dữ liệu đầu ra.
+988	AnswerOption	content	Tập dữliệu thô và tập dữliệu nén.	Tập dữ liệu thô và tập dữ liệu nén.
+989	AnswerOption	content	Được sửdụng đểthuật toán học máy học các quy luật và điều chỉnh tham sốmô hình.	Được sử dụng để thuật toán học máy học các quy luật và điều chỉnh tham số mô hình.
+990	AnswerOption	content	Được dùng đểđánh giá độchính xác cuối cùng của mô hình trước khi bàn giao.	Được dùng để đánh giá độ chính xác cuối cùng của mô hình trước khi bàn giao.
+991	AnswerOption	content	Dùng đểsao lưu dựphòng khi hệthống hỏng.	Dùng để sao lưu dự phòng khi hệ thống hỏng.
+992	AnswerOption	content	Dùng đểhiển thịcho khách hàng xem giao diện.	Dùng để hiển thị cho khách hàng xem giao diện.
+993	AnswerOption	content	Tỷlệgiữa sốmẫu dựđoán ĐÚNG trên Tổng sốmẫu cần dựđoán.	Tỷ lệ giữa số mẫu dự đoán ĐÚNG trên Tổng số mẫu cần dự đoán.
+994	AnswerOption	content	Tỷlệgiữa sốmẫu dựđoán SAI trên Tổng sốmẫu cần dựđoán.	Tỷ lệ giữa số mẫu dự đoán SAI trên Tổng số mẫu cần dự đoán.
+995	AnswerOption	content	Tổng sốmẫu huấn luyện chia cho sốmẫu kiểm thử.	Tổng số mẫu huấn luyện chia cho số mẫu kiểm thử.
+996	AnswerOption	content	Sốlượng nhãn phân loại nhân với thời gian học.	Số lượng nhãn phân loại nhân với thời gian học.
+1001	AnswerOption	content	Một thuộc tính/đặc điểm có thểđo lường được của đối tượng được dùng làm đầu vào cho mô hình.	Một thuộc tính/đặc điểm có thể đo lường được của đối tượng được dùng làm đầu vào cho mô hình.
+1004	AnswerOption	content	Kết quảnhãn đầu ra duy nhất.	Kết quả nhãn đầu ra duy nhất.
+1005	AnswerOption	content	Học máy và Phân tích dữliệu hành vi người dùng.	Học máy và Phân tích dữ liệu hành vi người dùng.
+1006	AnswerOption	content	Chương trình tạo sốngẫu nhiên ngẫu nhiên.	Chương trình tạo số ngẫu nhiên ngẫu nhiên.
+1007	AnswerOption	content	Lập trình cốđịnh danh sách phim theo thứtựbảng chữcái.	Lập trình cố định danh sách phim theo thứ tự bảng chữ cái.
+1008	AnswerOption	content	Thủcông do nhân viên lựa chọn từng video.	Thủ công do nhân viên lựa chọn từng video.
+1011	AnswerOption	content	Mô hình cơ sởdữliệu bảng.	Mô hình cơ sở dữ liệu bảng.
+1012	AnswerOption	content	Hệthống chuyên gia dựa trên luật cứng.	Hệ thống chuyên gia dựa trên luật cứng.
+1013	AnswerOption	content	Xửlý ngôn ngữtựnhiên (NLP).	Xử lý ngôn ngữ tự nhiên (NLP).
+1014	AnswerOption	content	Thịgiác máy tính (Computer Vision) và Học sâu.	Thị giác máy tính (Computer Vision) và Học sâu.
+1017	AnswerOption	content	Thịgiác máy tính.	Thị giác máy tính.
+1018	AnswerOption	content	Xửlý ngôn ngữtựnhiên (Natural Language Processing - NLP).	Xử lý ngôn ngữ tự nhiên (Natural Language Processing - NLP).
+1024	AnswerOption	content	Hệthống mạng máy tính.	Hệ thống mạng máy tính.
+1025	AnswerOption	content	Dữliệu huấn luyện thu thập không đại diện, bịthiên vịhoặc chứa sẵn các định kiến xã hội.	Dữ liệu huấn luyện thu thập không đại diện, bị thiên vị hoặc chứa sẵn các định kiến xã hội.
+1027	AnswerOption	content	Máy tính bịvi-rút tấn công.	Máy tính bị vi-rút tấn công.
+1028	AnswerOption	content	Sửdụng màn hình hiển thịđộphân giải thấp.	Sử dụng màn hình hiển thị độ phân giải thấp.
+1029	AnswerOption	content	Hệthống chạy tốn nhiều điện năng hơn.	Hệ thống chạy tốn nhiều điện năng hơn.
+1030	AnswerOption	content	Đưa ra quyết định phân biệt đối xửbất công đối với một nhóm ứng viên (ví dụtheo giới tính hoặc chủng tộc).	Đưa ra quyết định phân biệt đối xử bất công đối với một nhóm ứng viên (ví dụ theo giới tính hoặc chủng tộc).
+1031	AnswerOption	content	File mã nguồn bịtăng dung lượng.	File mã nguồn bị tăng dung lượng.
+1032	AnswerOption	content	Mạng Internet bịnghẽn.	Mạng Internet bị nghẽn.
+1033	AnswerOption	content	Được tựdo thu thập mọi thông tin cá nhân mà không cần xin phép.	Được tự do thu thập mọi thông tin cá nhân mà không cần xin phép.
+1034	AnswerOption	content	Phải bảo vệthông tin cá nhân, tuân thủpháp luật (như quy định bảo vệdữliệu) và được sựđồng ý của người dùng.	Phải bảo vệ thông tin cá nhân, tuân thủ pháp luật (như quy định bảo vệ dữ liệu) và được sự đồng ý của người dùng.
+1035	AnswerOption	content	Công khai toàn bộdữliệu cá nhân của người dùng lên mạng xã hội.	Công khai toàn bộ dữ liệu cá nhân của người dùng lên mạng xã hội.
+1036	AnswerOption	content	Lưu trữdữliệu không cần mã hóa.	Lưu trữ dữ liệu không cần mã hóa.
+1037	AnswerOption	content	Xác định bài toán -> Thu thập dữliệu -> Tiền xửlý dữliệu -> Huấn luyện mô hình -> Đánh giá & Tinh chỉnh -> Triển khai.	Xác định bài toán -> Thu thập dữ liệu -> Tiền xử lý dữ liệu -> Huấn luyện mô hình -> Đánh giá & Tinh chỉnh -> Triển khai.
+1038	AnswerOption	content	Huấn luyện mô hình -> Thu thập dữliệu -> Đánh giá -> Xác định bài toán.	Huấn luyện mô hình -> Thu thập dữ liệu -> Đánh giá -> Xác định bài toán.
+1039	AnswerOption	content	Triển khai -> Đánh giá -> Thu thập dữliệu -> Huấn luyện mô hình.	Triển khai -> Đánh giá -> Thu thập dữ liệu -> Huấn luyện mô hình.
+1040	AnswerOption	content	Tiền xửlý dữliệu -> Triển khai -> Thu thập dữliệu -> Đánh giá.	Tiền xử lý dữ liệu -> Triển khai -> Thu thập dữ liệu -> Đánh giá.
+1041	AnswerOption	content	Dữliệu trong đĩa cứng bịdi chuyển sang thư mục khác.	Dữ liệu trong đĩa cứng bị di chuyển sang thư mục khác.
+1042	AnswerOption	content	Phân phối của dữliệu thực tếthay đổi theo thời gian so với dữliệu huấn luyện ban đầu, làm giảm hiệu suất mô hình.	Phân phối của dữ liệu thực tế thay đổi theo thời gian so với dữ liệu huấn luyện ban đầu, làm giảm hiệu suất mô hình.
+1043	AnswerOption	content	Mạng Internet bịngắt kết nối đột ngột.	Mạng Internet bị ngắt kết nối đột ngột.
+1044	AnswerOption	content	BộnhớRAM bịtràn dữliệu.	Bộ nhớ RAM bị tràn dữ liệu.
+1046	AnswerOption	content	Kết quảtrực quan, dễhiểu và dễgiải thích nguyên lý ra quyết định dưới dạng các luật If-Then.	Kết quả trực quan, dễ hiểu và dễ giải thích nguyên lý ra quyết định dưới dạng các luật If-Then.
+1047	AnswerOption	content	Chỉchạy được trên dữliệu hình ảnh.	Chỉ chạy được trên dữ liệu hình ảnh.
+1048	AnswerOption	content	Không thểthực hiện phân loại.	Không thể thực hiện phân loại.
+1053	AnswerOption	content	Chỉphân loại dữliệu có sẵn.	Chỉ phân loại dữ liệu có sẵn.
+1054	AnswerOption	content	Tạo ra nội dung mới (văn bản, hình ảnh, âm thanh, mã nguồn) dựa trên dữliệu đã được học.	Tạo ra nội dung mới (văn bản, hình ảnh, âm thanh, mã nguồn) dựa trên dữ liệu đã được học.
+1055	AnswerOption	content	Chỉtìm kiếm từkhóa trên mạng.	Chỉ tìm kiếm từ khóa trên mạng.
+1056	AnswerOption	content	Tính toán đại sốtuyến tính.	Tính toán đại số tuyến tính.
+1057	AnswerOption	content	Xây dựng và duy trì hạtầng, đường ống thu thập, lưu trữvà xửlý dữliệu (Data Pipeline).	Xây dựng và duy trì hạ tầng, đường ống thu thập, lưu trữ và xử lý dữ liệu (Data Pipeline).
+1058	AnswerOption	content	Chỉthiết kếslide thuyết trình.	Chỉ thiết kế slide thuyết trình.
+1060	AnswerOption	content	Quản lý nhân sựvà trảlương.	Quản lý nhân sự và trả lương.
+1061	AnswerOption	content	Dữliệu có thểđốt cháy đểtạo năng lượng điện.	Dữ liệu có thể đốt cháy để tạo năng lượng điện.
+1062	AnswerOption	content	Dữliệu là tài nguyên quý giá, giúp trích xuất tri thức, tối ưu hóa hoạt động và tạo ra giá trịkinh tếlớn khi được phân tích đúng cách.	Dữ liệu là tài nguyên quý giá, giúp trích xuất tri thức, tối ưu hóa hoạt động và tạo ra giá trị kinh tế lớn khi được phân tích đúng cách.
+1063	AnswerOption	content	Dữliệu có sốlượng hữu hạn và sắp cạn kiệt.	Dữ liệu có số lượng hữu hạn và sắp cạn kiệt.
+1064	AnswerOption	content	Dữliệu được khai phá từlòng đất.	Dữ liệu được khai phá từ lòng đất.
+1065	AnswerOption	content	Chỉcần máy tính có cấu hình cực mạnh.	Chỉ cần máy tính có cấu hình cực mạnh.
+1066	AnswerOption	content	Dữliệu đầu vào chất lượng cao, đủsốlượng và phù hợp với bài toán thực tế.	Dữ liệu đầu vào chất lượng cao, đủ số lượng và phù hợp với bài toán thực tế.
+1067	AnswerOption	content	Chỉcần chọn thuật toán phức tạp nhất.	Chỉ cần chọn thuật toán phức tạp nhất.
+1069	AnswerOption	content	Thay thếhoàn toàn con người trong mọi công việc.	Thay thế hoàn toàn con người trong mọi công việc.
+1070	AnswerOption	content	Hỗtrợcon người ra quyết định thông minh hơn, tựđộng hóa quy trình và nâng cao chất lượng cuộc sống.	Hỗ trợ con người ra quyết định thông minh hơn, tự động hóa quy trình và nâng cao chất lượng cuộc sống.
+1071	AnswerOption	content	Tạo ra các trò chơi điện tửphức tạp hơn.	Tạo ra các trò chơi điện tử phức tạp hơn.
+1072	AnswerOption	content	Tăng dung lượng lưu trữcủa máy tính.	Tăng dung lượng lưu trữ của máy tính.
+1077	AnswerOption	content	Switch có giá thành rẻhơn Hub rất nhiều.	Switch có giá thành rẻ hơn Hub rất nhiều.
+1078	AnswerOption	content	Switch chỉdùng đểkết nối mạng không dây.	Switch chỉ dùng để kết nối mạng không dây.
+1079	AnswerOption	content	Switch xác định cổng kết nối giữa thiết bịgửi và nhận đểthiết lập đường truyền riêng, giảm xung đột.	Switch xác định cổng kết nối giữa thiết bị gửi và nhận để thiết lập đường truyền riêng, giảm xung đột.
+1080	AnswerOption	content	Switch thay thếhoàn toàn chức năng định tuyến của Router.	Switch thay thế hoàn toàn chức năng định tuyến của Router.
+1081	AnswerOption	content	Chuyển đổi tín hiệu sốthành tín hiệu tương tự.	Chuyển đổi tín hiệu số thành tín hiệu tương tự.
+1082	AnswerOption	content	Kết nối các thiết bịđầu cuối qua sóng Wi-Fi vào mạng LAN.	Kết nối các thiết bị đầu cuối qua sóng Wi-Fi vào mạng LAN.
+1086	AnswerOption	content	Chia nhỏmiền xung đột tín hiệu trong mạng LAN.	Chia nhỏ miền xung đột tín hiệu trong mạng LAN.
+1087	AnswerOption	content	Đánh sốđịa chỉMAC cho card mạng máy tính.	Đánh số địa chỉ MAC cho card mạng máy tính.
+1093	AnswerOption	content	Là địa chỉlogic do người dùng tựđặt và thay đổi tùy ý.	Là địa chỉ logic do người dùng tự đặt và thay đổi tùy ý.
+1094	AnswerOption	content	Là địa chỉvật lý dài 6 byte được nhà sản xuất gán cốđịnh cho thiết bịmạng.	Là địa chỉ vật lý dài 6 byte được nhà sản xuất gán cố định cho thiết bị mạng.
+1095	AnswerOption	content	Gồm 4 byte được viết dưới dạng các sốthập phân phân tách bởi dấu chấm.	Gồm 4 byte được viết dưới dạng các số thập phân phân tách bởi dấu chấm.
+1096	AnswerOption	content	Chỉđược áp dụng khi máy tính kết nối vào mạng không dây Wi-Fi.	Chỉ được áp dụng khi máy tính kết nối vào mạng không dây Wi-Fi.
+1097	AnswerOption	content	Phần mềm ứng dụng dùng đểduyệt web và gửi thư điện tử.	Phần mềm ứng dụng dùng để duyệt web và gửi thư điện tử.
+1098	AnswerOption	content	Tập hợp các quy định vềcách thức giao tiếp đểtruyền dữliệu giữa các đối tượng tham gia mạng.	Tập hợp các quy định về cách thức giao tiếp để truyền dữ liệu giữa các đối tượng tham gia mạng.
+1099	AnswerOption	content	Thiết bịphần cứng kết nối các mạng LAN lại với nhau.	Thiết bị phần cứng kết nối các mạng LAN lại với nhau.
+1100	AnswerOption	content	Dịch vụlưu trữdữliệu trực tuyến trên đám mây.	Dịch vụ lưu trữ dữ liệu trực tuyến trên đám mây.
+1109	AnswerOption	content	Kiểm soát lỗi và yêu cầu gửi lại dữliệu bịmất.	Kiểm soát lỗi và yêu cầu gửi lại dữ liệu bị mất.
+1110	AnswerOption	content	Định địa chỉvà định tuyến các gói dữliệu từmạng gửi đến mạng nhận.	Định địa chỉ và định tuyến các gói dữ liệu từ mạng gửi đến mạng nhận.
+1112	AnswerOption	content	Hiển thịgiao diện đồhọa cho người sửdụng.	Hiển thị giao diện đồ họa cho người sử dụng.
+1113	AnswerOption	content	Truyền dữliệu chính xác, tin cậy, chia gói và đánh sốthứtựđểlắp ghép đúng tại đích.	Truyền dữ liệu chính xác, tin cậy, chia gói và đánh số thứ tự để lắp ghép đúng tại đích.
+1114	AnswerOption	content	Tăng tốc độtruyền tín hiệu ánh sáng trong cáp quang.	Tăng tốc độ truyền tín hiệu ánh sáng trong cáp quang.
+1115	AnswerOption	content	Tựđộng tìm kiếm vịtrí địa lý của người dùng.	Tự động tìm kiếm vị trí địa lý của người dùng.
+1116	AnswerOption	content	Chuyển đổi tên miền trang web thành địa chỉMAC.	Chuyển đổi tên miền trang web thành địa chỉ MAC.
+1117	AnswerOption	content	Tăng tốc độtruy cập Internet lên gấp hai lần.	Tăng tốc độ truy cập Internet lên gấp hai lần.
+1118	AnswerOption	content	Chuyển đổi tên miền dạng chữdễnhớ(như moe.edu.vn) thành địa chỉIP dạng số.	Chuyển đổi tên miền dạng chữ dễ nhớ(như moe.edu.vn) thành địa chỉ IP dạng số.
+1119	AnswerOption	content	Bảo vệmáy tính khỏi tất cảcác loại virus mạng.	Bảo vệ máy tính khỏi tất cả các loại virus mạng.
+1120	AnswerOption	content	Tựđộng kết nối Wi-Fi mà không cần mật khẩu.	Tự động kết nối Wi-Fi mà không cần mật khẩu.
+1122	AnswerOption	content	Đổi chếđộmạng sang chếđộPublic network.	Đổi chế độ mạng sang chế độ Public network.
+1123	AnswerOption	content	Xóa bỏtất cảtài khoản người dùng trên máy tính.	Xóa bỏ tất cả tài khoản người dùng trên máy tính.
+1124	AnswerOption	content	Cài đặt lại hệđiều hành Windows mới.	Cài đặt lại hệ điều hành Windows mới.
+1129	AnswerOption	content	Tựđộng quét tài liệu giấy sang file PDF.	Tự động quét tài liệu giấy sang file PDF.
+1130	AnswerOption	content	Quản lý hàng đợi và nhận yêu cầu in từcác máy khách trong mạng rồi điều khiển máy in.	Quản lý hàng đợi và nhận yêu cầu in từ các máy khách trong mạng rồi điều khiển máy in.
+1132	AnswerOption	content	Thay thếhoàn toàn cáp kết nối của máy in.	Thay thế hoàn toàn cáp kết nối của máy in.
+1133	AnswerOption	content	Là một máy tính cá nhân cấu hình thấp chỉdùng đểduyệt web.	Là một máy tính cá nhân cấu hình thấp chỉ dùng để duyệt web.
+1134	AnswerOption	content	Là hệthống phần cứng và phần mềm cung cấp các dịch vụmạng theo yêu cầu của máy khách (client).	Là hệ thống phần cứng và phần mềm cung cấp các dịch vụ mạng theo yêu cầu của máy khách (client).
+1135	AnswerOption	content	Là thiết bịphát sóng Wi-Fi trong gia đình.	Là thiết bị phát sóng Wi-Fi trong gia đình.
+1137	AnswerOption	content	Kết nối với các máy tính trong cùng mạng nội bộLAN.	Kết nối với các máy tính trong cùng mạng nội bộ LAN.
+1138	AnswerOption	content	Kết nối ra mạng bên ngoài như Modem hoặc mạng của nhà cung cấp dịch vụInternet (ISP).	Kết nối ra mạng bên ngoài như Modem hoặc mạng của nhà cung cấp dịch vụ Internet (ISP).
+1139	AnswerOption	content	Cắm tai nghe và micro đểtrao đổi thoại.	Cắm tai nghe và micro để trao đổi thoại.
+1140	AnswerOption	content	Nối với máy in đểthực hiện chia sẻin ấn.	Nối với máy in để thực hiện chia sẻ in ấn.
+1141	AnswerOption	content	Khuếch đại và phục hồi tín hiệu bịsuy giảm khi truyền đường dài, giúp mởrộng phạm vi mạng.	Khuếch đại và phục hồi tín hiệu bị suy giảm khi truyền đường dài, giúp mở rộng phạm vi mạng.
+1142	AnswerOption	content	Bảo mật dữliệu bằng cách mã hóa các gói tin.	Bảo mật dữ liệu bằng cách mã hóa các gói tin.
+1143	AnswerOption	content	Cấp phát địa chỉIP tựđộng cho máy tính.	Cấp phát địa chỉ IP tự động cho máy tính.
+1144	AnswerOption	content	Thay thếcho máy chủquản lý miền.	Thay thế cho máy chủ quản lý miền.
+1149	AnswerOption	content	Truyền dòng điện hạthếqua dây đồng tinh khiết.	Truyền dòng điện hạ thế qua dây đồng tinh khiết.
+1150	AnswerOption	content	Sửdụng hiện tượng phản xạtoàn phần của tín hiệu ánh sáng trong lõi thủy tinh/nhựa.	Sử dụng hiện tượng phản xạ toàn phần của tín hiệu ánh sáng trong lõi thủy tinh/nhựa.
+1151	AnswerOption	content	Phát sóng radio tần sốcao trong không khí.	Phát sóng radio tần số cao trong không khí.
+1152	AnswerOption	content	Truyền từtrường biến thiên dọc theo vỏbọc cáp.	Truyền từ trường biến thiên dọc theo vỏ bọc cáp.
+1153	AnswerOption	content	Băng thông cực lớn, suy hao tín hiệu thấp, không bịảnh hưởng bởi nhiễu điện từ.	Băng thông cực lớn, suy hao tín hiệu thấp, không bị ảnh hưởng bởi nhiễu điện từ.
+1154	AnswerOption	content	Dễdàng nối thủcông bằng tay khi bịđứt.	Dễ dàng nối thủ công bằng tay khi bị đứt.
+1155	AnswerOption	content	Giá thành rẻhơn cáp đồng gấp nhiều lần.	Giá thành rẻ hơn cáp đồng gấp nhiều lần.
+1156	AnswerOption	content	Có thểvừa truyền dữliệu vừa truyền điện năng áp cao.	Có thể vừa truyền dữ liệu vừa truyền điện năng áp cao.
+1158	AnswerOption	content	Kết nối không dây các thiết bịcá nhân (tai nghe, chuột, bàn phím) trong bán kính nhỏkhoảng 10 m.	Kết nối không dây các thiết bị cá nhân (tai nghe, chuột, bàn phím) trong bán kính nhỏ khoảng 10 m.
+1159	AnswerOption	content	Truyền hình vệtinh xuyên lục địa.	Truyền hình vệ tinh xuyên lục địa.
+1160	AnswerOption	content	Thay thếhoàn toàn hạtầng cáp quang đệm biển.	Thay thế hoàn toàn hạ tầng cáp quang đệm biển.
+1166	AnswerOption	content	Khảo sát hiện trạng và phân tích nhu cầu sửdụng mạng.	Khảo sát hiện trạng và phân tích nhu cầu sử dụng mạng.
+1167	AnswerOption	content	Cài đặt hệđiều hành mạng Windows Server.	Cài đặt hệ điều hành mạng Windows Server.
+1171	AnswerOption	content	Thiết bịtrung tâm như Hub, Switch hoặc Router.	Thiết bị trung tâm như Hub, Switch hoặc Router.
+1172	AnswerOption	content	Trạm vệtinh mặt đất.	Trạm vệ tinh mặt đất.
+1179	AnswerOption	content	Tối đa 5 cổng LAN, 4 dây cáp và 3 ổcắm điện.	Tối đa 5 cổng LAN, 4 dây cáp và 3 ổ cắm điện.
+1181	AnswerOption	content	Vùng địa lý bịảnh hưởng bởi thiên tai làm đứt cáp.	Vùng địa lý bị ảnh hưởng bởi thiên tai làm đứt cáp.
+1182	AnswerOption	content	Nhóm các máy tính mà khi nhiều máy đồng thời gửi dữliệu lên đường truyền chung sẽgây ra xung đột tín hiệu.	Nhóm các máy tính mà khi nhiều máy đồng thời gửi dữ liệu lên đường truyền chung sẽ gây ra xung đột tín hiệu.
+1184	AnswerOption	content	Mạng Wi-Fi bịtrùng mật khẩu truy cập.	Mạng Wi-Fi bị trùng mật khẩu truy cập.
+1186	AnswerOption	content	Gộp tất cảcác cổng thành một miền xung đột lớn hơn.	Gộp tất cả các cổng thành một miền xung đột lớn hơn.
+1187	AnswerOption	content	Xóa bỏhoàn toàn địa chỉIP của các máy tính.	Xóa bỏ hoàn toàn địa chỉ IP của các máy tính.
+1188	AnswerOption	content	Chuyển dữliệu sang dạng sóng âm thanh.	Chuyển dữ liệu sang dạng sóng âm thanh.
+1189	AnswerOption	content	Địa chỉemail của người nhận.	Địa chỉ email của người nhận.
+1190	AnswerOption	content	Địa chỉMAC của máy nhận.	Địa chỉ MAC của máy nhận.
+1192	AnswerOption	content	Sốđiện thoại đăng ký mạng.	Số điện thoại đăng ký mạng.
+1193	AnswerOption	content	Địa chỉcủa thiết bị(thường là Router) cho phép các máy trong LAN gửi dữliệu ra ngoài mạng khác/Internet.	Địa chỉ của thiết bị(thường là Router) cho phép các máy trong LAN gửi dữ liệu ra ngoài mạng khác/Internet.
+1194	AnswerOption	content	Khóa bảo mật Wi-Fi của hộgia đình.	Khóa bảo mật Wi-Fi của hộ gia đình.
+1196	AnswerOption	content	Tên miền trang chủcủa trường học.	Tên miền trang chủ của trường học.
+1197	AnswerOption	content	Tựđộng cấp phát địa chỉIP và thông tin cấu hình mạng cho các thiết bịkhi kết nối.	Tự động cấp phát địa chỉ IP và thông tin cấu hình mạng cho các thiết bị khi kết nối.
+1198	AnswerOption	content	Tựđộng diệt virus khi mởtệp tải về.	Tự động diệt virus khi mở tệp tải về.
+1202	AnswerOption	content	Kiểm soát và ngăn chặn các kết nối mạng trái phép từbên ngoài xâm nhập vào máy tính.	Kiểm soát và ngăn chặn các kết nối mạng trái phép từ bên ngoài xâm nhập vào máy tính.
+1203	AnswerOption	content	Tăng dung lượng bộnhớRAM.	Tăng dung lượng bộ nhớ RAM.
+1204	AnswerOption	content	Tựđộng sửa lỗi màn hình xanh.	Tự động sửa lỗi màn hình xanh.
+1206	AnswerOption	content	Đổi ổcứng SSD dung lượng lớn hơn.	Đổi ổ cứng SSD dung lượng lớn hơn.
+1214	AnswerOption	content	Chuyển gói tin đến cổng mặc định (Default route) đểtiếp tục hướng dẫn.	Chuyển gói tin đến cổng mặc định (Default route) để tiếp tục hướng dẫn.
+1215	AnswerOption	content	Tắt nguồn Router đểbảo vệhệthống.	Tắt nguồn Router để bảo vệ hệ thống.
+1216	AnswerOption	content	Gửi gói tin ngược lại ổcứng máy tính.	Gửi gói tin ngược lại ổ cứng máy tính.
+1221	AnswerOption	content	Cáp đơn mode có đường kính lõi rất nhỏ, chỉtruyền một tia sáng, thích hợp cho khoảng cách rất xa.	Cáp đơn mode có đường kính lõi rất nhỏ, chỉ truyền một tia sáng, thích hợp cho khoảng cách rất xa.
+1224	AnswerOption	content	Cáp đa mode không cần dùng bộchuyển đổi quang điện.	Cáp đa mode không cần dùng bộ chuyển đổi quang điện.
+1226	AnswerOption	content	Các ổcắm điện âm tường.	Các ổ cắm điện âm tường.
+1228	AnswerOption	content	Mạch vi xửlý trên thẻATM.	Mạch vi xử lý trên thẻ ATM.
+1230	AnswerOption	content	Phạm vi phủsóng toàn thành phố.	Phạm vi phủ sóng toàn thành phố.
+1231	AnswerOption	content	Thay thếcho truyền hình vệtinh.	Thay thế cho truyền hình vệ tinh.
+1233	AnswerOption	content	Workgroup không có máy chủquản lý tập trung, tài khoản người dùng được cài đặt riêng trên từng máy.	Workgroup không có máy chủ quản lý tập trung, tài khoản người dùng được cài đặt riêng trên từng máy.
+1234	AnswerOption	content	Workgroup bắt buộc phải có máy chủDomain Controller.	Workgroup bắt buộc phải có máy chủ Domain Controller.
+1235	AnswerOption	content	Workgroup không thểchia sẻdữliệu hay máy in.	Workgroup không thể chia sẻ dữ liệu hay máy in.
+1236	AnswerOption	content	Workgroup chỉhoạt động khi có mạng cáp quang biển.	Workgroup chỉ hoạt động khi có mạng cáp quang biển.
+1241	AnswerOption	content	Chỉcó người quản trịhệthống (Administrator) mới truy cập được.	Chỉ có người quản trị hệ thống (Administrator) mới truy cập được.
+1242	AnswerOption	content	Tất cảmọi người dùng trong mạng cục bộđều có quyền truy cập vào thư mục này.	Tất cả mọi người dùng trong mạng cục bộ đều có quyền truy cập vào thư mục này.
+1243	AnswerOption	content	Thư mục sẽbịẩn đi đối với mọi máy tính.	Thư mục sẽ bị ẩn đi đối với mọi máy tính.
+1244	AnswerOption	content	Dữliệu sẽtựđộng gửi lên trang web Google Drive.	Dữ liệu sẽ tự động gửi lên trang web Google Drive.
+1262	AnswerOption	content	Nếu một đoạn cáp hoặc một trạm bịsựcố, toàn bộhệthống mạng sẽbịngừng hoạt động.	Nếu một đoạn cáp hoặc một trạm bị sự cố, toàn bộ hệ thống mạng sẽ bị ngừng hoạt động.
+1263	AnswerOption	content	Không thểkết nối quá 3 máy tính.	Không thể kết nối quá 3 máy tính.
+1264	AnswerOption	content	Tốc độtruyền chậm hơn mạng qua dây điện thoại quay số.	Tốc độ truyền chậm hơn mạng qua dây điện thoại quay số.
+1265	AnswerOption	content	Tốc độmạng tăng lên gấp đôi.	Tốc độ mạng tăng lên gấp đôi.
+1266	AnswerOption	content	Một hoặc cảhai máy tính sẽbịmất kết nối mạng hoặc hoạt động chập chờn.	Một hoặc cả hai máy tính sẽ bị mất kết nối mạng hoặc hoạt động chập chờn.
+1267	AnswerOption	content	Máy tính bịhỏng ổcứng ngay lập tức.	Máy tính bị hỏng ổ cứng ngay lập tức.
+1268	AnswerOption	content	Màn hình máy tính bịđổi màu sắc.	Màn hình máy tính bị đổi màu sắc.
+1270	AnswerOption	content	Truy cập và hiển thịcác trang web (World Wide Web).	Truy cập và hiển thị các trang web (World Wide Web).
+1271	AnswerOption	content	Gửi nhận thư điện tửSMTP.	Gửi nhận thư điện tử SMTP.
+1272	AnswerOption	content	Quản lý hệthống máy in từxa.	Quản lý hệ thống máy in từ xa.
+1273	AnswerOption	content	Tăng chi phí mua thiết bịlên tối đa.	Tăng chi phí mua thiết bị lên tối đa.
+1276	AnswerOption	content	Bắt buộc tất cảmáy tính dùng chung một card mạng.	Bắt buộc tất cả máy tính dùng chung một card mạng.
+1289	AnswerOption	content	Là một phần tửHTML có thẻđóng là </DOCTYPE>	Là một phần tử HTML có thẻ đóng là </DOCTYPE>
+1290	AnswerOption	content	Thông báo cho trình duyệt biết tệp có định dạng HTML và không được coi là phần tửHTML	Thông báo cho trình duyệt biết tệp có định dạng HTML và không được coi là phần tử HTML
+1292	AnswerOption	content	Là thẻdùng đểđịnh dạng tiêu đềtrang web	Là thẻ dùng để định dạng tiêu đề trang web
+1333	AnswerOption	content	Đánh sốthứtựbằng chữsốLa Mã viết thường	Đánh số thứ tự bằng chữ số La Mã viết thường
+1334	AnswerOption	content	Đánh sốthứtựbằng chữcái tiếng Anh viết thường (a, b, c...)	Đánh số thứ tự bằng chữ cái tiếng Anh viết thường (a, b, c...)
+1335	AnswerOption	content	Đánh sốthứtựbắt đầu từsố1	Đánh số thứ tự bắt đầu từ số 1
+1337	AnswerOption	content	Ởcuối bảng, sau thẻ</table>	Ở cuối bảng, sau thẻ</table>
+1340	AnswerOption	content	Bất kỳvịtrí nào trong tệp HTML	Bất kỳ vị trí nào trong tệp HTML
+1358	AnswerOption	content	Cung cấp văn bản thay thếkhi ảnh bịlỗi không hiển thịđược	Cung cấp văn bản thay thế khi ảnh bị lỗi không hiển thị được
+1365	AnswerOption	content	Tựđộng phát tệp đa phương tiện khi mởtrang	Tự động phát tệp đa phương tiện khi mở trang
+1366	AnswerOption	content	Hiển thịcác nút điều khiển như phát/tạm dừng, thanh điều chỉnh âm lượng	Hiển thị các nút điều khiển như phát/tạm dừng, thanh điều chỉnh âm lượng
+1369	AnswerOption	content	Chèn một hình ảnh đồhọa vectơ	Chèn một hình ảnh đồ họa vectơ
+1377	AnswerOption	content	Cho phép người dùng nhập một dòng văn bản tựdo	Cho phép người dùng nhập một dòng văn bản tự do
+1378	AnswerOption	content	Tạo ô chọn nhiều giá trịcùng lúc	Tạo ô chọn nhiều giá trị cùng lúc
+1379	AnswerOption	content	Tạo nút tròn cho phép chọn duy nhất 1 giá trịtrong nhóm các lựa chọn cùng name	Tạo nút tròn cho phép chọn duy nhất 1 giá trị trong nhóm các lựa chọn cùng name
+1380	AnswerOption	content	Tạo trường nhập mật khẩu bịche dấu	Tạo trường nhập mật khẩu bị che dấu
+1393	AnswerOption	content	Thẻmởvà Thẻđóng	Thẻ mở và Thẻ đóng
+1394	AnswerOption	content	Bộchọn (Selector) và Vùng mô tả(Declaration block)	Bộ chọn (Selector) và Vùng mô tả(Declaration block)
+1418	AnswerOption	content	1em tương đương với cỡchữhiện thời của phần tửcha/trình duyệt	1em tương đương với cỡ chữ hiện thời của phần tử cha/trình duyệt
+1433	AnswerOption	content	F là phần tửcon hoặc cháu của E	F là phần tử con hoặc cháu của E
+1434	AnswerOption	content	F là phần tửcon trực tiếp của E	F là phần tử con trực tiếp của E
+1435	AnswerOption	content	F là phần tửanh em liền kềsau E	F là phần tử anh em liền kề sau E
+1436	AnswerOption	content	F là phần tửchứa E	F là phần tử chứa E
+1437	AnswerOption	content	Chỉchiếm không gian vừa đủchứa nội dung và không bắt đầu dòng mới	Chỉ chiếm không gian vừa đủ chứa nội dung và không bắt đầu dòng mới
+1438	AnswerOption	content	Luôn bắt đầu từđầu hàng mới và kéo dài suốt chiều rộng cửa sổtrình duyệt	Luôn bắt đầu từ đầu hàng mới và kéo dài suốt chiều rộng cửa sổ trình duyệt
+1439	AnswerOption	content	Không thểđặt kích thước chiều rộng width và chiều cao height	Không thể đặt kích thước chiều rộng width và chiều cao height
+1440	AnswerOption	content	Chỉxuất hiện bên trong thẻ<span>	Chỉ xuất hiện bên trong thẻ<span>
+1441	AnswerOption	content	Khoảng cách từviền khung (border) đến các phần tửxung quanh ngoài khung	Khoảng cách từ viền khung (border) đến các phần tử xung quanh ngoài khung
+1442	AnswerOption	content	Vùng đệm, khoảng cách từvùng nội dung (content) đến đường viền khung (border)	Vùng đệm, khoảng cách từ vùng nội dung (content) đến đường viền khung (border)
+1443	AnswerOption	content	Độdày của đường viền khung	Độ dày của đường viền khung
+1453	AnswerOption	content	Khi liên kết chưa bao giờđược nhấp chuột	Khi liên kết chưa bao giờ được nhấp chuột
+1454	AnswerOption	content	Khi người dùng di chuyển con trỏchuột lên trên phần tử	Khi người dùng di chuyển con trỏ chuột lên trên phần tử
+1456	AnswerOption	content	Khi phần tửđang ởtrạng thái active	Khi phần tử đang ở trạng thái active
+1465	AnswerOption	content	Mã định danh ID > Lớp Class > Thẻphần tửElement	Mã định danh ID > Lớp Class > Thẻ phần tử Element
+1466	AnswerOption	content	Lớp Class > Mã định danh ID > Thẻphần tửElement	Lớp Class > Mã định danh ID > Thẻ phần tử Element
+1467	AnswerOption	content	Thẻphần tửElement > Lớp Class > Mã định danh ID	Thẻ phần tử Element > Lớp Class > Mã định danh ID
+1468	AnswerOption	content	Mã định danh ID > Thẻphần tửElement > Lớp Class	Mã định danh ID > Thẻ phần tử Element > Lớp Class
+1474	AnswerOption	content	Có thểdùng chung một tệp CSS đểđịnh dạng thống nhất cho tất cảcác trang web trong website	Có thể dùng chung một tệp CSS để định dạng thống nhất cho tất cả các trang web trong website
+1476	AnswerOption	content	Không cần sửdụng các thẻHTML nữa	Không cần sử dụng các thẻ HTML nữa
+1477	AnswerOption	content	Tạo đường viền tựđộng co giãn	Tạo đường viền tự động co giãn
+1478	AnswerOption	content	Sắp xếp và phân bốcác khối nội dung linh hoạt theo hàng/cột trong dàn trang web	Sắp xếp và phân bố các khối nội dung linh hoạt theo hàng/cột trong dàn trang web
+1479	AnswerOption	content	Thay đổi màu sắc của toàn bộtrang web	Thay đổi màu sắc của toàn bộ trang web
+1485	AnswerOption	content	Khảnăng của máy tính thực hiện các nhiệm vụđòi hỏi trí thông minh của con người.	Khả năng của máy tính thực hiện các nhiệm vụ đòi hỏi trí thông minh của con người.
+1487	AnswerOption	content	Một phần mềm trò chơi điện tửmô phỏng hoạt động điều khiển.	Một phần mềm trò chơi điện tử mô phỏng hoạt động điều khiển.
+1488	AnswerOption	content	Khảnăng tính toán sốhọc nhanh hơn con người hàng triệu lần.	Khả năng tính toán số học nhanh hơn con người hàng triệu lần.
+1489	AnswerOption	content	Thay thếhoàn toàn con người trong mọi hoạt động sống.	Thay thế hoàn toàn con người trong mọi hoạt động sống.
+1490	AnswerOption	content	Xây dựng các hệthống thông minh có khảnăng học hỏi, suy luận và giải quyết vấn đề.	Xây dựng các hệ thống thông minh có khả năng học hỏi, suy luận và giải quyết vấn đề.
+1491	AnswerOption	content	Tăng tốc độtruy cập Internet cho các thiết bịdi động.	Tăng tốc độ truy cập Internet cho các thiết bị di động.
+1492	AnswerOption	content	Tựđộng hóa việc chếtạo linh kiện vi xửlý silicon.	Tự động hóa việc chế tạo linh kiện vi xử lý silicon.
+1494	AnswerOption	content	Hội nghịmáy tính thếgiới năm 1970.	Hội nghị máy tính thế giới năm 1970.
+1495	AnswerOption	content	Lễra mắt máy tính ENIAC năm 1946.	Lễ ra mắt máy tính ENIAC năm 1946.
+1496	AnswerOption	content	Triển lãm công nghệCES năm 2000.	Triển lãm công nghệ CES năm 2000.
+1501	AnswerOption	content	Đo tốc độxửlý phép tính của siêu máy tính.	Đo tốc độ xử lý phép tính của siêu máy tính.
+1502	AnswerOption	content	Kiểm tra xem một máy tính có thểbắt chước hành vi giao tiếp của con người đến mức không thểphân biệt hay không.	Kiểm tra xem một máy tính có thể bắt chước hành vi giao tiếp của con người đến mức không thể phân biệt hay không.
+1503	AnswerOption	content	Kiểm tra dung lượng bộnhớlưu trữcủa hệthống.	Kiểm tra dung lượng bộ nhớ lưu trữ của hệ thống.
+1504	AnswerOption	content	Đánh giá độbền của linh kiện phần cứng máy tính.	Đánh giá độ bền của linh kiện phần cứng máy tính.
+1505	AnswerOption	content	Khảnăng tựhọc từdữliệu (Machine Learning).	Khả năng tự học từ dữ liệu (Machine Learning).
+1506	AnswerOption	content	Khảnăng suy luận và đưa ra quyết định.	Khả năng suy luận và đưa ra quyết định.
+1507	AnswerOption	content	Cảm xúc vui buồn và tình cảm tựthân như con người.	Cảm xúc vui buồn và tình cảm tự thân như con người.
+1508	AnswerOption	content	Khảnăng hiểu và xửlý ngôn ngữtựnhiên.	Khả năng hiểu và xử lý ngôn ngữ tự nhiên.
+1509	AnswerOption	content	AI chỉđược thiết kếvà huấn luyện đểthực hiện một nhiệm vụcụthể.	AI chỉ được thiết kế và huấn luyện để thực hiện một nhiệm vụ cụ thể.
+1510	AnswerOption	content	AI có khảnăng suy luận và làm mọi việc như một con người trưởng thành.	AI có khả năng suy luận và làm mọi việc như một con người trưởng thành.
+1511	AnswerOption	content	AI có ý thức riêng và có khảnăng tựsáng tạo ra vũ trụmới.	AI có ý thức riêng và có khả năng tự sáng tạo ra vũ trụ mới.
+1512	AnswerOption	content	AI bịlỗi lập trình không thểhoạt động được.	AI bị lỗi lập trình không thể hoạt động được.
+1513	AnswerOption	content	Hệthống chơi cờvua Deep Blue.	Hệ thống chơi cờ vua Deep Blue.
+1514	AnswerOption	content	Một cỗmáy có siêu trí tuệvượt con người vềmọi lĩnh vực.	Một cỗ máy có siêu trí tuệ vượt con người về mọi lĩnh vực.
+1515	AnswerOption	content	Hệthống AI có cảm xúc và nhận thức tâm lý.	Hệ thống AI có cảm xúc và nhận thức tâm lý.
+1517	AnswerOption	content	Hệthống AI có khảnăng học tập và thực hiện bất kỳnhiệm vụtrí tuệnào mà con người có thể làm.	Hệ thống AI có khả năng học tập và thực hiện bất kỳ nhiệm vụ trí tuệ nào mà con người có thể làm.
+1518	AnswerOption	content	Phần mềm quét virus tựđộng trên máy tính.	Phần mềm quét virus tự động trên máy tính.
+1520	AnswerOption	content	Hệthống tính tiền tựđộng tại cây xăng.	Hệ thống tính tiền tự động tại cây xăng.
+1521	AnswerOption	content	Đã hoàn tất và đạt cấp độAI tổng quát hoàn hảo.	Đã hoàn tất và đạt cấp độ AI tổng quát hoàn hảo.
+1522	AnswerOption	content	Đang phát triển mạnh mẽởcấp độAI hẹp và tiến tới nghiên cứu AI tổng quát.	Đang phát triển mạnh mẽ ở cấp độ AI hẹp và tiến tới nghiên cứu AI tổng quát.
+1527	AnswerOption	content	Trợlý ảo Siri chiến thắng.	Trợ lý ảo Siri chiến thắng.
+1528	AnswerOption	content	Hệthống ChatGPT chiến thắng.	Hệ thống ChatGPT chiến thắng.
+1529	AnswerOption	content	Garry Kasparov (Cờvua)	Garry Kasparov (Cờ vua)
+1530	AnswerOption	content	Lee Sedol (Cờvây)	Lee Sedol (Cờ vây)
+1531	AnswerOption	content	Magnus Carlsen (Cờvua)	Magnus Carlsen (Cờ vua)
+1532	AnswerOption	content	Nguyễn Thành Bảo (Cờtướng)	Nguyễn Thành Bảo (Cờ tướng)
+1533	AnswerOption	content	Do sốlượng nước đi khảdĩ trong cờvây cực kỳkhổng lồ, vượt xa sốnguyên tửtrong vũ trụ.	Do số lượng nước đi khả dĩ trong cờ vây cực kỳ khổng lồ, vượt xa số nguyên tử trong vũ trụ.
+1534	AnswerOption	content	Do cờvây không có luật chơi rõ ràng.	Do cờ vây không có luật chơi rõ ràng.
+1535	AnswerOption	content	Do quân cờvây làm bằng đá nặng hơn.	Do quân cờ vây làm bằng đá nặng hơn.
+1536	AnswerOption	content	Do máy tính không thểhiển thịbàn cờvây.	Do máy tính không thể hiển thị bàn cờ vây.
+1537	AnswerOption	content	Sựphát triển của Dữliệu lớn (Big Data) và sức mạnh tính toán phần cứng (GPU/TPU).	Sự phát triển của Dữ liệu lớn (Big Data) và sức mạnh tính toán phần cứng (GPU/TPU).
+1538	AnswerOption	content	Sựgiảm giá của màn hình máy tính.	Sự giảm giá của màn hình máy tính.
+1540	AnswerOption	content	Sựgia tăng dung lượng đĩa đĩa mềm.	Sự gia tăng dung lượng đĩa đĩa mềm.
+1541	AnswerOption	content	Loại AI có khảnăng tựtạo ra nội dung mới như văn bản, hình ảnh, âm thanh, mã nguồn dựa trên dữliệu học.	Loại AI có khả năng tự tạo ra nội dung mới như văn bản, hình ảnh, âm thanh, mã nguồn dựa trên dữ liệu học.
+1542	AnswerOption	content	Hệthống AI dùng đểdọn dẹp bộnhớđĩa cứng.	Hệ thống AI dùng để dọn dẹp bộ nhớ đĩa cứng.
+1543	AnswerOption	content	Thiết bịphần cứng tạo ra điện năng cho máy tính.	Thiết bị phần cứng tạo ra điện năng cho máy tính.
+1544	AnswerOption	content	Phần mềm tựđộng tắt máy khi trời mưa.	Phần mềm tự động tắt máy khi trời mưa.
+1545	AnswerOption	content	Mô hình ngôn ngữlớn (LLM - Large Language Model) thuộc AI tạo sinh.	Mô hình ngôn ngữ lớn (LLM - Large Language Model) thuộc AI tạo sinh.
+1546	AnswerOption	content	Hệthống chuyên gia chẩn đoán y tếcổđiển.	Hệ thống chuyên gia chẩn đoán y tế cổ điển.
+1547	AnswerOption	content	Phần mềm đồhọa vectơ.	Phần mềm đồ họa vectơ.
+1549	AnswerOption	content	Giai đoạn nghiên cứu AI bịcắt giảm kinh phí và giảm sựquan tâm do kỳvọng quá cao so với thực tế.	Giai đoạn nghiên cứu AI bị cắt giảm kinh phí và giảm sự quan tâm do kỳ vọng quá cao so với thực tế.
+1551	AnswerOption	content	Thời kỳAI được sửdụng đểdựbáo thời tiết mùa đông.	Thời kỳ AI được sử dụng để dự báo thời tiết mùa đông.
+1552	AnswerOption	content	Cuộc thi lập trình AI tổchức vào tháng 12 hàng năm.	Cuộc thi lập trình AI tổ chức vào tháng 12 hàng năm.
+1553	AnswerOption	content	Học máy là một tập con (lĩnh vực con) của Trí tuệnhân tạo.	Học máy là một tập con (lĩnh vực con) của Trí tuệ nhân tạo.
+1554	AnswerOption	content	Học máy và Trí tuệnhân tạo là hai khái niệm hoàn toàn không liên quan.	Học máy và Trí tuệ nhân tạo là hai khái niệm hoàn toàn không liên quan.
+1555	AnswerOption	content	Trí tuệnhân tạo là một nhánh nhỏnằm bên trong Học máy.	Trí tuệ nhân tạo là một nhánh nhỏ nằm bên trong Học máy.
+1556	AnswerOption	content	Học máy chỉáp dụng cho máy tính xách tay.	Học máy chỉ áp dụng cho máy tính xách tay.
+1558	AnswerOption	content	Khảnăng máy tính hoạt động ởdưới mực nước biển.	Khả năng máy tính hoạt động ở dưới mực nước biển.
+1559	AnswerOption	content	Việc lưu trữdữliệu ởsâu trong ổcứng.	Việc lưu trữ dữ liệu ở sâu trong ổ cứng.
+1565	AnswerOption	content	Thu thập, xửlý và hiểu dữliệu hình ảnh, video từthếgiới thực.	Thu thập, xử lý và hiểu dữ liệu hình ảnh, video từ thế giới thực.
+1566	AnswerOption	content	Tựđộng dịch văn bản từtiếng Anh sang tiếng Việt.	Tự động dịch văn bản từ tiếng Anh sang tiếng Việt.
+1568	AnswerOption	content	Tựđộng gõ bàn phím không cần tay.	Tự động gõ bàn phím không cần tay.
+1569	AnswerOption	content	Nhận dạng khuôn mặt đểmởkhóa điện thoại.	Nhận dạng khuôn mặt để mở khóa điện thoại.
+1573	AnswerOption	content	Tương tác giữa máy tính và con người thông qua ngôn ngữtựnhiên (nói, viết).	Tương tác giữa máy tính và con người thông qua ngôn ngữ tự nhiên (nói, viết).
+1574	AnswerOption	content	Cách máy tính truyền tín hiệu điện tửqua cáp quang.	Cách máy tính truyền tín hiệu điện tử qua cáp quang.
+1576	AnswerOption	content	Thiết kếphần cứng vi xửlý.	Thiết kế phần cứng vi xử lý.
+1577	AnswerOption	content	Xửlý ngôn ngữtựnhiên (NLP).	Xử lý ngôn ngữ tự nhiên (NLP).
+1578	AnswerOption	content	Đồhọa máy tính.	Đồ họa máy tính.
+1579	AnswerOption	content	Quản trịcơ sởdữliệu.	Quản trị cơ sở dữ liệu.
+1581	AnswerOption	content	Nhận dạng giọng nói và Xửlý ngôn ngữtựnhiên.	Nhận dạng giọng nói và Xử lý ngôn ngữ tự nhiên.
+1582	AnswerOption	content	Thiết kếmô hình 3D.	Thiết kế mô hình 3D.
+1583	AnswerOption	content	Quét virus ổcứng.	Quét virus ổ cứng.
+1584	AnswerOption	content	Sao lưu dữliệu đám mây.	Sao lưu dữ liệu đám mây.
+1585	AnswerOption	content	Thịgiác máy tính và phân tích dữliệu cảm biến.	Thị giác máy tính và phân tích dữ liệu cảm biến.
+1587	AnswerOption	content	Kỹthuật chỉnh sửa ảnh Photoshop.	Kỹ thuật chỉnh sửa ảnh Photoshop.
+1588	AnswerOption	content	Hệthống định vịtoàn cầu GPS đơn thuần.	Hệ thống định vị toàn cầu GPS đơn thuần.
+1589	AnswerOption	content	Phân tích ảnh chụp X-quang, MRI đểphát hiện sớm khối u hoặc tổn thương.	Phân tích ảnh chụp X-quang, MRI để phát hiện sớm khối u hoặc tổn thương.
+1590	AnswerOption	content	Thay thếhoàn toàn tình cảm chăm sóc của người nhà bệnh nhân.	Thay thế hoàn toàn tình cảm chăm sóc của người nhà bệnh nhân.
+1591	AnswerOption	content	Tựđộng sản xuất giường bệnh nhân.	Tự động sản xuất giường bệnh nhân.
+1593	AnswerOption	content	Phân tích sởthích, lịch sửxem của người dùng đểđềxuất nội dung phù hợp.	Phân tích sở thích, lịch sử xem của người dùng để đề xuất nội dung phù hợp.
+1594	AnswerOption	content	Tựđộng xóa tài khoản của người dùng.	Tự động xóa tài khoản của người dùng.
+1595	AnswerOption	content	Tăng độphân giải màn hình thiết bị.	Tăng độ phân giải màn hình thiết bị.
+1596	AnswerOption	content	Tựđộng thu tiền cước Internet hàng tháng.	Tự động thu tiền cước Internet hàng tháng.
+1598	AnswerOption	content	In tiền giấy tựđộng.	In tiền giấy tự động.
+1599	AnswerOption	content	Thay thếtất cảcác trụATM.	Thay thế tất cả các trụ ATM.
+1600	AnswerOption	content	Đếm tiền thủcông.	Đếm tiền thủ công.
+1601	AnswerOption	content	Chương trình máy tính chứa tri thức và khảnăng suy luận của các chuyên gia trong một lĩnh vực hẹp.	Chương trình máy tính chứa tri thức và khả năng suy luận của các chuyên gia trong một lĩnh vực hẹp.
+1602	AnswerOption	content	Người chuyên sửa chữa máy tính bịhỏng phần cứng.	Người chuyên sửa chữa máy tính bị hỏng phần cứng.
+1604	AnswerOption	content	Khóa học đào tạo kỹsư phần mềm.	Khóa học đào tạo kỹ sư phần mềm.
+1609	AnswerOption	content	Tựđộng điều chỉnh ánh sáng, nhiệt độ, an ninh theo thói quen sinh hoạt của chủnhà.	Tự động điều chỉnh ánh sáng, nhiệt độ, an ninh theo thói quen sinh hoạt của chủ nhà.
+1610	AnswerOption	content	Tựđộng xây thêm tầng cho ngôi nhà.	Tự động xây thêm tầng cho ngôi nhà.
+1611	AnswerOption	content	Mua sắm vật liệu xây dựng tựđộng.	Mua sắm vật liệu xây dựng tự động.
+1613	AnswerOption	content	Trảlời ngay lập tức các thắc mắc thường gặp của khách hàng 24/7.	Trả lời ngay lập tức các thắc mắc thường gặp của khách hàng 24/7.
+1614	AnswerOption	content	Tựđộng đóng cửa gian hàng trực tuyến.	Tự động đóng cửa gian hàng trực tuyến.
+1615	AnswerOption	content	Tựđộng thanh lý hàng tồn kho.	Tự động thanh lý hàng tồn kho.
+1617	AnswerOption	content	Trích xuất văn bản từhình ảnh chụp hoặc tài liệu quét (scan).	Trích xuất văn bản từ hình ảnh chụp hoặc tài liệu quét (scan).
+1618	AnswerOption	content	Vẽtranh nghệthuật từý tưởng.	Vẽ tranh nghệ thuật từ ý tưởng.
+1621	AnswerOption	content	Điều chỉnh nội dung và lộtrình học tập theo tốc độvà năng lực riêng của từng học sinh.	Điều chỉnh nội dung và lộ trình học tập theo tốc độ và năng lực riêng của từng học sinh.
+1622	AnswerOption	content	Bắt buộc tất cảhọc sinh phải học chính xác một bài học giống nhau.	Bắt buộc tất cả học sinh phải học chính xác một bài học giống nhau.
+1623	AnswerOption	content	Thay thếhoàn toàn vai trò của nhà trường.	Thay thế hoàn toàn vai trò của nhà trường.
+1624	AnswerOption	content	Tựđộng chấm điểm 10 cho tất cảhọc sinh.	Tự động chấm điểm 10 cho tất cả học sinh.
+1625	AnswerOption	content	Tựđộng hóa quy trình, nâng cao năng suất lao động và tối ưu hóa nguồn lực.	Tự động hóa quy trình, nâng cao năng suất lao động và tối ưu hóa nguồn lực.
+1626	AnswerOption	content	Loại bỏhoàn toàn sựcần thiết của con người trong lao động.	Loại bỏ hoàn toàn sự cần thiết của con người trong lao động.
+1627	AnswerOption	content	Làm giảm chi phí nguyên vật liệu tựnhiên về0.	Làm giảm chi phí nguyên vật liệu tự nhiên về 0.
+1628	AnswerOption	content	Giúp máy tính không bao giờhỏng hóc.	Giúp máy tính không bao giờ hỏng hóc.
+1629	AnswerOption	content	Nguy cơ thay thếcon người ởnhiều vịtrí công việc lặp đi lặp lại hoặc mang tính thủcông.	Nguy cơ thay thế con người ở nhiều vị trí công việc lặp đi lặp lại hoặc mang tính thủ công.
+1630	AnswerOption	content	Khiến tất cảmọi người đều trởthành kỹsư AI.	Khiến tất cả mọi người đều trở thành kỹ sư AI.
+1631	AnswerOption	content	Giảm nhu cầu sửdụng năng lượng điện.	Giảm nhu cầu sử dụng năng lượng điện.
+1632	AnswerOption	content	Làm gia tăng sốlượng các công ty sản xuất xe đạp.	Làm gia tăng số lượng các công ty sản xuất xe đạp.
+1633	AnswerOption	content	Tạo ra video, hình ảnh, âm thanh giảmạo tinh vi nhằm lừa đảo hoặc bôi nhọdanh dự.	Tạo ra video, hình ảnh, âm thanh giả mạo tinh vi nhằm lừa đảo hoặc bôi nhọ danh dự.
+1634	AnswerOption	content	Tựđộng xóa dữliệu mạng xã hội.	Tự động xóa dữ liệu mạng xã hội.
+1640	AnswerOption	content	Tăng dung lượng lưu trữcủa thẻnhớ.	Tăng dung lượng lưu trữ của thẻ nhớ.
+1641	AnswerOption	content	Do dữliệu được dùng đểhuấn luyện AI chứa sẵn sựthiên vịhoặc bất bình đẳng của con người.	Do dữ liệu được dùng để huấn luyện AI chứa sẵn sự thiên vị hoặc bất bình đẳng của con người.
+1642	AnswerOption	content	Do máy tính tựcó cảm xúc ghét bỏmột nhóm người.	Do máy tính tự có cảm xúc ghét bỏ một nhóm người.
+1643	AnswerOption	content	Do tốc độđường truyền Internet quá chậm.	Do tốc độ đường truyền Internet quá chậm.
+1644	AnswerOption	content	Do máy tính bịnhiễm phần mềm độc hại.	Do máy tính bị nhiễm phần mềm độc hại.
+1645	AnswerOption	content	Do mô hình AI được huấn luyện trên hàng triệu tác phẩm có bản quyền của tác giảkhác mà chưa xin phép.	Do mô hình AI được huấn luyện trên hàng triệu tác phẩm có bản quyền của tác giả khác mà chưa xin phép.
+1646	AnswerOption	content	Do máy tính mua bản quyền phần mềm hệđiều hành.	Do máy tính mua bản quyền phần mềm hệ điều hành.
+1647	AnswerOption	content	Do người dùng không trảtiền điện.	Do người dùng không trả tiền điện.
+1649	AnswerOption	content	Thông tin cá nhân của người dùng có thểbịthu thập hàng loạt và phân tích mà không có sự đồng ý.	Thông tin cá nhân của người dùng có thể bị thu thập hàng loạt và phân tích mà không có sự đồng ý.
+1650	AnswerOption	content	Màn hình máy tính luôn tựđộng sáng vào ban đêm.	Màn hình máy tính luôn tự động sáng vào ban đêm.
+1651	AnswerOption	content	Dữliệu bịbiến đổi thành tiếng nước ngoài.	Dữ liệu bị biến đổi thành tiếng nước ngoài.
+1652	AnswerOption	content	Máy tính tựđộng gửi tin nhắn cho bạn bè.	Máy tính tự động gửi tin nhắn cho bạn bè.
+1653	AnswerOption	content	Giúp con người hiểu được lý do tại sao AI đưa ra một quyết định cụthể, đặc biệt trong y tế hay pháp lý.	Giúp con người hiểu được lý do tại sao AI đưa ra một quyết định cụ thể, đặc biệt trong y tế hay pháp lý.
+1654	AnswerOption	content	ĐểAI tựđộng viết mã nguồn nhanh hơn.	Để AI tự động viết mã nguồn nhanh hơn.
+1655	AnswerOption	content	Giúp máy tính tiêu thụít điện năng hơn.	Giúp máy tính tiêu thụ ít điện năng hơn.
+1656	AnswerOption	content	Đểgiảm dung lượng bộnhớcủa phần mềm.	Để giảm dung lượng bộ nhớ của phần mềm.
+1660	AnswerOption	content	Ưu tiên phục vụmột nhóm người nhất định trong xã hội.	Ưu tiên phục vụ một nhóm người nhất định trong xã hội.
+1661	AnswerOption	content	Nguy cơ tước đoạt mạng sống con người mà thiếu sựkiểm soát đạo đức trực tiếp của con người.	Nguy cơ tước đoạt mạng sống con người mà thiếu sự kiểm soát đạo đức trực tiếp của con người.
+1664	AnswerOption	content	Khiến giá linh kiện điện tửtăng cao.	Khiến giá linh kiện điện tử tăng cao.
+1665	AnswerOption	content	Kiểm chứng thông tin từcác nguồn chính thống và trang bịkỹnăng nhận biết truyền thông số.	Kiểm chứng thông tin từ các nguồn chính thống và trang bị kỹ năng nhận biết truyền thông số.
+1667	AnswerOption	content	Chia sẻngay lập tức tất cảtin tức giật gân.	Chia sẻ ngay lập tức tất cả tin tức giật gân.
+1669	AnswerOption	content	Tư duy phản biện, kỹnăng giải quyết vấn đề, năng lực tựhọc và khảnăng hợp tác với AI.	Tư duy phản biện, kỹ năng giải quyết vấn đề, năng lực tự học và khả năng hợp tác với AI.
+1670	AnswerOption	content	Học thuộc lòng tất cảcác đoạn văn bản do AI viết.	Học thuộc lòng tất cả các đoạn văn bản do AI viết.
+1671	AnswerOption	content	Tránh xa hoàn toàn các công nghệmáy tính.	Tránh xa hoàn toàn các công nghệ máy tính.
+1672	AnswerOption	content	Chỉtập trung học gõ bàn phím tốc độcao.	Chỉ tập trung học gõ bàn phím tốc độ cao.
+1673	AnswerOption	content	AI tựtin đưa ra thông tin sai sựthật hoặc bịa đặt như thểđó là sựthật.	AI tự tin đưa ra thông tin sai sự thật hoặc bịa đặt như thể đó là sự thật.
+1674	AnswerOption	content	Màn hình máy tính hiển thịhình ảnh ảo giác 3D.	Màn hình máy tính hiển thị hình ảnh ảo giác 3D.
+1675	AnswerOption	content	Máy tính bịnóng lên quá mức.	Máy tính bị nóng lên quá mức.
+1676	AnswerOption	content	Con người bịmỏi mắt khi nhìn vào màn hình.	Con người bị mỏi mắt khi nhìn vào màn hình.
+1678	AnswerOption	content	Cấm hoàn toàn việc nghiên cứu và sửdụng AI.	Cấm hoàn toàn việc nghiên cứu và sử dụng AI.
+1680	AnswerOption	content	Không quan tâm và đểAI phát triển tựdo hoàn toàn.	Không quan tâm và để AI phát triển tự do hoàn toàn.
+1681	AnswerOption	content	AI là công cụhỗtrợvà gia tăng sức mạnh trí tuệcho con người, con người giữvai trò định hướng và kiểm soát.	AI là công cụ hỗ trợ và gia tăng sức mạnh trí tuệ cho con người, con người giữ vai trò định hướng và kiểm soát.
+1682	AnswerOption	content	AI sẽhoàn toàn thống trịvà nô dịch con người trong tương lai gần.	AI sẽ hoàn toàn thống trị và nô dịch con người trong tương lai gần.
+1683	AnswerOption	content	Con người nên loại bỏAI vì AI không mang lại giá trịgì.	Con người nên loại bỏAI vì AI không mang lại giá trị gì.
+1684	AnswerOption	content	AI và con người là hai loài sinh học cạnh tranh sựsống.	AI và con người là hai loài sinh học cạnh tranh sự sống.
+1685	AnswerOption	content	Kỹnăng đặt câu hỏi, thiết kếcâu lệnh hiệu quảđểđiều khiển và khai thác tối đa năng lực của mô hình AI.	Kỹ năng đặt câu hỏi, thiết kế câu lệnh hiệu quả để điều khiển và khai thác tối đa năng lực của mô hình AI.
+1687	AnswerOption	content	Kỹthuật nối dây cáp mạng Internet.	Kỹ thuật nối dây cáp mạng Internet.
+1688	AnswerOption	content	Việc sản xuất màn hình hiển thịđộphân giải cao.	Việc sản xuất màn hình hiển thị độ phân giải cao.

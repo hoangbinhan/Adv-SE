@@ -85,4 +85,13 @@ File dump được tạo bằng Neo4j bản mới (định dạng block), bản 
 
 Muốn xuất lại từ một dump mới: nạp dump vào Neo4j Desktop (hoặc image `neo4j:enterprise` với giấy phép dùng thử), rồi xuất các nút Subject, Grade, Orientation, Topic, Lesson, Knowledge, Skill, CognitiveLevel, Question, AnswerOption cùng quan hệ giữa chúng ra file Cypher (ví dụ bằng APOC `apoc.export.cypher.query`) và thay file `question-bank.cypher`.
 
-Một số câu trong dump gốc bị dính chữ (thiếu dấu cách, ví dụ "sửdụng"); đây là lỗi dữ liệu gốc, giáo viên có thể nhân bản câu hỏi và sửa lại trong ngân hàng.
+Trong dump gốc, nhiều câu bị dính chữ (thiếu dấu cách sau các chữ như ữ, ể, ố: "dữliệu", "ngữPython"). Script [`neo4j/tools/fix_glued_words.py`](neo4j/tools/fix_glued_words.py) đã tách lại theo âm tiết tiếng Việt trên file seed: 603 chuỗi được sửa (164 câu hỏi, 439 phương án), danh sách đầy đủ ở [`glued-words-changes.tsv`](neo4j/tools/reports/glued-words-changes.tsv). Chỗ máy không chắc thì không sửa mà ghi ra [`glued-words-review.md`](neo4j/tools/reports/glued-words-review.md) để duyệt tay. Nếu thay file seed bằng bản xuất mới, chạy lại `python3 neo4j/tools/fix_glued_words.py`.
+
+Nạp lại câu hỏi đã sửa vào Neo4j đang có dữ liệu cũ (không cần xóa volume, tài khoản và đề thi giữ nguyên; câu do giáo viên tự thêm không bị đụng tới, còn câu từ dump mà giáo viên đã sửa sẽ bị ghi đè):
+
+```bash
+docker compose up -d --build
+docker compose exec -e SEED_FORCE=true api node dist/scripts/seed.js
+```
+
+Đề đã xuất bản giữ nguyên nội dung câu hỏi lúc xuất bản (đã chép sang Postgres); đề nháp và đề tạo sau sẽ thấy chữ đã sửa.
