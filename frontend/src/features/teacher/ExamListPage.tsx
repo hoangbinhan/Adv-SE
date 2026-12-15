@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Plus } from 'lucide-react';
+import { Archive, ClipboardList, Clock, FileText, ListChecks, PencilLine, PlayCircle, Plus, Users } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, errorMessage } from '@/api/client';
@@ -10,8 +10,9 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Dialog } from '@/components/ui/dialog';
 import { Field, Input, Select } from '@/components/ui/input';
-import { Empty, PageHeader, Spinner } from '@/components/ui/misc';
-import { formatVN } from '@/lib/format';
+import { Empty, PageHeader, Spinner, StatCard } from '@/components/ui/misc';
+import { EXAM_STATUS, formatVN } from '@/lib/format';
+import { cn } from '@/lib/utils';
 
 export function ExamListPage() {
   const [archived, setArchived] = useState(false);
@@ -19,7 +20,7 @@ export function ExamListPage() {
   const exams = useQuery({ queryKey: ['exams', archived], queryFn: () => api<Exam[]>(`/exams?archived=${archived}`), refetchInterval: 15_000 });
   return (
     <div>
-      <PageHeader title="Đề thi của tôi">
+      <PageHeader title="Đề thi của tôi" description="Tạo đề, theo dõi trạng thái và gửi mã vào thi cho học sinh.">
         <Select aria-label="Hiển thị" className="w-40" value={String(archived)} onChange={(e) => setArchived(e.target.value === 'true')}>
           <option value="false">Đang dùng</option>
           <option value="true">Đã lưu trữ</option>
@@ -28,26 +29,53 @@ export function ExamListPage() {
           <Plus className="h-4 w-4" /> Tạo đề
         </Button>
       </PageHeader>
+      {!archived && !!exams.data?.length && (
+        <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <StatCard icon={FileText} label="Tổng số đề" value={exams.data.length} />
+          <StatCard icon={PlayCircle} tone="emerald" label="Đang mở" value={exams.data.filter((e) => e.status === 'OPEN').length} />
+          <StatCard icon={PencilLine} tone="amber" label="Bản nháp" value={exams.data.filter((e) => e.status === 'DRAFT').length} />
+          <StatCard icon={Users} tone="sky" label="Lượt làm bài" value={exams.data.reduce((a, e) => a + (e._count?.attempts ?? 0), 0)} />
+        </div>
+      )}
       {exams.isLoading ? (
         <Spinner />
       ) : !exams.data?.length ? (
-        <Empty>{archived ? 'Chưa có đề nào được lưu trữ' : 'Chưa có đề nào. Bấm "Tạo đề" để bắt đầu.'}</Empty>
+        archived ? (
+          <Empty icon={Archive} title="Chưa có đề lưu trữ">Đề bạn lưu trữ sẽ nằm ở đây.</Empty>
+        ) : (
+          <Empty
+            icon={ClipboardList}
+            title="Chưa có đề nào"
+            action={<Button onClick={() => setCreating(true)}><Plus className="h-4 w-4" /> Tạo đề</Button>}
+          >
+            Tạo đề đầu tiên, chọn câu từ ngân hàng rồi xuất bản để lấy mã vào thi.
+          </Empty>
+        )
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {exams.data.map((e) => (
-            <Link key={e.id} to={`/teacher/exams/${e.id}`}>
-              <Card className="h-full p-4 transition hover:border-blue-300 hover:shadow">
-                <div className="mb-1 flex items-start justify-between gap-2">
-                  <h2 className="font-semibold">{e.title}</h2>
+            <Link key={e.id} to={`/teacher/exams/${e.id}`} className="group">
+              <Card className="relative h-full overflow-hidden p-5 pl-6 transition-all group-hover:-translate-y-0.5 group-hover:border-indigo-200 group-hover:shadow-md">
+                <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1.5', EXAM_STATUS[e.status]?.accent)} />
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{e.type === 'EXAM' ? 'Bài thi' : 'Bài kiểm tra'}</p>
+                    <h2 className="mt-0.5 truncate text-lg font-semibold tracking-tight text-slate-900 group-hover:text-indigo-700">{e.title}</h2>
+                  </div>
                   <StatusBadge status={e.status} />
                 </div>
-                <p className="text-sm text-slate-600">
-                  {e.type === 'EXAM' ? 'Bài thi' : 'Bài kiểm tra'} · {e.durationMinutes} phút · {e._count?.questions ?? 0} câu · {e._count?.attempts ?? 0} lượt làm
-                </p>
-                <p className="mt-1 text-xs text-slate-500">
-                  {e.code ? `Mã: ${e.code} · ` : ''}
-                  {e.openAt ? `Mở ${formatVN(e.openAt)}` : ''} {e.closeAt ? `· Đóng ${formatVN(e.closeAt)}` : ''}
-                </p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600">
+                  <span className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-slate-400" />{e.durationMinutes} phút</span>
+                  <span className="flex items-center gap-1.5"><ListChecks className="h-4 w-4 text-slate-400" />{e._count?.questions ?? 0} câu</span>
+                  <span className="flex items-center gap-1.5"><Users className="h-4 w-4 text-slate-400" />{e._count?.attempts ?? 0} lượt làm</span>
+                </div>
+                {(e.code || e.openAt || e.closeAt) && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
+                    {e.code && <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-xs font-semibold tracking-widest text-white">{e.code}</span>}
+                    {e.openAt && <span>Mở {formatVN(e.openAt)}</span>}
+                    {e.closeAt && <span>· Đóng {formatVN(e.closeAt)}</span>}
+                  </div>
+                )}
               </Card>
             </Link>
           ))}
@@ -81,7 +109,7 @@ function CreateExamDialog({ open, onClose }: { open: boolean; onClose: () => voi
   };
   return (
     <Dialog open={open} onClose={onClose} title="Tạo đề mới">
-      <form className="flex flex-col gap-3" onSubmit={submit}>
+      <form className="flex flex-col gap-4" onSubmit={submit}>
         {error && <Alert kind="error">{error}</Alert>}
         <Field label="Tiêu đề"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={200} /></Field>
         <Field label="Loại" hint={type === 'EXAM' ? 'Bài thi: 1 lượt làm, có giờ mở/đóng, mặc định bật chống gian lận' : 'Bài kiểm tra: có thể cho làm nhiều lần'}>

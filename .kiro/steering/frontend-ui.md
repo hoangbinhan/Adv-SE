@@ -12,3 +12,6 @@ fileMatchPattern: "frontend/src/**"
 - Đồng hồ làm bài dùng `useServerClock()`; không dùng `Date.now()` trực tiếp trong trang làm bài.
 - Trạng thái mạng: banner đỏ "Mất kết nối" khi offline hoặc lưu thất bại; hàng đợi lưu gửi lại tự động (BR-16).
 - Màu trạng thái đề: Nháp xám, Chờ mở vàng, Đang mở xanh lá, Đã đóng xanh dương, Đã công bố tím.
+- Font Be Vietnam Pro đóng gói sẵn (`@fontsource/be-vietnam-pro`), màu chính indigo-700 (`--color-primary`); không viết mã màu rời trong thành phần nền, dùng token trong `index.css` (xem spec `ui-refresh`).
+- Mức độ câu hỏi luôn hiện bằng `LevelBadge` (tên đầy đủ, mỗi mức một màu), không hiện mã NB/TH/VD/VDC cho người dùng.
+- Trang mới dùng `PageHeader` có dòng mô tả, danh sách rỗng dùng `Empty` có biểu tượng và nút hành động.

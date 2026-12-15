@@ -36,7 +36,7 @@ export function AdminUsersPage() {
 
   return (
     <div>
-      <PageHeader title="Quản lý tài khoản">
+      <PageHeader title="Quản lý tài khoản" description="Tạo tài khoản giáo viên, khóa hoặc mở khóa và đặt lại mật khẩu.">
         <Button onClick={() => setCreating(true)}>
           <Plus className="h-4 w-4" /> Tạo tài khoản giáo viên
         </Button>

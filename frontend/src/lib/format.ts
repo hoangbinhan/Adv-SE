@@ -43,12 +43,19 @@ export function formatDuration(ms: number): string {
   return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
 
-export const EXAM_STATUS: Record<string, { label: string; className: string }> = {
-  DRAFT: { label: 'Nháp', className: 'bg-slate-100 text-slate-700' },
-  SCHEDULED: { label: 'Chờ mở', className: 'bg-amber-100 text-amber-800' },
-  OPEN: { label: 'Đang mở', className: 'bg-green-100 text-green-800' },
-  CLOSED: { label: 'Đã đóng', className: 'bg-blue-100 text-blue-800' },
-  PUBLISHED: { label: 'Đã công bố', className: 'bg-purple-100 text-purple-800' },
+export const EXAM_STATUS: Record<string, { label: string; className: string; dot?: string; accent?: string }> = {
+  DRAFT: { label: 'Nháp', className: 'bg-slate-100 text-slate-700', dot: 'bg-slate-400', accent: 'bg-slate-300' },
+  SCHEDULED: { label: 'Chờ mở', className: 'bg-amber-50 text-amber-800', dot: 'bg-amber-500', accent: 'bg-amber-400' },
+  OPEN: { label: 'Đang mở', className: 'bg-emerald-50 text-emerald-800', dot: 'bg-emerald-500', accent: 'bg-emerald-500' },
+  CLOSED: { label: 'Đã đóng', className: 'bg-blue-50 text-blue-800', dot: 'bg-blue-500', accent: 'bg-blue-500' },
+  PUBLISHED: { label: 'Đã công bố', className: 'bg-purple-50 text-purple-800', dot: 'bg-purple-500', accent: 'bg-purple-500' },
+};
+
+export const LEVEL_STYLE: Record<string, { label: string; className: string }> = {
+  NB: { label: 'Nhận biết', className: 'bg-sky-50 text-sky-800' },
+  TH: { label: 'Thông hiểu', className: 'bg-teal-50 text-teal-800' },
+  VD: { label: 'Vận dụng', className: 'bg-orange-50 text-orange-800' },
+  VDC: { label: 'Vận dụng cao', className: 'bg-rose-50 text-rose-800' },
 };
 
 export const ROLE_LABEL: Record<string, string> = { ADMIN: 'Quản trị', TEACHER: 'Giáo viên', STUDENT: 'Học sinh' };

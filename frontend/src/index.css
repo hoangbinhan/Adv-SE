@@ -1,8 +1,9 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --color-primary: #1d4ed8;
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-primary: #4338ca;
   --color-primary-foreground: #ffffff;
 }
 
@@ -13,6 +14,12 @@ body,
 }
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
+  /* soft tint at the top of every page */
+  background-image: radial-gradient(1200px 400px at 50% -120px, rgb(224 231 255 / 0.7), transparent);
+  background-repeat: no-repeat;
+}
+::selection {
+  @apply bg-indigo-100 text-indigo-900;
 }
 .no-select {
   user-select: none;

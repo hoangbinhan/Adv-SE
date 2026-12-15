@@ -8,13 +8,13 @@ export function ResultPaper({ questions, showAnswers }: { questions: ResultQuest
   return (
     <ol className="flex flex-col gap-4">
       {questions.map((q) => (
-        <li key={q.examQuestionId} className="rounded-lg border border-slate-200 bg-white p-3">
+        <li key={q.examQuestionId} className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm shadow-slate-900/[0.03]">
           <div className="flex items-start justify-between gap-2">
             <p className="text-sm font-medium">
               Câu {q.number}. {q.content}
             </p>
             {showAnswers && (
-              <span className={cn('flex shrink-0 items-center gap-1 text-sm', q.isCorrect ? 'text-green-700' : 'text-red-600')}>
+              <span className={cn('flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium', q.isCorrect ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600')}>
                 {q.isCorrect ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
                 {formatScore(q.pointsAwarded)}/{formatScore(q.points)}
               </span>
@@ -29,14 +29,14 @@ export function ResultPaper({ questions, showAnswers }: { questions: ResultQuest
                 <li
                   key={o.id}
                   className={cn(
-                    'rounded border px-3 py-2 text-sm',
-                    right ? 'border-green-400 bg-green-50' : chosen && showAnswers ? 'border-red-300 bg-red-50' : chosen ? 'border-blue-400 bg-blue-50' : 'border-slate-200',
+                    'rounded-lg border px-3 py-2 text-sm',
+                    right ? 'border-emerald-300 bg-emerald-50' : chosen && showAnswers ? 'border-rose-300 bg-rose-50' : chosen ? 'border-indigo-400 bg-indigo-50' : 'border-slate-200',
                   )}
                 >
                   {q.type === 'TRUE_FALSE' ? '' : `${'ABCDEF'[i]}. `}
                   {o.content}
                   {chosen && <span className="ml-2 text-xs font-medium text-slate-600">(đã chọn)</span>}
-                  {right && <span className="ml-2 text-xs font-medium text-green-700">(đáp án đúng)</span>}
+                  {right && <span className="ml-2 text-xs font-medium text-emerald-700">(đáp án đúng)</span>}
                 </li>
               );
             })}

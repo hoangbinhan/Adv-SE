@@ -1,3 +1,4 @@
+import { ClipboardList } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { api } from '@/api/client';
@@ -12,11 +13,11 @@ export function MyResultsPage() {
   const q = useQuery({ queryKey: ['my-attempts'], queryFn: () => api<MyExamResult[]>('/me/attempts') });
   return (
     <div className="flex flex-col gap-4">
-      <PageHeader title="Kết quả của tôi" />
+      <PageHeader title="Kết quả của tôi" description="Các bài bạn đã nộp, điểm và lần làm." />
       {!q.data ? (
         <Spinner />
       ) : !q.data.length ? (
-        <Empty>Bạn chưa làm bài nào</Empty>
+        <Empty icon={ClipboardList} title="Chưa có kết quả">Bạn chưa làm bài nào. Vào thi bằng mã đề để bắt đầu.</Empty>
       ) : (
         q.data.map((e) => (
           <Card key={e.examId}>

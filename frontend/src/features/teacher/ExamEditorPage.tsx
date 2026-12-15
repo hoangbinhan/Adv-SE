@@ -6,7 +6,7 @@ import { api, errorMessage } from '@/api/client';
 import { curriculumLookup, useCurriculum } from '@/api/hooks';
 import type { ExamDetail, Question } from '@/api/types';
 import { Alert } from '@/components/ui/alert';
-import { StatusBadge } from '@/components/ui/badge';
+import { LevelBadge, StatusBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ConfirmDialog, Dialog } from '@/components/ui/dialog';
@@ -63,7 +63,7 @@ export function ExamEditorPage() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div>
-          <Link to="/teacher/exams" className="text-sm text-blue-700 hover:underline">← Đề thi của tôi</Link>
+          <Link to="/teacher/exams" className="text-sm text-indigo-700 hover:underline">← Đề thi của tôi</Link>
           <h1 className="mt-1 flex flex-wrap items-center gap-2 text-xl font-semibold">
             {d.title} <StatusBadge status={d.status} />
           </h1>
@@ -311,11 +311,11 @@ function QuestionsCard({ exam, onSaved, openPicker, openRandom }: { exam: ExamDe
           <Empty>Đề chưa có câu hỏi</Empty>
         ) : (
           rows.map((r, i) => (
-            <div key={r.questionId} className={cn('flex gap-2 rounded-md border p-2', r.missing ? 'border-red-300 bg-red-50' : 'border-slate-200')}>
-              <span className="w-7 shrink-0 pt-2 text-center text-sm font-semibold text-slate-500">{i + 1}</span>
+            <div key={r.questionId} className={cn('flex gap-3 rounded-xl border p-3 transition-colors', r.missing ? 'border-rose-300 bg-rose-50' : 'border-slate-200/80 hover:border-indigo-200 hover:bg-indigo-50/30')}>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-sm font-semibold text-slate-600">{i + 1}</span>
               <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-sm">{r.missing ? 'Câu hỏi không còn trong ngân hàng' : r.content}</p>
-                {r.levelId && <p className="text-xs text-slate-500">{lk.levels.get(r.levelId) ?? r.levelId}</p>}
+                {r.levelId && <div className="mt-1"><LevelBadge levelId={r.levelId} name={lk.levels.get(r.levelId)} /></div>}
               </div>
               <div className="flex shrink-0 items-start gap-1">
                 <Input

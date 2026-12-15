@@ -47,7 +47,7 @@ export function QuestionBankPage() {
 
   return (
     <div>
-      <PageHeader title="Ngân hàng câu hỏi">
+      <PageHeader title="Ngân hàng câu hỏi" description="Câu của bạn và ngân hàng chung, lọc theo chương, bài và mức độ.">
         <Button variant="outline" onClick={() => setImporting(true)}>
           <FileSpreadsheet className="h-4 w-4" /> Nhập Excel
         </Button>
