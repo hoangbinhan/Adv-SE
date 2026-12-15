@@ -1,0 +1,277 @@
+/**
+ * End-to-end flow against real Postgres + Neo4j (the question bank must be seeded).
+ * Covers: auth & roles, question ownership/BR-04, authoring, publish, taking, device lock,
+ * late answers, auto-submit, account lock, grading, results and statistics.
+ */
+import { INestApplication } from '@nestjs/common';
+import request from 'supertest';
+import { createApp } from '../src/main';
+import { AutoSubmitScheduler } from '../src/grading/grading.service';
+import { PrismaService } from '../src/prisma/prisma.service';
+
+const run = Date.now().toString(36);
+let app: INestApplication;
+let http: ReturnType<typeof request>;
+let prisma: PrismaService;
+
+const auth = (t: string) => ({ Authorization: `Bearer ${t}` });
+async function login(username: string, password: string) {
+  const res = await http.post('/api/auth/login').send({ username, password }).expect(200);
+  return res.body.accessToken as string;
+}
+
+let admin: string;
+let teacher: string;
+let teacher2: string;
+let student: string;
+let student2: string;
+
+beforeAll(async () => {
+  app = await createApp();
+  await app.init();
+  http = request(app.getHttpServer());
+  prisma = app.get(PrismaService);
+  admin = await login('admin', 'admin123');
+  for (const u of [`gv_${run}`, `gv2_${run}`])
+    await http.post('/api/admin/users').set(auth(admin)).send({ username: u, fullName: 'GV Test', password: 'secret1' }).expect(201);
+  teacher = await login(`gv_${run}`, 'secret1');
+  teacher2 = await login(`gv2_${run}`, 'secret1');
+  for (const u of [`hs_${run}`, `hs2_${run}`])
+    await http.post('/api/auth/register').send({ username: u, fullName: 'HS Test', password: 'secret1' }).expect(201);
+  student = await login(`hs_${run}`, 'secret1');
+  student2 = await login(`hs2_${run}`, 'secret1');
+});
+
+afterAll(async () => {
+  await app.close();
+});
+
+describe('auth-accounts', () => {
+  it('rejects wrong password and duplicate usernames', async () => {
+    const bad = await http.post('/api/auth/login').send({ username: 'admin', password: 'nope' }).expect(401);
+    expect(bad.body.code).toBe('INVALID_CREDENTIALS');
+    const dup = await http.post('/api/auth/register').send({ username: `HS_${run}`, fullName: 'x', password: 'secret1' }).expect(409);
+    expect(dup.body.code).toBe('USERNAME_TAKEN');
+  });
+
+  it('checks the role on every request', async () => {
+    await http.get('/api/exams').expect(401);
+    const res = await http.get('/api/exams').set(auth(student)).expect(403);
+    expect(res.body.code).toBe('FORBIDDEN');
+    await http.get('/api/admin/users').set(auth(teacher)).expect(403);
+    await http.get('/api/auth/me').set(auth(student)).expect(200);
+  });
+});
+
+describe('question-bank', () => {
+  let mine: string;
+  it('creates, edits and protects questions', async () => {
+    const created = await http
+      .post('/api/questions')
+      .set(auth(teacher))
+      .send({ type: 'TRUE_FALSE', content: `Câu thử ${run}`, correct: true, topicId: 'TOP_NET', levelId: 'TH' })
+      .expect(201);
+    mine = created.body.id;
+    expect(created.body.options.map((o: { code: string }) => o.code)).toEqual(['T', 'F']);
+    const invalid = await http
+      .post('/api/questions')
+      .set(auth(teacher))
+      .send({ type: 'SINGLE_CHOICE', content: 'x', options: [{ content: 'a', isCorrect: true }], topicId: 'TOP_NET', levelId: 'NB' })
+      .expect(400);
+    expect(invalid.body.code).toBe('QUESTION_INVALID');
+    const shared = await http.put('/api/questions/Q_NET01').set(auth(teacher)).send({ type: 'TRUE_FALSE', content: 'x', correct: true, topicId: 'TOP_NET', levelId: 'NB' }).expect(403);
+    expect(shared.body.code).toBe('QUESTION_NOT_OWNED');
+    await http.get(`/api/questions/${mine}`).set(auth(teacher2)).expect(404);
+    const clone = await http.post('/api/questions/Q_NET01/clone').set(auth(teacher)).expect(201);
+    expect(clone.body.ownerId).toBeDefined();
+    await http.delete(`/api/questions/${clone.body.id}`).set(auth(teacher)).expect(200);
+  });
+
+  it('locks a question once it is in a published exam (BR-04)', async () => {
+    const exam = await http.post('/api/exams').set(auth(teacher)).send({ title: 'BR-04', type: 'QUIZ', durationMinutes: 10 }).expect(201);
+    await http.put(`/api/exams/${exam.body.id}/questions`).set(auth(teacher)).send({ items: [{ questionId: mine, points: 10 }] }).expect(200);
+    await http.post(`/api/exams/${exam.body.id}/publish`).set(auth(teacher)).expect(200);
+    const res = await http.delete(`/api/questions/${mine}`).set(auth(teacher)).expect(409);
+    expect(res.body.code).toBe('QUESTION_LOCKED');
+  });
+});
+
+describe('exam flow', () => {
+  let examId: string;
+  let code: string;
+  let correct: Record<string, string>;
+
+  it('builds and publishes a quiz', async () => {
+    const exam = await http
+      .post('/api/exams')
+      .set(auth(teacher))
+      .send({ title: `Quiz ${run}`, type: 'QUIZ', durationMinutes: 15, maxAttempts: 2, scoringMethod: 'HIGHEST' })
+      .expect(201);
+    examId = exam.body.id;
+    const short = await http.post(`/api/exams/${examId}/random`).set(auth(teacher)).send({ counts: { VD: 999 } }).expect(400);
+    expect(short.body.code).toBe('NOT_ENOUGH_QUESTIONS');
+    const picked = await http.post(`/api/exams/${examId}/random`).set(auth(teacher)).send({ counts: { NB: 3 }, topicIds: ['TOP_NET'] }).expect(200);
+    expect(picked.body.questions).toHaveLength(3);
+    expect(picked.body.totalPoints).toBe(10);
+    // break the total, publish must refuse
+    const items = picked.body.questions.map((q: { questionId: string }) => ({ questionId: q.questionId, points: 3 }));
+    await http.put(`/api/exams/${examId}/questions`).set(auth(teacher)).send({ items }).expect(200);
+    const notTen = await http.post(`/api/exams/${examId}/publish`).set(auth(teacher)).expect(409);
+    expect(notTen.body.code).toBe('TOTAL_POINTS_NOT_10');
+    expect(notTen.body.message).toContain('9');
+    await http.post(`/api/exams/${examId}/split-points`).set(auth(teacher)).expect(200);
+    const preview = await http.get(`/api/exams/${examId}/preview`).set(auth(teacher)).expect(200);
+    expect(JSON.stringify(preview.body)).not.toContain('isCorrect');
+    const pub = await http.post(`/api/exams/${examId}/publish`).set(auth(teacher)).expect(200);
+    expect(pub.body.status).toBe('OPEN');
+    expect(pub.body.code).toMatch(/^[A-Z0-9]{6}$/);
+    code = pub.body.code;
+    correct = Object.fromEntries(
+      pub.body.questions.map((q: { id: string; options: { id: string; isCorrect: boolean }[] }) => [q.id, q.options.find((o) => o.isCorrect)!.id]),
+    );
+    await http.get(`/api/exams/${examId}`).set(auth(teacher2)).expect(404);
+  });
+
+  it('lets a student take it, with device lock and grading', async () => {
+    const bad = await http.get('/api/join/ZZZZZZ').set(auth(student)).expect(404);
+    expect(bad.body.code).toBe('INVALID_CODE');
+    const info = await http.get(`/api/join/${code.toLowerCase()}`).set(auth(student)).expect(200);
+    expect(info.body.attemptsLeft).toBe(2);
+    const { body: started } = await http.post(`/api/join/${code}/start`).set(auth(student)).expect(200);
+    const again = await http.post(`/api/join/${code}/start`).set(auth(student)).expect(200);
+    expect(again.body).toEqual({ attemptId: started.attemptId, resumed: true });
+
+    const s1 = await http.post(`/api/attempts/${started.attemptId}/session`).set(auth(student)).expect(200);
+    expect(JSON.stringify(s1.body.questions)).not.toContain('isCorrect');
+    const first = s1.body.questions[0].examQuestionId;
+    await http
+      .put(`/api/attempts/${started.attemptId}/answers/${first}`)
+      .set({ ...auth(student), 'X-Attempt-Session': s1.body.sessionToken })
+      .send({ optionId: correct[first] })
+      .expect(200);
+    const s2 = await http.post(`/api/attempts/${started.attemptId}/session`).set(auth(student)).expect(200);
+    const locked = await http
+      .put(`/api/attempts/${started.attemptId}/answers/${first}`)
+      .set({ ...auth(student), 'X-Attempt-Session': s1.body.sessionToken })
+      .send({ optionId: null })
+      .expect(409);
+    expect(locked.body.code).toBe('DEVICE_LOCKED');
+    for (const q of s2.body.questions.slice(1))
+      await http
+        .put(`/api/attempts/${started.attemptId}/answers/${q.examQuestionId}`)
+        .set({ ...auth(student), 'X-Attempt-Session': s2.body.sessionToken })
+        .send({ optionId: correct[q.examQuestionId], flagged: true })
+        .expect(200);
+    await http.get(`/api/attempts/${started.attemptId}/result`).set(auth(student2)).expect(404);
+    const sub = await http
+      .post(`/api/attempts/${started.attemptId}/submit`)
+      .set({ ...auth(student), 'X-Attempt-Session': s2.body.sessionToken })
+      .expect(200);
+    expect(sub.body.status).toBe('GRADED');
+    const result = await http.get(`/api/attempts/${started.attemptId}/result`).set(auth(student)).expect(200);
+    expect(result.body.showScore).toBe(false); // quiz without "show score immediately"
+    expect(result.body.score).toBeNull();
+    const db = await prisma.attempt.findUniqueOrThrow({ where: { id: started.attemptId } });
+    expect(Number(db.score)).toBe(10);
+  });
+
+  it('rejects late answers and auto-submits expired attempts', async () => {
+    const { body } = await http.post(`/api/join/${code}/start`).set(auth(student2)).expect(200);
+    const s = await http.post(`/api/attempts/${body.attemptId}/session`).set(auth(student2)).expect(200);
+    await prisma.attempt.update({ where: { id: body.attemptId }, data: { deadlineAt: new Date(Date.now() - 60_000) } });
+    const late = await http
+      .put(`/api/attempts/${body.attemptId}/answers/${s.body.questions[0].examQuestionId}`)
+      .set({ ...auth(student2), 'X-Attempt-Session': s.body.sessionToken })
+      .send({ optionId: s.body.questions[0].options[0].id })
+      .expect(409);
+    expect(late.body.code).toBe('ANSWER_TOO_LATE');
+    await app.get(AutoSubmitScheduler).run();
+    const a = await prisma.attempt.findUniqueOrThrow({ where: { id: body.attemptId } });
+    expect(a.status).toBe('GRADED');
+    expect(a.submitReason).toBe('TIMEOUT');
+    expect(Number(a.score)).toBe(0);
+  });
+
+  it('submits attempts of a locked account', async () => {
+    const { body } = await http.post(`/api/join/${code}/start`).set(auth(student)).expect(200);
+    const users = await http.get(`/api/admin/users?q=hs_${run}`).set(auth(admin)).expect(200);
+    const id = users.body.find((u: { username: string }) => u.username === `hs_${run}`).id;
+    await http.patch(`/api/admin/users/${id}`).set(auth(admin)).send({ locked: true }).expect(200);
+    const a = await prisma.attempt.findUniqueOrThrow({ where: { id: body.attemptId } });
+    expect(a.submitReason).toBe('ACCOUNT_LOCKED');
+    const res = await http.get('/api/auth/me').set(auth(student)).expect(401);
+    expect(res.body.code).toBe('ACCOUNT_LOCKED');
+    await http.patch(`/api/admin/users/${id}`).set(auth(admin)).send({ locked: false }).expect(200);
+  });
+
+  it('closes, publishes results and shows statistics', async () => {
+    const pre = await http.get(`/api/exams/${examId}/close-preview`).set(auth(teacher)).expect(200);
+    expect(pre.body.inProgressCount).toBe(0);
+    const early = await http.post(`/api/exams/${examId}/publish-results`).set(auth(teacher)).expect(409);
+    expect(early.body.code).toBe('EXAM_NOT_CLOSED');
+    await http.post(`/api/exams/${examId}/close`).set(auth(teacher)).expect(200);
+    const again = await http.post(`/api/exams/${examId}/close`).set(auth(teacher)).expect(409);
+    expect(again.body.code).toBe('EXAM_ALREADY_CLOSED');
+    await http.post(`/api/exams/${examId}/publish-results`).set(auth(teacher)).expect(200);
+    const mine = await http.get('/api/me/attempts').set(auth(student)).expect(200);
+    const row = mine.body.find((e: { examId: string }) => e.examId === examId);
+    expect(row.officialScore).toBe(10); // HIGHEST of 10 and 0
+    const stats = await http.get(`/api/exams/${examId}/stats`).set(auth(teacher)).expect(200);
+    expect(stats.body.submitted).toBe(2);
+    expect(stats.body.highest).toBe(10);
+    expect(stats.body.lowest).toBe(0);
+    const list = await http.get(`/api/exams/${examId}/attempts`).set(auth(teacher)).expect(200);
+    expect(list.body).toHaveLength(3);
+    const detail = await http.get(`/api/exams/${examId}/attempts/${list.body[0].attemptId}`).set(auth(teacher)).expect(200);
+    expect(detail.body.events.length).toBeGreaterThan(0);
+    const xlsx = await http.get(`/api/exams/${examId}/export`).set(auth(teacher)).expect(200);
+    expect(xlsx.headers['content-disposition']).toContain('bang-diem-');
+    const del = await http.delete(`/api/exams/${examId}`).set(auth(teacher)).expect(409);
+    expect(del.body.code).toBe('EXAM_HAS_ATTEMPTS');
+    await http.post(`/api/exams/${examId}/archive`).set(auth(teacher)).send({}).expect(200);
+  });
+});
+
+describe('excel import and anti-cheat', () => {
+  it('imports rows and reports bad rows', async () => {
+    const tpl = await http.get('/api/questions/import/template').set(auth(teacher)).buffer(true).parse((res, cb) => {
+      const chunks: Buffer[] = [];
+      res.on('data', (c: Buffer) => chunks.push(c));
+      res.on('end', () => cb(null, Buffer.concat(chunks)));
+    }).expect(200);
+    const ExcelJS = (await import('exceljs')).default;
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(tpl.body);
+    wb.worksheets[0].addRow(['SC', 'Thiếu đáp án', 'a', 'b', 'c', 'd', '', 'TOP_NET', '', 'NB']);
+    const file = Buffer.from(await wb.xlsx.writeBuffer());
+    const res = await http.post('/api/questions/import').set(auth(teacher)).attach('file', file, 'q.xlsx').expect(200);
+    expect(res.body.imported).toBe(2);
+    expect(res.body.errors).toEqual([{ row: 4, message: expect.any(String) }]);
+  });
+
+  it('auto-submits after more than 3 blurs on an exam', async () => {
+    const now = Date.now();
+    const exam = await http
+      .post('/api/exams')
+      .set(auth(teacher))
+      .send({ title: `Exam ${run}`, type: 'EXAM', durationMinutes: 30, openAt: new Date(now - 60_000), closeAt: new Date(now + 3_600_000) })
+      .expect(201);
+    expect(exam.body.antiCheat).toBe(true);
+    expect(exam.body.maxAttempts).toBe(1);
+    await http.post(`/api/exams/${exam.body.id}/random`).set(auth(teacher)).send({ counts: { NB: 2 } }).expect(200);
+    const pub = await http.post(`/api/exams/${exam.body.id}/publish`).set(auth(teacher)).expect(200);
+    const { body } = await http.post(`/api/join/${pub.body.code}/start`).set(auth(student2)).expect(200);
+    const s = await http.post(`/api/attempts/${body.attemptId}/session`).set(auth(student2)).expect(200);
+    const h = { ...auth(student2), 'X-Attempt-Session': s.body.sessionToken };
+    for (let i = 1; i <= 3; i++) {
+      const r = await http.post(`/api/attempts/${body.attemptId}/events`).set(h).send({ type: 'BLUR' }).expect(200);
+      expect(r.body.outcome).toBe('WARN');
+    }
+    const last = await http.post(`/api/attempts/${body.attemptId}/events`).set(h).send({ type: 'BLUR' }).expect(200);
+    expect(last.body.outcome).toBe('AUTO_SUBMIT');
+    const a = await prisma.attempt.findUniqueOrThrow({ where: { id: body.attemptId } });
+    expect(a.submitReason).toBe('ANTI_CHEAT');
+    const no = await http.get(`/api/join/${pub.body.code}`).set(auth(student2)).expect(409);
+    expect(no.body.code).toBe('NO_ATTEMPTS_LEFT');
+  });
+});

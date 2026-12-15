@@ -6,11 +6,11 @@
   - _Requirements: 5.1, 3.1_
 - [ ] 3. `docker-compose.yml` với healthcheck, volume, giới hạn bộ nhớ, profile `neo4j`; `.env.example`
   - _Requirements: 1.2, 2.2, 5.1, 5.3_
-- [ ] 4. Script seed nạp Neo4j có chờ sẵn sàng và bỏ qua khi đã có dữ liệu
+- [x] 4. Script seed nạp Neo4j có chờ sẵn sàng và bỏ qua khi đã có dữ liệu
   - _Requirements: 5.2_
 - [ ] 5. GitHub Actions chạy typecheck, unit, e2e, build frontend
   - _Requirements: 5.5_
-- [ ] 6. Script đo tải 100 học sinh lưu đồng thời
+- [x] 6. Script đo tải 100 học sinh lưu đồng thời
   - _Requirements: 1.1_
 - [ ] 7. Hướng dẫn triển khai AWS `deploy/AWS-DEPLOY.md` (EC2 c7i-flex.large, security group, Docker, .env, chạy, HTTPS tùy chọn, tắt máy để tiết kiệm credit, phương án 2 GB và AuraDB)
   - _Requirements: 5.3, 5.4_

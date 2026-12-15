@@ -1,28 +1,28 @@
 # Implementation Plan – Vào thi và làm bài
 
-- [ ] 1. Mô hình `Attempt`, `Answer`, `AttemptEvent` trong Prisma
+- [x] 1. Mô hình `Attempt`, `Answer`, `AttemptEvent` trong Prisma
   - _Requirements: 1.6, 4.3, 5.3_
 
-- [ ] 2. Hàm thuần và unit test
-- [ ] 2.1 `computeDeadline` (BR-10), `acceptsAnswerAt` (BR-16)
+- [x] 2. Hàm thuần và unit test
+- [x] 2.1 `computeDeadline` (BR-10), `acceptsAnswerAt` (BR-16)
   - _Requirements: 3.1, 3.2_
-- [ ] 2.2 `buildAttemptOrder` (BR-14), `joinCheck` (BR-09, BR-11, BR-12)
+- [x] 2.2 `buildAttemptOrder` (BR-14), `joinCheck` (BR-09, BR-11, BR-12)
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7_
-- [ ] 2.3 `blurOutcome` (BR-17)
+- [x] 2.3 `blurOutcome` (BR-17)
   - _Requirements: 5.2_
 
-- [ ] 3. API vào thi: xem thông tin theo mã, bắt đầu hoặc tiếp tục lượt
+- [x] 3. API vào thi: xem thông tin theo mã, bắt đầu hoặc tiếp tục lượt
   - _Requirements: 1.1–1.7_
 
-- [ ] 4. API làm bài
-- [ ] 4.1 Cấp phiên thiết bị, trả dữ liệu làm bài không có đáp án đúng
+- [x] 4. API làm bài
+- [x] 4.1 Cấp phiên thiết bị, trả dữ liệu làm bài không có đáp án đúng
   - _Requirements: 2.3, 4.3, 4.4_
-- [ ] 4.2 Lưu câu trả lời và đánh dấu, kiểm tra token, hạn nộp, trạng thái, tài khoản
+- [x] 4.2 Lưu câu trả lời và đánh dấu, kiểm tra token, hạn nộp, trạng thái, tài khoản
   - _Requirements: 4.1, 2.2_
-- [ ] 4.3 Ghi sự kiện rời màn hình/sao chép, xử lý vượt ngưỡng
+- [x] 4.3 Ghi sự kiện rời màn hình/sao chép, xử lý vượt ngưỡng
   - _Requirements: 5.1, 5.2, 5.3_
 
-- [ ] 5. Realtime: `AttemptsGateway` (phòng theo lượt, `time`, `locked`, `deadline-changed`, `submitted`)
+- [x] 5. Realtime: `AttemptsGateway` (phòng theo lượt, `time`, `locked`, `deadline-changed`, `submitted`)
   - _Requirements: 3.2, 3.3, 4.4_
 
 - [ ] 6. Frontend
@@ -33,5 +33,5 @@
 - [ ] 6.3 `TakeExamPage`: câu hỏi, bảng số câu, đánh dấu, đồng hồ, banner mất kết nối, màn hình khóa thiết bị, chống gian lận
   - _Requirements: 2.1, 2.2, 4.4, 5.1_
 
-- [ ] 7. E2E cho vào thi, tiếp tục lượt, khóa thiết bị, lưu trễ
+- [x] 7. E2E cho vào thi, tiếp tục lượt, khóa thiết bị, lưu trễ
   - _Requirements: 1.7, 2.3, 4.4_
