@@ -40,6 +40,9 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: backend/package-lock.json
+      - name: Question bank text has no glued words
+        run: python3 neo4j/tools/fix_glued_words.py --check
+        working-directory: .
       - run: npm ci
       - run: npx prisma generate
       - run: npm run typecheck
