@@ -52,6 +52,7 @@ model ExamQuestion {
 | `GET /exams/:id` | chi tiết + câu hỏi (kèm nội dung từ Neo4j khi Nháp, từ snapshot khi đã xuất bản) + tổng điểm |
 | `PATCH /exams/:id` | sửa cài đặt (Nháp: mọi trường; đã xuất bản: xem exam-lifecycle) |
 | `PUT /exams/:id/questions` | thay toàn bộ danh sách `[{questionId, points}]` theo thứ tự (chọn tay) |
+| `GET /exams/:id/random-pool?topicIds=&lessonIds=&replace=` | `{levels: [{id, name, available}]}`: số câu còn bốc được ở mỗi mức (`availableByLevel`) |
 | `POST /exams/:id/random` | `{counts: {NB: 5, TH: 3, ...}, topicIds?, lessonIds?, replace?: boolean}` |
 | `POST /exams/:id/split-points` | chia đều 10 điểm |
 | `GET /exams/:id/preview` | đề ở dạng học sinh thấy (không có `isCorrect`), đã trộn nếu bật |
@@ -60,13 +61,14 @@ model ExamQuestion {
 - `normalizeExamSettings(input)`: EXAM → `maxAttempts = 1`, `antiCheat` mặc định `true`, bắt buộc `openAt/closeAt`; kiểm tra `closeAt > openAt`, thời lượng > 0. Trả `{settings, errors}`.
 - `splitPoints(n)`: `base = floor(10/n * 100)/100`; n-1 câu nhận `base`, câu cuối nhận `10 - base*(n-1)` làm tròn 2 chữ số. Tính bằng số nguyên "phần trăm điểm" để tránh sai số dấu phẩy động.
 - `sumPoints(points[])` tính theo phần trăm điểm.
+- `availableByLevel(poolByLevel, exclude)`: số câu khác nhau còn lại ở mỗi mức sau khi trừ câu đã có trong đề.
 - `pickRandomByLevel(poolByLevel, counts, rng, exclude)`: Fisher–Yates trên từng mức; nếu thiếu trả `{ok: false, shortages: [{levelId, requested, available}]}`.
 
 ## Error Handling
 | Mã | Thông điệp |
 |---|---|
 | `EXAM_SETTINGS_INVALID` | Cài đặt đề chưa hợp lệ (kèm danh sách trường) |
-| `NOT_ENOUGH_QUESTIONS` | Không đủ câu: Nhận biết thiếu 2, Vận dụng thiếu 1 … |
+| `NOT_ENOUGH_QUESTIONS` | Không đủ câu: Nhận biết cần 5, chỉ còn 3; Vận dụng cần 2, chỉ còn 1 |
 | `EXAM_NOT_DRAFT` | Chỉ sửa được câu hỏi khi đề còn Nháp |
 
 ## Testing Strategy

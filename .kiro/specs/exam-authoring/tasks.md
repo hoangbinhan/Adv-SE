@@ -22,6 +22,8 @@
   - _Requirements: 3.1, 3.2, 3.3_
 - [x] 3.5 Xem trước dạng học sinh, không lộ đáp án
   - _Requirements: 4.1_
+- [x] 3.6 `GET /exams/:id/random-pool` + `availableByLevel`; hộp bốc ngẫu nhiên chỉ hiện mức còn câu, ghi số câu còn lại, chặn nhập quá (bỏ ô Vận dụng cao khi ngân hàng chưa có câu)
+  - _Requirements: 2.3, 2.5_
 
 - [x] 4. Giao diện `ExamEditorPage`: form cài đặt (ẩn/khóa trường theo BR-11), bảng câu hỏi có điểm, `QuestionPickerDialog`, `RandomPickDialog`, nút "Chia đều 10 điểm", trang xem trước
   - _Requirements: 1.1, 2.1, 2.2, 3.2, 4.1_

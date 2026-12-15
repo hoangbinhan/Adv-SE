@@ -1,4 +1,4 @@
-import { pickRandomByLevel, seededRng, shuffle } from './random';
+import { availableByLevel, pickRandomByLevel, seededRng, shuffle } from './random';
 
 const pool = {
   NB: ['n1', 'n2', 'n3', 'n4', 'n5'],
@@ -36,5 +36,11 @@ describe('pickRandomByLevel (FR-11, BR-08)', () => {
   it('shuffle keeps every element', () => {
     const items = Array.from({ length: 50 }, (_, i) => i);
     expect(shuffle(items, seededRng(5)).sort((a, b) => a - b)).toEqual(items);
+  });
+});
+
+describe('availableByLevel (FR-11)', () => {
+  it('counts distinct questions per level, minus those already in the exam', () => {
+    expect(availableByLevel({ NB: ['a', 'b', 'b', 'c'], TH: ['d'], VDC: [] }, ['a', 'd'])).toEqual({ NB: 2, TH: 0, VDC: 0 });
   });
 });

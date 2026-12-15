@@ -3,7 +3,7 @@ import { Interval } from '@nestjs/schedule';
 import { Exam, Prisma } from '@prisma/client';
 import {
   allowedEditsFor, buildAttemptOrder, canArchiveExam, canDeleteExam, canPublish, computeDeadline, ExamSettings,
-  generateExamCode, isValidPoints, nextExamStatus, normalizeExamSettings, pickRandomByLevel, splitPoints, statusAfterPublish,
+  availableByLevel, generateExamCode, isValidPoints, nextExamStatus, normalizeExamSettings, pickRandomByLevel, splitPoints, statusAfterPublish,
   sumPoints,
 } from '../domain';
 import { AppError, Errors } from '../common/errors';
@@ -209,12 +209,24 @@ export class ExamsService {
     const res = pickRandomByLevel(pool, counts, Math.random, current.map((c) => c.questionId));
     if (!res.ok) {
       const levels = await this.levelNames();
-      const text = res.shortages.map((s) => `${levels.get(s.levelId) ?? s.levelId} thiếu ${s.missing}`).join(', ');
+      const text = res.shortages
+        .map((s) => `${levels.get(s.levelId) ?? s.levelId} cần ${s.requested}, chỉ còn ${s.available}`)
+        .join('; ');
       throw new AppError('NOT_ENOUGH_QUESTIONS', `Không đủ câu: ${text}`, 400, { shortages: res.shortages });
     }
     const ids = [...current.map((c) => c.questionId), ...res.picked];
     const pts = splitPoints(ids.length);
     return this.setQuestions(id, userId, { items: ids.map((questionId, i) => ({ questionId, points: pts[i] })) });
+  }
+
+  /** FR-11: levels with how many questions can still be picked (empty levels have 0). */
+  async randomPool(id: string, userId: string, q: { topicIds?: string[]; lessonIds?: string[]; replace?: boolean }) {
+    await this.assertDraft(id, userId);
+    const current = q.replace ? [] : await this.prisma.examQuestion.findMany({ where: { examId: id }, select: { questionId: true } });
+    const pool = await this.questions.poolByLevel({ ownerId: userId, scope: 'all', topicIds: q.topicIds, lessonIds: q.lessonIds });
+    const available = availableByLevel(pool, current.map((c) => c.questionId));
+    const c = await this.questions.curriculum();
+    return { levels: c.levels.map((l) => ({ id: l.id, name: l.name, available: available[l.id] ?? 0 })) };
   }
 
   private async levelNames() {
