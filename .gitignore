@@ -7,3 +7,5 @@ coverage/
 frontend/dist/
 backend/uploads/
 *.tsbuildinfo
+__pycache__/
+*.pyc
