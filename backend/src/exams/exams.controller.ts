@@ -38,6 +38,18 @@ export class ExamsController {
     return this.exams.setQuestions(id, me.id, dto);
   }
 
+  @Get(':id/random-pool')
+  randomPool(
+    @CurrentUser() me: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Query('topicIds') topicIds?: string,
+    @Query('lessonIds') lessonIds?: string,
+    @Query('replace') replace?: string,
+  ) {
+    const list = (v?: string) => (v ? v.split(',').filter(Boolean) : undefined);
+    return this.exams.randomPool(id, me.id, { topicIds: list(topicIds), lessonIds: list(lessonIds), replace: replace === 'true' });
+  }
+
   @Post(':id/random')
   @HttpCode(200)
   random(@CurrentUser() me: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body() dto: RandomPickDto) {

@@ -110,6 +110,10 @@ describe('exam flow', () => {
     examId = exam.body.id;
     const short = await http.post(`/api/exams/${examId}/random`).set(auth(teacher)).send({ counts: { VD: 999 } }).expect(400);
     expect(short.body.code).toBe('NOT_ENOUGH_QUESTIONS');
+    const pool = await http.get(`/api/exams/${examId}/random-pool?topicIds=TOP_NET`).set(auth(teacher)).expect(200);
+    const byLevel = Object.fromEntries(pool.body.levels.map((l: { id: string; available: number }) => [l.id, l.available]));
+    expect(byLevel.NB).toBeGreaterThanOrEqual(3);
+    expect(byLevel.VDC).toBe(0);
     const picked = await http.post(`/api/exams/${examId}/random`).set(auth(teacher)).send({ counts: { NB: 3 }, topicIds: ['TOP_NET'] }).expect(200);
     expect(picked.body.questions).toHaveLength(3);
     expect(picked.body.totalPoints).toBe(10);

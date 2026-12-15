@@ -26,6 +26,7 @@ Hiện thực **Yêu cầu 3 – Tạo đề** của Spec 3: cài đặt đề, 
 2. WHEN giáo viên bốc ngẫu nhiên với số câu cho từng mức độ (có thể giới hạn theo chương/bài) THEN THE Hệ thống SHALL chọn một lần, lưu vào đề để mọi học sinh cùng bộ câu, không lặp câu. (FR-11, BR-08)
 3. IF ở một mức độ không đủ câu THEN THE Hệ thống SHALL báo số câu thiếu ở từng mức độ và không thay đổi đề. (BR-08)
 4. IF một câu đã có trong đề THEN THE Hệ thống SHALL không thêm lần nữa.
+5. WHEN giáo viên mở hộp bốc ngẫu nhiên THEN THE Hệ thống SHALL chỉ hiện ô nhập cho mức độ còn câu để bốc (theo chương đã chọn, trừ câu đã có trong đề), ghi số câu còn lại dưới mỗi ô và không cho bốc quá số đó; mức độ không còn câu (ví dụ ngân hàng hiện chưa có câu Vận dụng cao) được ẩn và nêu tên trong một dòng ghi chú. (FR-11)
 
 ### Requirement 3: Điểm từng câu
 **User Story:** Là giáo viên, tôi muốn thang điểm luôn đúng 10.

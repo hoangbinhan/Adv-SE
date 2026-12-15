@@ -57,3 +57,14 @@ export function pickRandomByLevel(
   if (shortages.length) return { ok: false, shortages };
   return { ok: true, picked };
 }
+
+/**
+ * FR-11: how many questions each level still offers (pool minus `exclude`),
+ * so the form only shows levels that can actually be picked.
+ */
+export function availableByLevel(poolByLevel: Record<string, string[]>, exclude: Iterable<string> = []): Record<string, number> {
+  const excluded = new Set(exclude);
+  return Object.fromEntries(
+    Object.entries(poolByLevel).map(([levelId, ids]) => [levelId, [...new Set(ids)].filter((id) => !excluded.has(id)).length]),
+  );
+}
