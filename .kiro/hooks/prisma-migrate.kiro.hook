@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Nhắc tạo migration",
+  "description": "Khi schema.prisma thay đổi, tạo migration và cập nhật Data Models trong design.md.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["backend/prisma/schema.prisma"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "schema.prisma changed. Run `cd backend && npx prisma migrate dev --name <short-name>` against the local database, then update the Data Models section of the affected .kiro/specs/*/design.md."
+  }
+}

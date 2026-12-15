@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Kiểm tra chữ tiếng Việt trên giao diện",
+  "description": "Khi lưu file giao diện, kiểm tra không còn chuỗi tiếng Anh hiển thị cho người dùng.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["frontend/src/**/*.tsx"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Scan the saved file for user-visible English strings (button labels, headings, messages). Replace them with natural Vietnamese following .kiro/steering/frontend-ui.md. Ignore code identifiers and comments."
+  }
+}
