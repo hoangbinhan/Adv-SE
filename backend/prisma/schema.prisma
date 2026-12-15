@@ -1,0 +1,189 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x", "linux-musl-arm64-openssl-3.0.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- auth-accounts ----------
+enum Role {
+  ADMIN
+  TEACHER
+  STUDENT
+}
+
+model User {
+  id           String    @id @default(uuid())
+  username     String    @unique
+  passwordHash String
+  fullName     String
+  role         Role      @default(STUDENT)
+  locked       Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  exams        Exam[]
+  attempts     Attempt[]
+}
+
+// ---------- exam-authoring / exam-lifecycle ----------
+enum ExamType {
+  EXAM
+  QUIZ
+}
+
+enum ExamStatus {
+  DRAFT
+  SCHEDULED
+  OPEN
+  CLOSED
+  PUBLISHED
+}
+
+enum ScoringMethod {
+  HIGHEST
+  LATEST
+  AVERAGE
+}
+
+enum AntiCheatAction {
+  AUTO_SUBMIT
+  LOG_ONLY
+}
+
+enum QuestionType {
+  SINGLE_CHOICE
+  TRUE_FALSE
+}
+
+model Exam {
+  id                   String          @id @default(uuid())
+  ownerId              String
+  owner                User            @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  title                String
+  type                 ExamType        @default(QUIZ)
+  durationMinutes      Int
+  openAt               DateTime?
+  closeAt              DateTime?
+  maxAttempts          Int             @default(1)
+  scoringMethod        ScoringMethod   @default(HIGHEST)
+  roundingStep         Decimal         @default(0.25) @db.Decimal(3, 2)
+  shuffleQuestions     Boolean         @default(true)
+  shuffleOptions       Boolean         @default(true)
+  showAnswers          Boolean         @default(false)
+  showScoreImmediately Boolean         @default(false)
+  antiCheat            Boolean         @default(false)
+  antiCheatAction      AntiCheatAction @default(AUTO_SUBMIT)
+  status               ExamStatus      @default(DRAFT)
+  archived             Boolean         @default(false)
+  code                 String?         @unique
+  publishedAt          DateTime?
+  closedAt             DateTime?
+  resultsPublishedAt   DateTime?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  questions            ExamQuestion[]
+  attempts             Attempt[]
+
+  @@index([ownerId])
+  @@index([status])
+}
+
+model ExamQuestion {
+  id         String        @id @default(uuid())
+  examId     String
+  exam       Exam          @relation(fields: [examId], references: [id], onDelete: Cascade)
+  questionId String
+  position   Int
+  points     Decimal       @db.Decimal(5, 2)
+  // snapshot taken on publish (BR-04)
+  content    String?
+  type       QuestionType?
+  options    Json?
+  levelId    String?
+  topicId    String?
+  answers    Answer[]
+
+  @@unique([examId, questionId])
+  @@index([questionId])
+}
+
+// ---------- exam-taking / submission-grading ----------
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  GRADED
+}
+
+enum SubmitReason {
+  MANUAL
+  TIMEOUT
+  EXAM_CLOSED
+  ANTI_CHEAT
+  ACCOUNT_LOCKED
+}
+
+enum AttemptEventType {
+  START
+  RESUME
+  DEVICE_TAKEOVER
+  BLUR
+  COPY
+  SAVE_REJECTED
+  SUBMIT
+}
+
+model Attempt {
+  id            String         @id @default(uuid())
+  examId        String
+  exam          Exam           @relation(fields: [examId], references: [id], onDelete: Restrict)
+  studentId     String
+  student       User           @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  attemptNo     Int
+  status        AttemptStatus  @default(IN_PROGRESS)
+  startedAt     DateTime       @default(now())
+  deadlineAt    DateTime
+  submittedAt   DateTime?
+  gradedAt      DateTime?
+  submitReason  SubmitReason?
+  questionOrder String[]
+  optionOrder   Json
+  activeSession String?
+  blurCount     Int            @default(0)
+  rawScore      Decimal?       @db.Decimal(5, 2)
+  score         Decimal?       @db.Decimal(4, 2)
+  answers       Answer[]
+  events        AttemptEvent[]
+
+  @@unique([examId, studentId, attemptNo])
+  @@index([status, deadlineAt])
+  @@index([studentId])
+}
+
+model Answer {
+  id             String       @id @default(uuid())
+  attemptId      String
+  attempt        Attempt      @relation(fields: [attemptId], references: [id], onDelete: Restrict)
+  examQuestionId String
+  examQuestion   ExamQuestion @relation(fields: [examQuestionId], references: [id], onDelete: Restrict)
+  optionId       String?
+  flagged        Boolean      @default(false)
+  savedAt        DateTime     @default(now())
+  isCorrect      Boolean?
+  pointsAwarded  Decimal?     @db.Decimal(5, 2)
+
+  @@unique([attemptId, examQuestionId])
+}
+
+model AttemptEvent {
+  id        String           @id @default(uuid())
+  attemptId String
+  attempt   Attempt          @relation(fields: [attemptId], references: [id], onDelete: Restrict)
+  type      AttemptEventType
+  at        DateTime         @default(now())
+  meta      Json?
+
+  @@index([attemptId])
+}
