@@ -16,7 +16,7 @@ Hệ thống web để giáo viên soạn câu hỏi, tạo đề, tổ chức t
 1. WHEN người dùng nhập đúng tên đăng nhập và mật khẩu, THE Hệ thống SHALL đăng nhập theo vai trò và cho phép đăng xuất. (FR-01)
 2. WHEN học sinh đăng ký, THE Hệ thống SHALL cho tạo tên đăng nhập (có thể là mã học sinh do nhà trường cấp) và mật khẩu, rồi tạo tài khoản STUDENT. (FR-02)
 3. IF tên đăng nhập đã tồn tại, THEN THE Hệ thống SHALL báo "Tên đăng nhập đã được sử dụng". (BR-30)
-4. THE Hệ thống SHALL chỉ cho ADMIN tạo tài khoản giáo viên, khóa, mở khóa, đặt lại mật khẩu, đổi vai trò. (FR-03)
+4. THE Hệ thống SHALL chỉ cho ADMIN tạo tài khoản (giáo viên, học sinh hoặc quản trị), khóa, mở khóa, đặt lại mật khẩu, đổi vai trò. Học sinh vẫn tự đăng ký được (FR-02); ADMIN tạo thêm cho trường hợp nhà trường cấp sẵn tài khoản. (FR-03)
 5. IF tài khoản bị khóa, THEN THE Hệ thống SHALL từ chối đăng nhập và giữ nguyên dữ liệu. (BR-30)
 6. WHERE có chức năng hồ sơ, THE Hệ thống SHALL cho đổi mật khẩu và họ tên. (FR-04, nên có)
 7. IF người dùng truy cập chức năng hoặc dữ liệu không thuộc quyền, THEN THE Hệ thống SHALL từ chối. ADMIN không được sửa điểm hay câu hỏi; giáo viên không được xem bài thi của người khác. (NFR-04)
@@ -112,6 +112,15 @@ Hệ thống web để giáo viên soạn câu hỏi, tạo đề, tổ chức t
 9. THE Hệ thống SHALL cho giáo viên xem từng bài làm và số lần rời màn hình. (FR-32)
 10. WHERE có xuất Excel, THE Hệ thống SHALL xuất bảng điểm. (FR-33, nên có)
 11. THE Hệ thống SHALL không bao giờ xóa lượt làm và câu trả lời. (BR-24)
+
+### Yêu cầu 10: Tổng quan và học sinh của giáo viên
+**User story:** Là giáo viên, tôi muốn xem tổng quan các đề của mình và quản lý học sinh mình dạy theo lớp.
+1. WHEN giáo viên đăng nhập, THE Hệ thống SHALL mở trang tổng quan: số đề theo trạng thái, số lượt nộp, số lượt đang làm, số học sinh, điểm trung bình, tỉ lệ đạt, phổ điểm, hoạt động 14 ngày, đề sắp mở/đóng, đề chờ công bố, lượt nộp mới nhất. (FR-34)
+2. THE Hệ thống SHALL cho giáo viên tạo, đổi tên, xóa lớp của mình và thêm học sinh vào lớp bằng tên đăng nhập (dán nhiều tên một lần). (FR-35)
+3. IF tên đăng nhập không tồn tại, không phải học sinh hoặc đã có trong lớp, THEN THE Hệ thống SHALL bỏ qua tên đó và báo lại từng nhóm. (BR-32)
+4. THE Hệ thống SHALL coi "học sinh của tôi" là học sinh trong các lớp của giáo viên cộng với học sinh đã làm đề của giáo viên đó. (BR-33)
+5. THE Hệ thống SHALL cho giáo viên xem từng học sinh: lớp, số đề đã làm, điểm chính thức từng đề, lần nộp gần nhất, số lần bị nộp tự động vì rời màn hình; chỉ tính trên đề của chính giáo viên đó. (FR-36, BR-33, NFR-04)
+6. WHEN giáo viên xóa lớp hoặc gỡ học sinh khỏi lớp, THE Hệ thống SHALL chỉ xóa danh sách lớp, không xóa tài khoản và bài làm. (BR-32, BR-24)
 
 ## Yêu cầu phi chức năng
 1. THE Hệ thống SHALL chịu 100 học sinh đồng thời, lưu một câu dưới 1 giây. (NFR-01)

@@ -26,7 +26,7 @@ sequenceDiagram
 | `AuthService` | so khớp bcrypt, ký JWT `{sub, role}` hạn 12h |
 | `JwtStrategy` | nạp user, ném `UnauthorizedException` nếu không tồn tại/bị khóa |
 | `RolesGuard` + `@Roles()` | chặn theo vai trò (403) |
-| `AdminUsersController` | `GET /admin/users`, `POST /admin/users` (tạo TEACHER hoặc ADMIN), `PATCH /admin/users/:id` với `{locked?, role?, password?, fullName?}` |
+| `AdminUsersController` | `GET /admin/users`, `POST /admin/users` (tạo TEACHER, STUDENT hoặc ADMIN; mặc định TEACHER), `PATCH /admin/users/:id` với `{locked?, role?, password?, fullName?}` |
 | `ProfileController` | `PATCH /me` `{fullName?, currentPassword?, newPassword?}` |
 | `UsersService.lock()` | khóa user rồi gọi `GradingService.autoSubmitForUser()` (BR-27) |
 | Frontend | `AuthProvider` (context + localStorage), `RequireRole` route guard, trang `LoginPage`, `RegisterPage`, `ProfilePage`, `AdminUsersPage` |
