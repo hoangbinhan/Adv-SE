@@ -41,3 +41,5 @@ docker-compose.yml
 - Mã nguồn, tên biến, commit message bằng **tiếng Anh**; nội dung giao diện và spec bằng **tiếng Việt**.
 - Mỗi mã lỗi nghiệp vụ là một hằng trong `backend/src/common/errors.ts`, kèm thông điệp tiếng Việt hiển thị cho người dùng.
 - Mỗi commit tương ứng một nhóm task trong `tasks.md`; tick `[x]` khi task hoàn thành.
+- Spec mới theo cùng khuôn: mỗi Requirement trong `requirements.md` có dòng `**User Story:** Là <vai trò>, tôi muốn <việc>, để <lợi ích>.` rồi tới tiêu chí chấp nhận EARS; `design.md` có đủ sáu mục `Overview`, `Architecture`, `Components and Interfaces`, `Data Models`, `Error Handling`, `Testing Strategy` (mục không áp dụng thì ghi rõ, ví dụ "Không thay đổi dữ liệu").
+- Tham chiếu file trong spec dùng đường dẫn tính từ gốc workspace (ví dụ `requirements.md`, `.kiro/specs/exam-taking/design.md`), không dùng `../`.

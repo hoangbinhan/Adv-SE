@@ -11,7 +11,7 @@ Hiện thực **Spec 2 – Ngân hàng câu hỏi**. Câu hỏi lưu trong Neo4j
 ## Requirements
 
 ### Requirement 1: Thêm, sửa, xóa câu hỏi
-**User Story:** Là giáo viên, tôi muốn quản lý câu hỏi của mình để dùng tạo đề.
+**User Story:** Là giáo viên, tôi muốn thêm, sửa, xóa câu hỏi của mình, để có nguồn câu dùng khi tạo đề.
 
 #### Acceptance Criteria
 1. THE Hệ thống SHALL cho giáo viên thêm, sửa, xóa câu hỏi loại `SINGLE_CHOICE` và `TRUE_FALSE` của chính mình. (FR-05)
@@ -22,7 +22,7 @@ Hiện thực **Spec 2 – Ngân hàng câu hỏi**. Câu hỏi lưu trong Neo4j
 6. IF giáo viên sửa hoặc xóa câu thuộc ngân hàng chung hoặc của giáo viên khác THEN THE Hệ thống SHALL từ chối và gợi ý "Nhân bản" để tạo bản của mình.
 
 ### Requirement 2: Tìm kiếm và lọc
-**User Story:** Là giáo viên, tôi muốn tìm nhanh câu hỏi phù hợp.
+**User Story:** Là giáo viên, tôi muốn tìm và lọc câu hỏi theo chương, bài, mức độ, để chọn nhanh câu phù hợp.
 
 #### Acceptance Criteria
 1. THE Hệ thống SHALL cho tìm theo nội dung và lọc theo môn, chương, bài, mức độ, nguồn (của tôi / ngân hàng chung). (FR-07)
@@ -30,14 +30,14 @@ Hiện thực **Spec 2 – Ngân hàng câu hỏi**. Câu hỏi lưu trong Neo4j
 3. THE Hệ thống SHALL trả cây chương trình (môn → chương → bài) kèm số câu ở mỗi nút để giáo viên duyệt.
 
 ### Requirement 3: Nhập câu hỏi từ Excel (nên có)
-**User Story:** Là giáo viên, tôi muốn nhập nhiều câu một lúc.
+**User Story:** Là giáo viên, tôi muốn nhập nhiều câu hỏi từ file Excel, để không phải gõ từng câu.
 
 #### Acceptance Criteria
 1. WHERE có chức năng nhập Excel THE Hệ thống SHALL cung cấp file mẫu và nhập câu hỏi theo mẫu. (FR-08)
 2. IF một dòng sai (thiếu nội dung, sai mã chương/mức độ, vi phạm BR-01) THEN THE Hệ thống SHALL bỏ qua dòng đó và báo số dòng kèm lý do; các dòng hợp lệ vẫn được nhập.
 
 ### Requirement 4: Bảo vệ câu hỏi đã dùng
-**User Story:** Là giáo viên, tôi muốn đề đã phát hành không bị thay đổi ngầm.
+**User Story:** Là giáo viên, tôi muốn đề đã phát hành không đổi khi câu gốc bị sửa, để kết quả thi luôn khớp với đề học sinh đã làm.
 
 #### Acceptance Criteria
 1. IF câu hỏi đã nằm trong đề đã xuất bản (trạng thái khác `DRAFT`) THEN THE Hệ thống SHALL chặn sửa, xóa và gợi ý nhân bản. (BR-04)

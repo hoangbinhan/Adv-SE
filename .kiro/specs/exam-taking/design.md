@@ -21,6 +21,33 @@ sequenceDiagram
   API-->>S: {savedAt, serverNow}
 ```
 
+## Architecture
+`AttemptsModule` (`backend/src/attempts/`): `AttemptsController` + `AttemptsService` đọc ghi Postgres (`Attempt`, `Answer`, `AttemptEvent`). `AttemptsGateway` (`backend/src/realtime/`) giữ phòng Socket.IO `attempt:<id>` để gửi giờ, khóa thiết bị và báo đã nộp. Nộp bài chuyển cho `GradingService` (spec submission-grading). Khi làm bài không gọi Neo4j vì câu hỏi đã nằm trong snapshot lúc xuất bản. Frontend xem mục Components and Interfaces.
+
+## Components and Interfaces
+| Route | Mô tả |
+|---|---|
+| `GET /time` | `{serverNow}` (công khai) |
+| `GET /join/:code` | thông tin vào thi hoặc lỗi BR-09/BR-11 |
+| `POST /join/:code/start` | tạo hoặc tiếp tục lượt (BR-12) |
+| `POST /attempts/:id/session` | cấp `sessionToken`, trả dữ liệu làm bài |
+| `PUT /attempts/:id/answers/:eqId` | `{optionId \| null, flagged?}`; upsert; kiểm tra `acceptsAnswerAt` (BR-16), token, trạng thái, tài khoản |
+| `POST /attempts/:id/events` | `{type: BLUR \| COPY}`; BLUR tăng `blurCount`, vượt 3 → theo `antiCheatAction` |
+| `POST /attempts/:id/submit` | xem spec submission-grading |
+| Socket `/attempts` | `join {attemptId, token}`; server phát `time`, `locked`, `deadline-changed`, `submitted` |
+
+### Hàm thuần
+- `computeDeadline(startedAt, durationMinutes, closeAt)` = min (BR-10).
+- `buildAttemptOrder(examQuestions, {shuffleQuestions, shuffleOptions}, rng)`; câu `TRUE_FALSE` không trộn phương án.
+- `joinCheck(exam, now, {attemptsUsed, hasInProgress})` → `{ok, info}` hoặc mã lỗi `INVALID_CODE | NOT_OPEN_YET | EXAM_ENDED | NO_ATTEMPTS_LEFT`.
+- `acceptsAnswerAt(deadlineAt, now, graceSeconds = 30)` (BR-16).
+- `blurOutcome(blurCount, antiCheatAction)` → `'WARN' | 'AUTO_SUBMIT' | 'LOG'` (BR-17, ngưỡng 3).
+
+### Frontend
+- `lib/server-clock.ts`: đồng bộ offset, hook `useServerClock()`.
+- `lib/answer-queue.ts`: hàng đợi theo `examQuestionId` (chỉ giữ giá trị mới nhất), lưu `localStorage`, gửi lại khi `online`/socket kết nối lại, dừng khi nhận `DEVICE_LOCKED`/`ATTEMPT_CLOSED`.
+- `TakeExamPage`: một câu mỗi màn hình trên mobile, bảng số câu dạng lưới, banner "Mất kết nối", hộp cảnh báo rời màn hình, chặn `copy/cut/contextmenu` khi bật chống gian lận.
+
 ## Data Models
 ```prisma
 model Attempt {
@@ -61,30 +88,6 @@ model AttemptEvent {      // NFR-07
   meta      Json?
 }
 ```
-
-## Components and Interfaces
-| Route | Mô tả |
-|---|---|
-| `GET /time` | `{serverNow}` (công khai) |
-| `GET /join/:code` | thông tin vào thi hoặc lỗi BR-09/BR-11 |
-| `POST /join/:code/start` | tạo hoặc tiếp tục lượt (BR-12) |
-| `POST /attempts/:id/session` | cấp `sessionToken`, trả dữ liệu làm bài |
-| `PUT /attempts/:id/answers/:eqId` | `{optionId \| null, flagged?}`; upsert; kiểm tra `acceptsAnswerAt` (BR-16), token, trạng thái, tài khoản |
-| `POST /attempts/:id/events` | `{type: BLUR \| COPY}`; BLUR tăng `blurCount`, vượt 3 → theo `antiCheatAction` |
-| `POST /attempts/:id/submit` | xem spec submission-grading |
-| Socket `/attempts` | `join {attemptId, token}`; server phát `time`, `locked`, `deadline-changed`, `submitted` |
-
-### Hàm thuần
-- `computeDeadline(startedAt, durationMinutes, closeAt)` = min (BR-10).
-- `buildAttemptOrder(examQuestions, {shuffleQuestions, shuffleOptions}, rng)`; câu `TRUE_FALSE` không trộn phương án.
-- `joinCheck(exam, now, {attemptsUsed, hasInProgress})` → `{ok, info}` hoặc mã lỗi `INVALID_CODE | NOT_OPEN_YET | EXAM_ENDED | NO_ATTEMPTS_LEFT`.
-- `acceptsAnswerAt(deadlineAt, now, graceSeconds = 30)` (BR-16).
-- `blurOutcome(blurCount, antiCheatAction)` → `'WARN' | 'AUTO_SUBMIT' | 'LOG'` (BR-17, ngưỡng 3).
-
-### Frontend
-- `lib/server-clock.ts`: đồng bộ offset, hook `useServerClock()`.
-- `lib/answer-queue.ts`: hàng đợi theo `examQuestionId` (chỉ giữ giá trị mới nhất), lưu `localStorage`, gửi lại khi `online`/socket kết nối lại, dừng khi nhận `DEVICE_LOCKED`/`ATTEMPT_CLOSED`.
-- `TakeExamPage`: một câu mỗi màn hình trên mobile, bảng số câu dạng lưới, banner "Mất kết nối", hộp cảnh báo rời màn hình, chặn `copy/cut/contextmenu` khi bật chống gian lận.
 
 ## Error Handling
 | Mã | Thông điệp |

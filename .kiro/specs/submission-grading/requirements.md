@@ -6,13 +6,14 @@ Hiện thực **Yêu cầu 7 (Nộp bài)** của Spec 4 và **Yêu cầu 8 (Ch�
 ## Requirements
 
 ### Requirement 1: Học sinh nộp bài
-**User Story:** Là học sinh, tôi muốn bài luôn được ghi nhận khi kết thúc.
+**User Story:** Là học sinh, tôi muốn nộp bài khi làm xong và biết còn bao nhiêu câu chưa làm, để không nộp nhầm.
 
 #### Acceptance Criteria
 1. WHEN học sinh bấm "Nộp bài" THEN THE Hệ thống SHALL hỏi xác nhận kèm số câu chưa làm và vẫn cho nộp. (FR-24, BR-26)
 2. WHEN học sinh xác nhận nộp THEN THE Hệ thống SHALL gửi nốt hàng đợi câu trả lời trước khi nộp.
 
 ### Requirement 2: Tự nộp
+**User Story:** Là giáo viên, tôi muốn bài tự nộp khi hết giờ hoặc khi đề đóng, để mọi lượt làm đều có kết quả kể cả khi học sinh đóng trình duyệt.
 #### Acceptance Criteria
 1. WHEN hết giờ của lượt làm THEN THE Hệ thống SHALL tự nộp các câu đã lưu, kể cả khi trình duyệt đã đóng. (FR-25, BR-25)
 2. WHEN bài thi đóng (theo giờ hoặc đóng sớm) THEN THE Hệ thống SHALL tự nộp mọi lượt đang làm. (BR-25)
@@ -22,7 +23,7 @@ Hiện thực **Yêu cầu 7 (Nộp bài)** của Spec 4 và **Yêu cầu 8 (Ch�
 6. WHEN máy chủ khởi động lại THEN THE Hệ thống SHALL vẫn tự nộp các lượt quá hạn trong lần quét đầu tiên. (NFR-02)
 
 ### Requirement 3: Chấm điểm
-**User Story:** Là giáo viên, tôi muốn bài được chấm tự động.
+**User Story:** Là giáo viên, tôi muốn bài được chấm tự động ngay khi nộp, để không phải chấm tay.
 
 #### Acceptance Criteria
 1. WHEN bài được nộp THEN THE Hệ thống SHALL chấm mọi câu trong đề: đúng được trọn điểm câu, sai hoặc trống được 0. (FR-27, BR-18, BR-26)

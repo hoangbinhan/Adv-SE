@@ -2,7 +2,7 @@
 
 ## Overview
 Trạng thái được lưu trong `Exam.status` nhưng nguồn sự thật là hàm thuần `nextExamStatus(exam, now)`. Hai nơi gọi nó:
-1. `ExamStatusScheduler` (`@Interval(5000)`): quét đề `SCHEDULED`/`OPEN` có mốc giờ đã qua, cập nhật và tự nộp lượt khi đóng.
+1. `ExamsService.syncAll()` (`@Interval(5000)`): quét đề `SCHEDULED`/`OPEN` có mốc giờ đã qua, cập nhật và tự nộp lượt khi đóng.
 2. `ExamsService.sync(exam)`: mỗi lần đọc đề (vào thi, xem đề) tính lại và ghi nếu khác, nên trễ của job không làm sai hành vi (Req 2.3).
 
 ```mermaid
@@ -14,6 +14,9 @@ stateDiagram-v2
   OPEN --> CLOSED: now >= closeAt / đóng sớm
   CLOSED --> PUBLISHED: công bố kết quả (results-statistics)
 ```
+
+## Architecture
+Vòng đời đề nằm trong `ExamsModule` (`backend/src/exams/`). Xuất bản đọc nội dung câu qua `QuestionRepository` (Neo4j) rồi ghi snapshot vào Postgres; đóng đề (đúng giờ hoặc đóng sớm) để `GradingService` tự nộp các lượt đang làm (spec submission-grading); lùi giờ đóng phát sự kiện qua `AttemptsGateway` (Socket.IO). Hàm thuần nằm ở `backend/src/domain/exam-status.ts`.
 
 ## Components and Interfaces
 | Route | Mô tả |
@@ -38,6 +41,9 @@ stateDiagram-v2
 
 ### Lùi giờ đóng
 `AttemptsService.recomputeDeadlines(examId)`: với mỗi lượt `IN_PROGRESS`, `deadlineAt = computeDeadline(startedAt, duration, closeAt)`; phát sự kiện Socket.IO `deadline-changed` tới phòng `attempt:<id>`.
+
+## Data Models
+Không thêm bảng. Spec này dùng `Exam.status` (`DRAFT | SCHEDULED | OPEN | CLOSED | PUBLISHED`), `Exam.code`, `publishedAt`, `closedAt` và các cột snapshot của `ExamQuestion` (`content, type, options, levelId, topicId`) đã khai báo trong #[[file:.kiro/specs/exam-authoring/design.md]]. Đề đã có lượt làm không bị xóa mà chỉ đặt `archived = true` (BR-24).
 
 ## Error Handling
 | Mã | Thông điệp |
