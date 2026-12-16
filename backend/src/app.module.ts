@@ -3,6 +3,7 @@ import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { ScheduleModule } from '@nestjs/schedule';
 import { AttemptsModule } from './attempts/attempts.module';
 import { AuthModule } from './auth/auth.module';
+import { ClassesModule } from './classes/classes.module';
 import { AllExceptionsFilter } from './common/http-exception.filter';
 import { JwtAuthGuard, RolesGuard } from './common/guards';
 import { ExamsModule } from './exams/exams.module';
@@ -27,6 +28,7 @@ import { UsersModule } from './users/users.module';
     ExamsModule,
     AttemptsModule,
     ResultsModule,
+    ClassesModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

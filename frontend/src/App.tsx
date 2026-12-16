@@ -11,10 +11,12 @@ import { AttemptResultPage } from '@/features/student/AttemptResultPage';
 import { JoinPage } from '@/features/student/JoinPage';
 import { MyResultsPage } from '@/features/student/MyResultsPage';
 import { TakeExamPage } from '@/features/student/TakeExamPage';
+import { DashboardPage } from '@/features/teacher/DashboardPage';
 import { ExamEditorPage } from '@/features/teacher/ExamEditorPage';
 import { ExamListPage } from '@/features/teacher/ExamListPage';
 import { ExamResultsPage } from '@/features/teacher/ExamResultsPage';
 import { QuestionBankPage } from '@/features/teacher/QuestionBankPage';
+import { StudentsPage } from '@/features/teacher/StudentsPage';
 import { homeFor, useAuth } from '@/lib/auth';
 
 /** Only shows the page to a signed-in user with one of the roles (the API checks again on every call). */
@@ -42,6 +44,8 @@ export function App() {
         <Route path="/" element={<Home />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/admin/users" element={<Protected roles={['ADMIN']}><AdminUsersPage /></Protected>} />
+        <Route path="/teacher" element={<Protected roles={['TEACHER']}><DashboardPage /></Protected>} />
+        <Route path="/teacher/students" element={<Protected roles={['TEACHER']}><StudentsPage /></Protected>} />
         <Route path="/teacher/exams" element={<Protected roles={['TEACHER']}><ExamListPage /></Protected>} />
         <Route path="/teacher/exams/:id" element={<Protected roles={['TEACHER']}><ExamEditorPage /></Protected>} />
         <Route path="/teacher/exams/:id/results" element={<Protected roles={['TEACHER']}><ExamResultsPage /></Protected>} />

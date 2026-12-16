@@ -26,6 +26,8 @@ model User {
   updatedAt    DateTime  @updatedAt
   exams        Exam[]
   attempts     Attempt[]
+  classes      Classroom[]   @relation("ClassTeacher")
+  memberships  ClassMember[]
 }
 
 // ---------- exam-authoring / exam-lifecycle ----------
@@ -186,4 +188,29 @@ model AttemptEvent {
   meta      Json?
 
   @@index([attemptId])
+}
+
+/// Spec teacher-classes: a teacher's own list of students (BR-32). Removing a class never touches accounts or attempts.
+model Classroom {
+  id          String        @id @default(uuid())
+  teacherId   String
+  teacher     User          @relation("ClassTeacher", fields: [teacherId], references: [id], onDelete: Restrict)
+  name        String
+  description String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  members     ClassMember[]
+
+  @@unique([teacherId, name])
+}
+
+model ClassMember {
+  classId   String
+  classroom Classroom @relation(fields: [classId], references: [id], onDelete: Cascade)
+  studentId String
+  student   User      @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  addedAt   DateTime  @default(now())
+
+  @@id([classId, studentId])
+  @@index([studentId])
 }

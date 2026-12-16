@@ -27,6 +27,9 @@ fileMatchPattern: ["backend/src/domain/**", "backend/src/exams/**", "backend/src
 | BR-24 | Không xóa lượt làm/câu trả lời; đề có người làm chỉ lưu trữ khi không mở | `canDeleteExam`, `canArchiveExam` |
 | BR-25 | Hết giờ hoặc đề đóng: tự nộp các câu đã lưu | `AutoSubmitScheduler` |
 | BR-27 | Tài khoản bị khóa khi đang làm: ngừng lưu, tự nộp | `users.service` |
+| (mặc định) | Trang tổng quan giáo viên: "đạt" = điểm chính thức ≥ 5; chỉ tính đề chưa lưu trữ | `buildDashboard` |
+| BR-32 | Lớp thuộc một giáo viên, tên lớp không trùng giữa các lớp của cùng giáo viên; chỉ thêm tài khoản STUDENT; tên sai/không phải học sinh/đã có thì báo lại; xóa lớp chỉ xóa danh sách | `validateClassName`, `planAddMembers` |
+| BR-33 | "Học sinh của tôi" = học sinh trong lớp của tôi + học sinh đã làm đề của tôi; số liệu chỉ tính trên đề của tôi | `summarizeStudents`, `studentExamRows` |
 | BR-30 | Tên đăng nhập trùng báo lỗi; tài khoản khóa không đăng nhập được | `auth.service` |
 
 Mọi thay đổi luật phải cập nhật hàm thuần **và** test tương ứng trong `backend/src/domain/*.spec.ts`.
