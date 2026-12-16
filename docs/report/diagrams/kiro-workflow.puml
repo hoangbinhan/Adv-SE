@@ -1,19 +1,23 @@
 @startuml
 !include _style.iuml
-start
-:requirements.md\n(đặc tả gốc dạng EARS: FR, BR, NFR);
-:Steering (.kiro/steering)\nproduct, tech, structure, business-rules,\napi-conventions, frontend-ui, testing, neo4j;
-:Tách thành spec theo tính năng\n(.kiro/specs/<feature>/);
-repeat
-  :requirements.md của spec\n(user story + tiêu chí chấp nhận EARS);
-  :design.md\n(kiến trúc, mô hình dữ liệu, API,\nhàm thuần, lỗi, chiến lược kiểm thử);
-  :tasks.md\n(danh sách việc rời rạc, mỗi việc\ntruy vết về tiêu chí chấp nhận);
-  :Agent thực hiện từng task\n(mã nguồn + unit test);
-  :Hooks tự chạy khi lưu tệp\n(test luật nghiệp vụ, migrate,\nđồng bộ tasks, soát chữ tiếng Việt);
-  :Tick [x] task, commit theo nhóm task;
-repeat while (Còn spec / yêu cầu mới?) is (có)
-->không;
-:CI (GitHub Actions): typecheck, unit, e2e,\nbuild frontend, build Docker;
-:Triển khai Docker Compose (EC2);
-stop
+skinparam defaultFontSize 13
+skinparam rectangle {
+  BackgroundColor #E8EAF6
+}
+skinparam nodesep 40
+skinparam ranksep 40
+rectangle "**1. requirements.md**\nđặc tả gốc EARS\n(FR, BR, NFR)" as R
+rectangle "**2. Steering**\n.kiro/steering\n8 tệp quy ước" as S
+rectangle "**3. Spec: requirements.md**\nuser story +\ntiêu chí EARS" as SR
+rectangle "**4. Spec: design.md**\nkiến trúc, dữ liệu,\nAPI, kiểm thử" as SD
+rectangle "**5. Spec: tasks.md**\nviệc rời rạc,\ntruy vết yêu cầu" as ST
+rectangle "**6. Tác tử làm task**\nmã + unit test,\nhook tự kiểm tra" as IM
+rectangle "**7. CI và triển khai**\nGitHub Actions,\nDocker Compose" as CI
+R -right-> S
+S -right-> SR
+SR -right-> SD
+SD -down-> ST
+ST -left-> IM
+IM -left-> CI
+IM .up.> SR : spec hoặc\nyêu cầu mới
 @enduml

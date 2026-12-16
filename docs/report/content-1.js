@@ -6,8 +6,8 @@ function chapter1() {
   return [
     chapter(1, 'TỔNG QUAN ĐỀ TÀI'),
     h2('1.1. Đặt vấn đề'),
-    p('Thi và kiểm tra trắc nghiệm trên máy tính đã trở thành hoạt động thường xuyên ở các trường phổ thông. Giáo viên cần một công cụ để soạn và quản lý ngân hàng câu hỏi, tạo đề theo mức độ nhận thức, tổ chức thi có giờ mở và giờ đóng, chấm tự động và xem thống kê; học sinh cần vào thi nhanh bằng một mã, làm bài ổn định kể cả khi mạng chập chờn, và xem kết quả đúng thời điểm. Những yêu cầu này nghe đơn giản nhưng chứa nhiều luật nghiệp vụ tinh tế: hạn nộp khi vào muộn, khóa bài khi mở trên thiết bị thứ hai, tự nộp khi hết giờ dù trình duyệt đã đóng, ẩn điểm đến khi công bố, chống rời màn hình.'),
-    p('Song song với bài toán nghiệp vụ là một câu hỏi về phương pháp. Các trợ lý lập trình dùng mô hình ngôn ngữ lớn giúp viết mã rất nhanh, nhưng cách làm "gõ yêu cầu rồi nhận mã" (thường gọi là *vibe coding*) dễ để lại phần mềm khó kiểm chứng: yêu cầu nằm rải rác trong lịch sử trò chuyện, không có thiết kế, không biết dòng mã nào hiện thực yêu cầu nào. Phát triển phần mềm hướng đặc tả (Spec-Driven Development, SDD) đặt đặc tả làm trung tâm: yêu cầu được viết có cấu trúc, thiết kế và danh sách công việc được sinh từ yêu cầu, mã nguồn và kiểm thử truy vết ngược về yêu cầu. Kiro là một môi trường phát triển có tác tử AI được xây dựng quanh đúng cách làm này, với ba khái niệm chính là *steering*, *specs* và *hooks* [1]–[3].'),
+    p('Thi trắc nghiệm trên máy tính đã thành hoạt động thường xuyên ở trường phổ thông. Giáo viên cần soạn ngân hàng câu hỏi, tạo đề theo mức độ nhận thức, tổ chức thi có giờ mở và giờ đóng, chấm tự động và xem thống kê; học sinh cần vào thi bằng một mã, làm bài ổn định kể cả khi mạng chập chờn. Bài toán chứa nhiều luật nghiệp vụ tinh tế: hạn nộp khi vào muộn, khóa bài khi mở trên thiết bị thứ hai, tự nộp khi hết giờ dù trình duyệt đã đóng, ẩn điểm đến khi công bố.'),
+    p('Song song là câu hỏi về phương pháp. Trợ lý lập trình dùng mô hình ngôn ngữ lớn viết mã rất nhanh, nhưng cách "gõ yêu cầu rồi nhận mã" (*vibe coding*) dễ để lại phần mềm khó kiểm chứng: yêu cầu nằm rải rác trong lịch sử trò chuyện, không có thiết kế, không truy vết được. Phát triển hướng đặc tả (Spec-Driven Development, SDD) đặt đặc tả làm trung tâm: thiết kế và công việc sinh từ yêu cầu, mã và kiểm thử truy vết ngược về yêu cầu. Kiro là môi trường phát triển có tác tử AI xây dựng quanh cách làm này, với ba khái niệm *steering*, *specs* và *hooks* [1]–[3].'),
     p('Đề tài "SDD with Kiro" của học phần Công nghệ phần mềm nâng cao vì vậy kết hợp hai mục tiêu: xây dựng một hệ thống thi và kiểm tra trực tuyến hoàn chỉnh từ tài liệu đặc tả yêu cầu cho trước (`requirements.md`), và thực hành toàn bộ quy trình đó theo quy ước của Kiro để đánh giá phương pháp SDD trong một dự án có quy mô thực tế.'),
     h2('1.2. Mục tiêu của đề tài'),
     bullet('Phân tích tài liệu đặc tả gốc viết theo cú pháp EARS, tách thành các đặc tả theo tính năng trong thư mục `.kiro/specs`, mỗi đặc tả gồm ba tệp `requirements.md`, `design.md`, `tasks.md`.'),
@@ -19,13 +19,13 @@ function chapter1() {
     p('Đối tượng nghiên cứu là phương pháp phát triển hướng đặc tả với Kiro và hệ thống thi trực tuyến cho môn Tin học lớp 12. Dữ liệu câu hỏi lấy từ tệp `neo4j/neo4j.dump` đi kèm đề bài, sau khi chuyển đổi có 517 câu hỏi trắc nghiệm thuộc 18 chương, 58 bài, 3 định hướng (Chung, Khoa học máy tính CS, Tin học ứng dụng ICT) và 4 mức độ nhận thức.'),
     p('Phạm vi hệ thống gồm: quản lý tài khoản và phân quyền; ngân hàng câu hỏi (một đáp án đúng và đúng/sai); tạo đề thủ công hoặc bốc ngẫu nhiên theo mức độ; vòng đời đề thi; làm bài có tự lưu, đồng hồ theo giờ máy chủ, khóa thiết bị và chống rời màn hình; chấm tự động; công bố kết quả, thống kê, xuất Excel; trang tổng quan và quản lý lớp cho giáo viên. Ngoài phạm vi: câu hỏi tự luận, giám sát bằng camera, tích hợp hệ thống quản lý học tập khác.'),
     h2('1.4. Phương pháp thực hiện'),
-    p('Đề tài thực hiện theo vòng lặp của Kiro: viết hoặc cập nhật yêu cầu bằng EARS, sinh thiết kế, chia nhỏ thành công việc có truy vết tới tiêu chí chấp nhận, hiện thực từng công việc, chạy kiểm thử, đánh dấu hoàn thành. Mọi quyết định thiết kế không có trong đặc tả gốc được ghi lại trong steering dưới dạng quyết định có mã (ví dụ D-01: hỗ trợ đủ 4 mức độ nhận thức). Lịch sử Git của dự án cho thấy đúng thứ tự đó: commit đầu tiên sau tệp yêu cầu gốc là `docs(kiro): add steering, hooks and per-feature specs`, các commit mã nguồn đến sau.'),
+    p('Đề tài theo vòng lặp của Kiro: viết yêu cầu bằng EARS, sinh thiết kế, chia thành công việc truy vết tới tiêu chí chấp nhận, hiện thực, kiểm thử, đánh dấu hoàn thành. Quyết định không có trong đặc tả gốc được ghi vào steering dưới dạng quyết định có mã (ví dụ D-01: hỗ trợ đủ 4 mức độ nhận thức). Trong lịch sử Git, commit đặc tả và steering đứng trước mọi commit mã nguồn.'),
     h2('1.5. Kết quả đạt được'),
     bullet('Bộ Kiro gồm 8 tệp steering, 11 đặc tả tính năng với 109 công việc đều đã hoàn thành, và 4 hook.'),
     bullet('Hệ thống chạy được gồm API NestJS (55 tệp nguồn), giao diện React tiếng Việt (40 tệp), cơ sở dữ liệu PostgreSQL và Neo4j, đóng gói 4 dịch vụ Docker.'),
     bullet('73 kiểm thử đơn vị cho các hàm luật nghiệp vụ thuần, 13 kịch bản kiểm thử đầu cuối, kiểm thử tải 100 học sinh với thời gian lưu p95 là 208 ms; CI trên GitHub Actions chạy thành công ở nhánh `master`.'),
     h2('1.6. Cấu trúc báo cáo'),
-    p('Ngoài phần mở đầu và kết luận, báo cáo gồm: Chương 2 trình bày cơ sở lý thuyết về SDD, Kiro, EARS và lưu trữ đa mô hình; Chương 3 phân tích yêu cầu với các sơ đồ use case và bảng yêu cầu; Chương 4 trình bày thiết kế kiến trúc, cơ sở dữ liệu, hành vi động và API; Chương 5 mô tả quá trình hiện thực với Kiro và giao diện kết quả; Chương 6 trình bày kiểm thử và đánh giá; Chương 7 trình bày triển khai; Chương 8 kết luận và nêu hướng phát triển.'),
+    p('Chương 2 trình bày cơ sở lý thuyết; Chương 3 phân tích yêu cầu; Chương 4 trình bày thiết kế; Chương 5 mô tả hiện thực với Kiro và giao diện; Chương 6 trình bày kiểm thử và đánh giá; Chương 7 trình bày triển khai; Chương 8 kết luận.'),
   ];
 }
 
@@ -48,7 +48,7 @@ function chapter2() {
     ], [0.2, 0.35, 0.45]),
     h2('2.2. Kiro và cách tổ chức dự án'),
     p('Kiro là môi trường phát triển có tác tử AI, tổ chức công việc quanh ba loại tệp đặt trong thư mục `.kiro` của dự án [1]–[3]. Hình 2.1 tóm tắt quy trình làm việc mà đề tài áp dụng.'),
-    ...figure(D('kiro-workflow'), 'Hình 2.1. Quy trình làm việc theo Kiro trong đề tài', { maxH: 640 }),
+    ...figure(D('kiro-workflow'), 'Hình 2.1. Quy trình làm việc theo Kiro trong đề tài'),
     h3('2.2.1. Steering'),
     p('Steering là các tệp Markdown trong `.kiro/steering/` cung cấp hiểu biết lâu dài về dự án cho tác tử: sản phẩm làm gì, dùng công nghệ gì, cấu trúc thư mục ra sao, quy ước nào phải theo. Phần đầu tệp (front matter) khai báo cách nạp: `inclusion: always` nạp trong mọi tương tác; `inclusion: fileMatch` kèm `fileMatchPattern` chỉ nạp khi làm việc với tệp khớp mẫu; `inclusion: manual` chỉ nạp khi người dùng nhắc tên tệp [2]. Cơ chế này giúp ngữ cảnh gọn: quy ước về Neo4j chỉ xuất hiện khi sửa mã trong thư mục `neo4j`, quy ước kiểm thử chỉ xuất hiện khi sửa tệp `*.spec.ts`.'),
     h3('2.2.2. Specs'),
@@ -98,12 +98,10 @@ function chapter3() {
       ['Hệ thống (tác nhân tự động)', 'Các tác vụ chạy theo giờ', 'Chuyển trạng thái đề theo giờ, tự nộp bài khi hết giờ hoặc đề đóng, tự nộp khi vượt ngưỡng rời màn hình.'],
     ], [0.22, 0.28, 0.5]),
     h2('3.3. Sơ đồ use case'),
-    p('Hình 3.1 là sơ đồ use case tổng quát. Các hình 3.2 đến 3.4 chi tiết use case theo từng vai trò, trong đó quan hệ «include» chỉ bước bắt buộc và «extend» chỉ bước có điều kiện.'),
-    ...figure(D('uc-overview'), 'Hình 3.1. Sơ đồ use case tổng quát', { maxH: 700 }),
-    ...figure(D('uc-teacher'), 'Hình 3.2. Sơ đồ use case của giáo viên', { maxH: 760 }),
-    ...figure(D('uc-student'), 'Hình 3.3. Sơ đồ use case của học sinh'),
-    ...figure(D('uc-admin'), 'Hình 3.4. Sơ đồ use case của quản trị viên', { maxW: 480 }),
-    h2('3.4. Đặc tả một số use case chính'),
+    p('Hình 3.1 là sơ đồ use case tổng quát. Ba vai trò người dùng kế thừa các chức năng chung như đăng nhập và cập nhật hồ sơ; tác nhân hệ thống (bộ hẹn giờ) chuyển trạng thái đề theo giờ và tự nộp bài; nộp bài luôn bao gồm («include») chấm điểm tự động.'),
+    ...figure(D('uc-overview'), 'Hình 3.1. Sơ đồ use case tổng quát', { maxH: 500 }),
+    h2('3.4. Đặc tả use case chính'),
+    p('Use case "Làm bài thi" có nhiều ràng buộc nhất nên được đặc tả chi tiết ở Bảng 3.2; luồng xuất bản đề được trình bày bằng biểu đồ tuần tự ở Chương 4.'),
     ...table('Bảng 3.2. Đặc tả use case "Làm bài thi"', ['Mục', 'Nội dung'], [
       ['Tác nhân', 'Học sinh; Hệ thống (tự nộp)'],
       ['Tiền điều kiện', 'Học sinh đã đăng nhập; đề đang mở; còn lượt làm'],
@@ -112,16 +110,9 @@ function chapter3() {
       ['Ngoại lệ', 'Mã sai hoặc đề nháp: "Mã vào thi không đúng"; chưa đến giờ: "Bài thi mở lúc …"; đã đóng: "Bài thi đã kết thúc"; hết lượt: dẫn tới trang kết quả (BR-09, BR-11). Câu trả lời đến sau hạn quá 30 giây bị từ chối (BR-16).'],
       ['Hậu điều kiện', 'Lượt làm ở trạng thái Đã chấm; câu trả lời và nhật ký sự kiện được giữ vĩnh viễn (BR-24). Nếu hết giờ mà học sinh chưa nộp, hệ thống tự nộp kể cả khi trình duyệt đã đóng (FR-25).'],
     ], [0.2, 0.8]),
-    ...table('Bảng 3.3. Đặc tả use case "Xuất bản đề"', ['Mục', 'Nội dung'], [
-      ['Tác nhân', 'Giáo viên'],
-      ['Tiền điều kiện', 'Đề ở trạng thái Nháp, thuộc giáo viên đang đăng nhập'],
-      ['Luồng chính', '1. Giáo viên chọn câu bằng tay hoặc bốc ngẫu nhiên theo mức độ (FR-10, FR-11).\n2. Giáo viên đặt điểm từng câu hoặc chia đều 10 điểm (FR-12, BR-05).\n3. Giáo viên bấm xuất bản; hệ thống kiểm tra đề có câu và tổng điểm bằng 10, chuẩn hóa cài đặt theo kiểu đề (BR-11).\n4. Hệ thống chụp nội dung câu hỏi từ Neo4j sang PostgreSQL và sinh mã vào thi 6 ký tự không trùng trong một giao dịch (FR-14, BR-07, BR-04).\n5. Đề chuyển sang Chờ mở hoặc Đang mở tùy giờ mở (BR-09).'],
-      ['Ngoại lệ', 'Tổng điểm khác 10 hoặc chưa có câu: chặn và báo tổng hiện tại. Câu hỏi đã bị xóa khỏi ngân hàng: báo lỗi. Mã trùng: thử lại tối đa 10 lần.'],
-      ['Hậu điều kiện', 'Đề có mã vào thi; nội dung câu hỏi trong đề không còn phụ thuộc Neo4j; chỉ được sửa tiêu đề và lùi giờ đóng (BR-06).'],
-    ], [0.2, 0.8]),
     h2('3.5. Yêu cầu chức năng'),
-    p('Bảng 3.4 tóm tắt các yêu cầu chức năng theo đặc tả. Mã chạy từ FR-01 đến FR-36; tài liệu gốc không có FR-28 nên tổng cộng có 35 yêu cầu. Các yêu cầu đánh dấu "nên có" trong tài liệu gốc đều đã được hiện thực.'),
-    ...table('Bảng 3.4. Yêu cầu chức năng', ['Mã', 'Nội dung', 'Đặc tả Kiro'], [
+    p('Bảng 3.3 tóm tắt các yêu cầu chức năng theo đặc tả. Mã chạy từ FR-01 đến FR-36; tài liệu gốc không có FR-28 nên tổng cộng có 35 yêu cầu. Các yêu cầu đánh dấu "nên có" trong tài liệu gốc đều đã được hiện thực.'),
+    ...table('Bảng 3.3. Yêu cầu chức năng', ['Mã', 'Nội dung', 'Đặc tả Kiro'], [
       ['FR-01', 'Đăng nhập theo vai trò, đăng xuất', 'auth-accounts'],
       ['FR-02', 'Học sinh tự đăng ký tài khoản', 'auth-accounts'],
       ['FR-03', 'ADMIN tạo tài khoản (cả học sinh), khóa, mở khóa, đặt lại mật khẩu, đổi vai trò', 'auth-accounts'],
@@ -137,8 +128,8 @@ function chapter3() {
       ['FR-35 – FR-36', 'Quản lý lớp, thêm học sinh theo tên đăng nhập; xem từng học sinh', 'teacher-classes'],
     ], [0.17, 0.58, 0.25]),
     h2('3.6. Luật nghiệp vụ'),
-    p('Luật nghiệp vụ (BR) là phần khó nhất của đề tài. Bảng 3.5 liệt kê các luật kèm hàm thuần hiện thực chúng, theo bảng tra cứu trong `.kiro/steering/business-rules.md`.'),
-    ...table('Bảng 3.5. Luật nghiệp vụ và nơi hiện thực', ['Mã', 'Luật', 'Hiện thực'], [
+    p('Luật nghiệp vụ (BR) là phần khó nhất của đề tài. Bảng 3.4 liệt kê các luật kèm hàm thuần hiện thực chúng, theo bảng tra cứu trong `.kiro/steering/business-rules.md`.'),
+    ...table('Bảng 3.4. Luật nghiệp vụ và nơi hiện thực', ['Mã', 'Luật', 'Hiện thực'], [
       ['BR-01', 'Câu một đáp án: đúng 4 phương án, đúng 1 đáp án đúng', '`validateQuestion`'],
       ['BR-04', 'Câu trong đề đã xuất bản không sửa, xóa; gợi ý nhân bản', 'question-bank.service'],
       ['BR-05', 'Tổng điểm bằng 10; chia đều làm tròn 2 chữ số, câu cuối nhận phần chênh lệch', '`splitPoints`, `canPublish`'],
@@ -164,7 +155,7 @@ function chapter3() {
       ['BR-33', '"Học sinh của tôi" = học sinh trong lớp + học sinh đã làm đề của tôi', '`summarizeStudents`, `studentExamRows`'],
     ], [0.16, 0.56, 0.28]),
     h2('3.7. Yêu cầu phi chức năng'),
-    ...table('Bảng 3.6. Yêu cầu phi chức năng', ['Mã', 'Yêu cầu', 'Cách đáp ứng trong thiết kế'], [
+    ...table('Bảng 3.5. Yêu cầu phi chức năng', ['Mã', 'Yêu cầu', 'Cách đáp ứng trong thiết kế'], [
       ['NFR-01', '100 học sinh đồng thời, lưu một câu dưới 1 giây', 'Lưu từng câu bằng một lệnh upsert theo khóa (lượt làm, câu); kiểm thử tải'],
       ['NFR-02', 'Không mất câu đã lưu khi mất mạng, tải lại trang, khởi động lại máy chủ', 'Hàng đợi cục bộ trong localStorage; dữ liệu trong PostgreSQL; tự nộp chạy lại khi khởi động'],
       ['NFR-03', 'Sai lệch đồng hồ tối đa 2 giây', 'Client tính độ lệch từ `serverNow`, nhận giờ máy chủ qua Socket.IO mỗi 15 giây'],

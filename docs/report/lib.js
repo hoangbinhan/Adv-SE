@@ -51,9 +51,10 @@ const numbered = (text, ref = 'steps') => new Paragraph({
   spacing: { line: LINE, lineRule: "auto", after: 60 },
 });
 
-const chapter = (num, title) => new Paragraph({
+const chapter = (num, title, { noBreak = false } = {}) => new Paragraph({
   heading: HeadingLevel.HEADING_1,
-  pageBreakBefore: true,
+  pageBreakBefore: !noBreak,
+  spacing: noBreak ? { before: 480 } : undefined,
   alignment: AlignmentType.CENTER,
   children: [new TextRun({ text: num ? `CHƯƠNG ${num}. ${title}` : title })],
 });
@@ -66,7 +67,7 @@ function pngSize(file) {
 }
 
 /** Image scaled to fit the text width (or maxW) and maxH, with a "Hình x.y" caption below. */
-function figure(file, caption, { maxW = 600, maxH = 760, border = false } = {}) {
+function figure(file, caption, { maxW = 600, maxH = 420, border = false } = {}) {
   const { w, h } = pngSize(file);
   let width = Math.min(maxW, w);
   let height = Math.round((h * width) / w);
@@ -88,6 +89,61 @@ function figure(file, caption, { maxW = 600, maxH = 760, border = false } = {}) 
   ];
 }
 
+
+const noBorder = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+const noBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder, insideHorizontal: noBorder, insideVertical: noBorder };
+const thin = { style: BorderStyle.SINGLE, size: 4, color: 'BFBFBF', space: 1 };
+
+/**
+ * Several images side by side in a borderless table, each with "(a) label" under it,
+ * and one "Hình x.y" caption for the whole group. items: [{ file, label, maxH? }].
+ */
+function figureGrid(items, caption, { cols = 2, maxH = 300, border = false } = {}) {
+  const colW = Math.floor(TEXT_WIDTH / cols);
+  const pxW = Math.floor((600 - 12 * (cols - 1)) / cols);
+  const letters = 'abcdefghij';
+  const rows = [];
+  for (let i = 0; i < items.length; i += cols) {
+    const slice = items.slice(i, i + cols);
+    while (slice.length < cols) slice.push(null);
+    rows.push(new TableRow({
+      cantSplit: true,
+      children: slice.map((it, j) => {
+        if (!it) return new TableCell({ width: { size: colW, type: WidthType.DXA }, borders: noBorders, children: [new Paragraph({ children: [] })] });
+        const { w, h } = pngSize(it.file);
+        const mh = it.maxH || maxH;
+        let width = Math.min(pxW, w);
+        let height = Math.round((h * width) / w);
+        if (height > mh) { height = mh; width = Math.round((w * height) / h); }
+        const k = i + j;
+        return new TableCell({
+          width: { size: colW, type: WidthType.DXA },
+          borders: noBorders,
+          verticalAlign: VerticalAlign.BOTTOM,
+          margins: { top: 40, bottom: 40, left: 60, right: 60 },
+          children: [
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              spacing: { line: 240, lineRule: 'auto', before: 0, after: 40 },
+              keepNext: true,
+              border: border ? { top: thin, bottom: thin, left: thin, right: thin } : undefined,
+              children: [new ImageRun({ type: 'png', data: fs.readFileSync(it.file), transformation: { width, height }, altText: { title: it.label, description: it.label, name: path.basename(it.file) } })],
+            }),
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              spacing: { line: 240, lineRule: 'auto', before: 0, after: 60 },
+              keepNext: true,
+              children: [new TextRun({ text: `(${letters[k]}) ${it.label}`, size: 22, italics: true })],
+            }),
+          ],
+        });
+      }),
+    }));
+  }
+  const t = new Table({ width: { size: TEXT_WIDTH, type: WidthType.DXA }, columnWidths: Array(cols).fill(colW), borders: noBorders, rows });
+  return [new Paragraph({ spacing: { before: 60, after: 0 }, keepNext: true, children: [] }), t, new Paragraph({ style: 'FigureCaption', children: runs(caption) })];
+}
+
 const cellBorder = { style: BorderStyle.SINGLE, size: 4, color: '808080' };
 const borders = { top: cellBorder, bottom: cellBorder, left: cellBorder, right: cellBorder };
 
@@ -98,11 +154,11 @@ function cell(text, width, { header = false, align } = {}) {
     borders,
     verticalAlign: VerticalAlign.CENTER,
     shading: header ? { fill: 'D9E2F3', type: ShadingType.CLEAR, color: 'auto' } : undefined,
-    margins: { top: 40, bottom: 40, left: 90, right: 90 },
+    margins: { top: 20, bottom: 20, left: 80, right: 80 },
     children: lines.map((l) => new Paragraph({
       alignment: header ? AlignmentType.CENTER : (align || AlignmentType.LEFT),
-      spacing: { line: 276, lineRule: "auto", before: 0, after: 0 },
-      children: runs(l, { size: 24, bold: header || undefined }),
+      spacing: { line: 252, lineRule: "auto", before: 0, after: 0 },
+      children: runs(l, { size: 22, bold: header || undefined }),
     })),
   });
 }
@@ -137,4 +193,5 @@ function code(text) {
 
 const pageBreak = () => new Paragraph({ children: [new PageBreak()] });
 
-module.exports = { FONT, MONO, LINE, TEXT_WIDTH, runs, p, bullet, numbered, chapter, h2, h3, figure, table, code, pageBreak };
+module.exports = {
+  figureGrid, FONT, MONO, LINE, TEXT_WIDTH, runs, p, bullet, numbered, chapter, h2, h3, figure, table, code, pageBreak };

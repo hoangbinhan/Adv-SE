@@ -61,7 +61,7 @@ function frontMatter() {
     new TableOfContents('Mục lục', { hyperlink: true, headingStyleRange: '1-3' }),
     chapter(null, 'DANH MỤC HÌNH'),
     new TableOfContents('Danh mục hình', { hyperlink: true, stylesWithLevels: [new StyleLevel('FigureCaption', 1)] }),
-    chapter(null, 'DANH MỤC BẢNG'),
+    chapter(null, 'DANH MỤC BẢNG', { noBreak: true }),
     new TableOfContents('Danh mục bảng', { hyperlink: true, stylesWithLevels: [new StyleLevel('TableCaption', 1)] }),
     chapter(null, 'DANH MỤC CHỮ VIẾT TẮT'),
     ...table('', ['Viết tắt', 'Tiếng Anh', 'Nghĩa tiếng Việt'], [
