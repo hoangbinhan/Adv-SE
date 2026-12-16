@@ -97,7 +97,7 @@ export function ExamResultsPage() {
             <StatCard icon={TrendingUp} tone="emerald" label="Cao nhất" value={formatScore(s.highest)} />
             <StatCard icon={TrendingDown} tone="rose" label="Thấp nhất" value={formatScore(s.lowest)} />
           </div>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader><CardTitle>Phổ điểm</CardTitle></CardHeader>
               <CardContent>

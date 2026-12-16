@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Archive, ClipboardList, Clock, FileText, ListChecks, PencilLine, PlayCircle, Plus, Users } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, errorMessage } from '@/api/client';
 import type { Exam } from '@/api/types';
 import { Alert } from '@/components/ui/alert';
@@ -16,7 +16,12 @@ import { cn } from '@/lib/utils';
 
 export function ExamListPage() {
   const [archived, setArchived] = useState(false);
-  const [creating, setCreating] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const [creating, setCreatingState] = useState(params.get('new') === '1');
+  const setCreating = (v: boolean) => {
+    setCreatingState(v);
+    if (!v && params.has('new')) setParams({}, { replace: true });
+  };
   const exams = useQuery({ queryKey: ['exams', archived], queryFn: () => api<Exam[]>(`/exams?archived=${archived}`), refetchInterval: 15_000 });
   return (
     <div>
@@ -52,7 +57,7 @@ export function ExamListPage() {
           </Empty>
         )
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {exams.data.map((e) => (
             <Link key={e.id} to={`/teacher/exams/${e.id}`} className="group">
               <Card className="relative h-full overflow-hidden p-5 pl-6 transition-all group-hover:-translate-y-0.5 group-hover:border-indigo-200 group-hover:shadow-md">
@@ -60,7 +65,7 @@ export function ExamListPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{e.type === 'EXAM' ? 'Bài thi' : 'Bài kiểm tra'}</p>
-                    <h2 className="mt-0.5 truncate text-lg font-semibold tracking-tight text-slate-900 group-hover:text-indigo-700">{e.title}</h2>
+                    <h2 className="mt-0.5 line-clamp-2 text-lg break-words font-semibold tracking-tight text-slate-900 group-hover:text-indigo-700">{e.title}</h2>
                   </div>
                   <StatusBadge status={e.status} />
                 </div>

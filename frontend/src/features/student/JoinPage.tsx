@@ -54,7 +54,7 @@ export function JoinPage() {
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase())}
             />
-            <Button type="submit" size="lg" disabled={code.length !== 6} loading={lookup.isPending}>Tìm đề</Button>
+            <Button type="submit" size="lg" className="shrink-0" disabled={code.length !== 6} loading={lookup.isPending}>Tìm đề</Button>
           </form>
           {error && <Alert kind="error" className="mt-3">{error}</Alert>}
         </CardContent>
