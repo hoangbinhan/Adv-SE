@@ -1,0 +1,51 @@
+@startuml
+!include _style.iuml
+left to right direction
+actor "Giáo viên" as T
+rectangle "Phân hệ giáo viên" {
+  package "Ngân hàng câu hỏi" {
+    usecase "Thêm, sửa, xóa câu hỏi" as Q1
+    usecase "Tìm kiếm, lọc theo\nmôn, chương, mức độ" as Q2
+    usecase "Nhân bản câu hỏi" as Q3
+    usecase "Nhập câu hỏi từ Excel" as Q4
+  }
+  package "Đề thi" {
+    usecase "Tạo đề, cấu hình" as E1
+    usecase "Chọn câu bằng tay" as E2
+    usecase "Bốc ngẫu nhiên\ntheo mức độ" as E3
+    usecase "Chia đều 10 điểm" as E4
+    usecase "Xem trước đề" as E5
+    usecase "Xuất bản (sinh mã)" as E6
+    usecase "Đóng sớm, lùi giờ đóng" as E7
+    usecase "Nhân bản, lưu trữ, xóa" as E8
+  }
+  package "Kết quả và lớp" {
+    usecase "Công bố kết quả" as R1
+    usecase "Xem thống kê đề" as R2
+    usecase "Xem từng bài làm" as R3
+    usecase "Xuất bảng điểm Excel" as R4
+    usecase "Xem trang tổng quan" as R5
+    usecase "Quản lý lớp,\nthêm học sinh" as R6
+    usecase "Xem học sinh của tôi" as R7
+  }
+}
+T --> Q1
+T --> Q2
+T --> Q4
+T --> E1
+T --> E6
+T --> E7
+T --> E8
+T --> R1
+T --> R2
+T --> R5
+T --> R6
+T --> R7
+Q3 ..> Q1 : <<extend>>
+E2 ..> E1 : <<extend>>
+E3 ..> E1 : <<extend>>
+E4 ..> E1 : <<extend>>
+E5 ..> E1 : <<extend>>
+R3 ..> R2 : <<extend>>
+R4 ..> R2 : <<extend>>
+@enduml

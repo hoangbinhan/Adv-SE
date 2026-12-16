@@ -1,0 +1,21 @@
+@startuml
+!include _style.iuml
+actor "Giáo viên" as T
+participant "DashboardPage" as UI
+participant "DashboardController" as C
+participant "DashboardService" as S
+participant "ExamsService" as E
+participant "domain\nbuildDashboard" as D
+database "PostgreSQL" as P
+T -> UI : đăng nhập (trang chủ /teacher)
+UI -> C : GET /api/teacher/dashboard
+C -> S : dashboard(teacherId)
+S -> E : list(teacherId) – đề chưa lưu trữ,\ncập nhật trạng thái theo giờ
+E -> P : SELECT Exam WHERE ownerId = ?
+S -> P : SELECT Attempt WHERE examId IN (...)\n(kèm tên học sinh)
+S -> D : buildDashboard({exams, attempts, now})
+D --> S : totals, scores, activity[14],\nupcoming, awaitingResults, topExams, recent
+S -> P : đếm lớp của giáo viên
+S --> UI : JSON
+UI -> UI : vẽ thẻ số liệu, phổ điểm, hoạt động 14 ngày,\nđề sắp mở/đóng, lượt nộp mới nhất
+@enduml

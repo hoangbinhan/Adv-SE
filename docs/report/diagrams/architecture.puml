@@ -1,0 +1,35 @@
+@startuml
+!include _style.iuml
+skinparam componentStyle rectangle
+left to right direction
+actor "Học sinh\nGiáo viên\nQuản trị viên" as user
+node "Trình duyệt" {
+  component "SPA React 19 + Vite\n(TanStack Query,\nsocket.io-client)" as spa
+  component "Hàng đợi lưu offline\n(localStorage)" as queue
+  component "Đồng hồ máy chủ\n(useServerClock)" as clock
+}
+node "Máy chủ" {
+  component "Nginx\n(phục vụ bản build,\nreverse proxy)" as nginx
+  package "API NestJS 11" {
+    component "REST /api\n(Controllers + Guards)" as rest
+    component "Socket.IO\nnamespace /attempts" as ws
+    component "Services nghiệp vụ" as svc
+    component "Domain\n(hàm thuần BR-xx)" as dom
+    component "Schedulers\n(@Interval 5s)" as sch
+  }
+  database "PostgreSQL 16\n(tài khoản, đề, lượt làm,\ncâu trả lời, lớp)" as pg
+  database "Neo4j 5\n(ngân hàng câu hỏi\ndạng đồ thị)" as neo
+}
+user --> spa
+spa --> queue
+spa --> clock
+spa --> nginx : HTTPS / WebSocket
+nginx --> rest : /api
+nginx --> ws : /socket.io
+rest --> svc
+ws --> svc
+sch --> svc
+svc --> dom
+svc --> pg : Prisma ORM
+svc --> neo : neo4j-driver (Bolt)
+@enduml

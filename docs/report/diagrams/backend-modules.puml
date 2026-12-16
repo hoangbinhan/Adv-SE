@@ -1,0 +1,38 @@
+@startuml
+!include _style.iuml
+skinparam packageStyle rectangle
+package "backend/src" {
+  package "auth" as auth
+  package "users" as users
+  package "question-bank" as qb
+  package "exams" as exams
+  package "attempts\n(+ realtime gateway)" as att
+  package "grading" as grd
+  package "results\n(+ dashboard)" as res
+  package "classes" as cls
+  package "domain\n(hàm thuần + unit test)" as dom
+  package "common\n(guards, decorators,\nerrors, filter)" as com
+  package "prisma" as pr
+  package "neo4j" as n4
+}
+auth --> users
+users --> grd : khóa tài khoản\n→ tự nộp (BR-27)
+qb --> n4
+qb --> pr : kiểm tra câu\nđã dùng (BR-04)
+exams --> qb : snapshot\nkhi xuất bản
+exams --> pr
+exams --> grd : đóng đề\n→ tự nộp
+att --> grd
+att --> pr
+grd --> pr
+res --> pr
+cls --> pr
+cls --> exams
+res --> exams
+auth ..> com
+exams ..> dom
+att ..> dom
+grd ..> dom
+res ..> dom
+cls ..> dom
+@enduml

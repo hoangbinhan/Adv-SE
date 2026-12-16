@@ -1,0 +1,22 @@
+@startuml
+!include _style.iuml
+node "Máy người dùng" {
+  artifact "Trình duyệt\n(Chrome, Edge, Firefox, Safari)" as br
+}
+cloud "AWS – vùng ap-southeast-1" {
+  node "EC2 c7i-flex.large (4 GB RAM)\nUbuntu 24.04, ổ 20 GB gp3\nSecurity group: 22, 80, 443" as ec2 {
+    node "Docker Engine + Compose" as dc {
+      component "web\nnginx + bản build React\n:80 (mem 64m)" as web
+      component "api\nNestJS + Socket.IO\n:3000 (mem 512m)" as api
+      database "postgres:16-alpine\nvolume pgdata\n(mem 512m)" as pg
+      database "neo4j:5.26-community\nvolume neo4jdata\n(heap 512m, mem 1200m)" as neo
+    }
+  }
+}
+cloud "Neo4j AuraDB Free\n(phương án cho máy 1 GB)" as aura
+br --> web : HTTP(S)
+web --> api : /api, /socket.io
+api --> pg : 5432
+api --> neo : bolt 7687
+api ..> aura : neo4j+s (tùy chọn)
+@enduml

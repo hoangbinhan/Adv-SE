@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+left to right direction
+actor "Học sinh" as S
+rectangle "Phân hệ học sinh" {
+  usecase "Đăng ký tài khoản" as R
+  usecase "Nhập mã vào thi" as J
+  usecase "Xem thông tin đề\n(số câu, thời lượng,\nlượt còn lại)" as JI
+  usecase "Bắt đầu / tiếp tục lượt làm" as ST
+  usecase "Trả lời câu hỏi\n(tự lưu < 1 giây)" as AN
+  usecase "Đánh dấu câu xem lại" as FL
+  usecase "Gửi lại khi mất mạng" as OF
+  usecase "Ghi nhận rời màn hình\n(chống gian lận)" as AC
+  usecase "Nộp bài" as SU
+  usecase "Xem lịch sử, điểm, đáp án" as RS
+}
+S --> R
+S --> J
+S --> AN
+S --> SU
+S --> RS
+J ..> JI : <<include>>
+ST ..> J : <<extend>>
+FL ..> AN : <<extend>>
+OF ..> AN : <<extend>>
+AC ..> AN : <<extend>>
+S --> ST
+@enduml

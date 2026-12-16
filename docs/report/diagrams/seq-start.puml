@@ -1,0 +1,38 @@
+@startuml
+!include _style.iuml
+actor "Học sinh" as St
+participant "JoinPage /\nTakeExamPage" as UI
+participant "AttemptsController" as C
+participant "AttemptsService" as S
+participant "domain" as D
+participant "AttemptsGateway\n(Socket.IO)" as WS
+database "PostgreSQL" as P
+St -> UI : nhập mã đề
+UI -> C : GET /join/:code
+C -> S : joinInfo()
+S -> D : joinCheck(exam, now, {attemptsUsed, hasInProgress})
+alt mã sai / chưa mở / đã kết thúc / hết lượt
+  S --> UI : 404/409 với thông điệp tiếng Việt (BR-09, BR-11)
+else hợp lệ
+  S --> UI : tiêu đề, số câu, thời lượng, lượt còn lại, phút thực còn
+end
+St -> UI : "Bắt đầu"
+UI -> C : POST /join/:code/start
+C -> S : start()
+alt đã có lượt IN_PROGRESS (BR-12)
+  S --> UI : attemptId cũ
+else
+  S -> D : computeDeadline(now, duration, closeAt) (BR-10)
+  S -> D : buildAttemptOrder(câu, cài đặt trộn, rng) (BR-14)
+  S -> P : INSERT Attempt + AttemptEvent START
+  S --> UI : attemptId mới
+end
+UI -> C : POST /attempts/:id/session
+C -> S : openSession()
+S -> P : activeSession = token mới
+S -> WS : phát "locked" tới thiết bị cũ (BR-15)
+S --> UI : {sessionToken, questions (không có isCorrect),\nanswers đã lưu, deadlineAt, serverNow}
+UI -> WS : kết nối /attempts, auth {token, attemptId, session}
+WS -> P : kiểm tra chủ lượt và activeSession
+WS --> UI : vào phòng attempt:<id>; "time" {now} mỗi 15 giây
+@enduml

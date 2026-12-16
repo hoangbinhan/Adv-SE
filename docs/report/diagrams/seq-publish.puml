@@ -1,0 +1,36 @@
+@startuml
+!include _style.iuml
+actor "Giáo viên" as T
+participant "ExamsController" as C
+participant "ExamsService" as S
+participant "domain" as D
+participant "QuestionRepository" as R
+database "Neo4j" as N
+database "PostgreSQL" as P
+T -> C : POST /exams/:id/publish
+C -> S : publish(id, teacherId)
+S -> P : đọc đề (của giáo viên) + ExamQuestion
+S -> D : canPublish({questionCount, totalPoints, closeAt})
+alt đề rỗng hoặc tổng điểm ≠ 10 (BR-05)
+  D --> S : lỗi
+  S --> T : 409 "Tổng điểm hiện tại là 9,5. Tổng điểm phải bằng 10."
+end
+S -> D : normalizeExamSettings() (BR-11)
+S -> R : getMany(questionIds)
+R -> N : MATCH (q)-[:HAS_OPTION]->(o)
+N --> R : nội dung, phương án, đáp án đúng
+alt có câu đã bị xóa khỏi ngân hàng
+  S --> T : 409 QUESTION_MISSING
+end
+S -> D : statusAfterPublish(exam, now)
+loop tối đa 10 lần đến khi mã không trùng
+  S -> D : generateExamCode() (BR-07)
+  S -> P : BEGIN TRANSACTION
+  S -> P : UPDATE ExamQuestion SET content, type, options, levelId, topicId (snapshot)
+  S -> P : UPDATE Exam SET code, status, publishedAt WHERE status = DRAFT
+  S -> P : COMMIT (hoặc P2002 trùng mã → thử lại)
+end
+S --> C : chi tiết đề + mã 6 ký tự
+C --> T : 200
+note over S, P : Từ đây làm bài và chấm chỉ đọc Postgres;\nsửa ngân hàng câu hỏi không làm đổi đề (BR-04)
+@enduml

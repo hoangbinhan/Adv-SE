@@ -1,0 +1,31 @@
+@startuml
+!include _style.iuml
+actor "Học sinh" as St
+participant "TakeExamPage" as UI
+participant "answer-queue\n(localStorage)" as Q
+participant "AttemptsController" as C
+participant "AttemptsService" as S
+database "PostgreSQL" as P
+St -> UI : chọn phương án
+UI -> Q : enqueue(examQuestionId, optionId)\n(chỉ giữ giá trị mới nhất)
+Q -> C : PUT /attempts/:id/answers/:eqId\nX-Attempt-Session: token
+C -> S : saveAnswer()
+S -> S : assertActive: token khớp, lượt IN_PROGRESS,\ntài khoản chưa khóa
+alt token cũ (thiết bị khác đã mở)
+  S --> Q : 409 DEVICE_LOCKED
+  Q -> UI : dừng hàng đợi, hiện "Bài làm đã được mở trên thiết bị khác"
+else quá hạn + 30 giây (BR-16)
+  S -> P : AttemptEvent SAVE_REJECTED
+  S --> Q : 409 ANSWER_TOO_LATE
+else hợp lệ
+  S -> P : UPSERT Answer (attemptId, examQuestionId)
+  S --> Q : {savedAt, serverNow}
+  Q -> UI : đánh dấu "đã lưu", cập nhật độ lệch đồng hồ
+end
+== Mất mạng ==
+Q -x C : lỗi mạng
+Q -> UI : banner đỏ "Mất kết nối"
+Q -> Q : giữ trong localStorage
+...khi trình duyệt online hoặc socket nối lại...
+Q -> C : gửi lại các câu còn trong hàng đợi
+@enduml
