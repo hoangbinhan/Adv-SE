@@ -232,7 +232,66 @@ describe('exam flow', () => {
     expect(xlsx.headers['content-disposition']).toContain('bang-diem-');
     const del = await http.delete(`/api/exams/${examId}`).set(auth(teacher)).expect(409);
     expect(del.body.code).toBe('EXAM_HAS_ATTEMPTS');
+    const dash = await http.get('/api/teacher/dashboard').set(auth(teacher)).expect(200);
+    expect(dash.body.totals.byStatus.PUBLISHED).toBeGreaterThanOrEqual(1);
+    expect(dash.body.scores.graded).toBeGreaterThanOrEqual(2); // two students' official scores
+    expect(dash.body.recent.some((r: { examId: string }) => r.examId === examId)).toBe(true);
+    expect(dash.body.activity).toHaveLength(14);
+    const other = await http.get('/api/teacher/dashboard').set(auth(teacher2)).expect(200);
+    expect(other.body.recent.some((r: { examId: string }) => r.examId === examId)).toBe(false);
+    await http.get('/api/teacher/dashboard').set(auth(student)).expect(403);
     await http.post(`/api/exams/${examId}/archive`).set(auth(teacher)).send({}).expect(200);
+    const after = await http.get('/api/teacher/dashboard').set(auth(teacher)).expect(200);
+    expect(after.body.recent.some((r: { examId: string }) => r.examId === examId)).toBe(false); // archived exams are left out
+  });
+});
+
+describe('teacher classes and students', () => {
+  it('keeps a class list and shows only the teacher\'s own results (BR-32, BR-33)', async () => {
+    const me = await http.get('/api/auth/me').set(auth(student)).expect(200);
+    const created = await http.post('/api/teacher/classes').set(auth(teacher)).send({ name: ' 12A1 ', description: 'Tin học' }).expect(201);
+    expect(created.body).toMatchObject({ name: '12A1', memberCount: 0 });
+    const dup = await http.post('/api/teacher/classes').set(auth(teacher)).send({ name: '12A1' }).expect(409);
+    expect(dup.body.code).toBe('CLASS_NAME_TAKEN');
+    await http.post('/api/teacher/classes').set(auth(teacher)).send({ name: '  ' }).expect(400);
+    await http.post('/api/teacher/classes').set(auth(teacher2)).send({ name: '12A1' }).expect(201); // names are per teacher
+    const cid = created.body.id;
+    const added = await http.post(`/api/teacher/classes/${cid}/members`).set(auth(teacher))
+      .send({ usernames: [`HS_${run}`, `gv2_${run}`, 'khong_co_ai', `hs_${run}`] }).expect(200);
+    expect(added.body).toEqual({ added: [`hs_${run}`], notFound: ['khong_co_ai'], notStudent: [`gv2_${run}`], already: [] });
+    const again = await http.post(`/api/teacher/classes/${cid}/members`).set(auth(teacher)).send({ usernames: [`hs_${run}`] }).expect(200);
+    expect(again.body.already).toEqual([`hs_${run}`]);
+    await http.post(`/api/teacher/classes/${cid}/members`).set(auth(teacher2)).send({ usernames: [`hs2_${run}`] }).expect(404);
+
+    const roster = await http.get(`/api/teacher/students?classId=${cid}`).set(auth(teacher)).expect(200);
+    expect(roster.body.map((s: { username: string }) => s.username)).toEqual([`hs_${run}`]);
+    expect(roster.body[0].examsTaken).toBeGreaterThanOrEqual(1); // took the quiz in "exam flow"
+    const all = await http.get('/api/teacher/students').set(auth(teacher)).expect(200);
+    expect(all.body.some((s: { username: string }) => s.username === `hs2_${run}`)).toBe(true); // took my exam, in no class
+    const detail = await http.get(`/api/teacher/students/${me.body.id}`).set(auth(teacher)).expect(200);
+    expect(detail.body.classes.map((c: { name: string }) => c.name)).toEqual(['12A1']);
+    expect(detail.body.exams.length).toBeGreaterThanOrEqual(1);
+
+    await http.get(`/api/teacher/students/${me.body.id}`).set(auth(teacher2)).expect(404); // NFR-04
+    const other = await http.get('/api/teacher/students').set(auth(teacher2)).expect(200);
+    expect(other.body).toEqual([]);
+    await http.get('/api/teacher/classes').set(auth(student)).expect(403);
+
+    const dash = await http.get('/api/teacher/dashboard').set(auth(teacher)).expect(200);
+    expect(dash.body.classes).toBe(1);
+    await http.delete(`/api/teacher/classes/${cid}/members/${me.body.id}`).set(auth(teacher)).expect(200);
+    await http.delete(`/api/teacher/classes/${cid}`).set(auth(teacher)).expect(200);
+    const left = await http.get('/api/teacher/classes').set(auth(teacher)).expect(200);
+    expect(left.body).toEqual([]);
+    const still = await http.get(`/api/teacher/students/${me.body.id}`).set(auth(teacher)).expect(200); // attempts stay
+    expect(still.body.exams.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('lets the admin create student accounts (FR-03)', async () => {
+    const res = await http.post('/api/admin/users').set(auth(admin))
+      .send({ username: `hs3_${run}`, fullName: 'HS Cấp sẵn', password: 'secret1', role: 'STUDENT' }).expect(201);
+    expect(res.body.role).toBe('STUDENT');
+    await login(`hs3_${run}`, 'secret1');
   });
 });
 

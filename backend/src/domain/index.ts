@@ -6,3 +6,5 @@ export * from './exam-status';
 export * from './attempt';
 export * from './grading';
 export * from './results';
+export * from './dashboard';
+export * from './classes';

@@ -64,4 +64,4 @@ export function useAuth() {
   return ctx;
 }
 
-export const homeFor = (role?: string) => (role === 'ADMIN' ? '/admin/users' : role === 'TEACHER' ? '/teacher/exams' : '/join');
+export const homeFor = (role?: string) => (role === 'ADMIN' ? '/admin/users' : role === 'TEACHER' ? '/teacher' : '/join');

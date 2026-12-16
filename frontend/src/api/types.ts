@@ -210,3 +210,47 @@ export interface AttemptRow {
   score: number | null;
   blurCount: number;
 }
+
+export interface TeacherDashboard {
+  totals: { exams: number; byStatus: Record<string, number>; submitted: number; inProgress: number; students: number; antiCheat: number };
+  scores: { graded: number; average: number | null; passRate: number | null; histogram: number[] };
+  activity: { date: string; count: number }[];
+  upcoming: { id: string; title: string; status: string; code: string | null; at: string; kind: 'OPENS' | 'CLOSES' }[];
+  awaitingResults: { id: string; title: string; closedAt: string | null }[];
+  topExams: { id: string; title: string; status: string; submitted: number; average: number | null }[];
+  recent: { attemptId: string; examId: string; examTitle: string; studentName: string; submittedAt: string; submitReason: string | null; score: number | null }[];
+  classes: number;
+}
+
+export interface Classroom {
+  id: string;
+  name: string;
+  description: string | null;
+  memberCount: number;
+}
+
+export interface StudentRow {
+  id: string;
+  username: string;
+  fullName: string;
+  locked: boolean;
+  classes: { id: string; name: string }[];
+  examsTaken: number;
+  submitted: number;
+  average: number | null;
+  lastSubmittedAt: string | null;
+  antiCheat: number;
+}
+
+export interface StudentDetail {
+  student: { id: string; username: string; fullName: string; locked: boolean };
+  classes: { id: string; name: string }[];
+  exams: { examId: string; title: string; status: string; attempts: number; submitted: number; official: number | null; lastSubmittedAt: string | null; antiCheat: number }[];
+}
+
+export interface AddMembersResult {
+  added: string[];
+  notFound: string[];
+  notStudent: string[];
+  already: string[];
+}
