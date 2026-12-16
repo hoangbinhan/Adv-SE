@@ -116,7 +116,7 @@ export function ExamEditorPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,380px)_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
         <SettingsCard exam={d} onSaved={setData} />
         <QuestionsCard exam={d} onSaved={setData} openPicker={() => setDialog('pick')} openRandom={() => setDialog('random')} />
       </div>
@@ -231,7 +231,7 @@ function SettingsCard({ exam, onSaved }: { exam: ExamDetail; onSaved: (d: ExamDe
               <option value="0.5">0,5</option>
             </Select>
           </Field>
-          <div className="grid gap-0 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-1">
             <Checkbox label="Trộn thứ tự câu" disabled={!draft} checked={s.shuffleQuestions} onChange={(v) => setS({ ...s, shuffleQuestions: v })} />
             <Checkbox label="Trộn phương án" disabled={!draft} checked={s.shuffleOptions} onChange={(v) => setS({ ...s, shuffleOptions: v })} />
             <Checkbox label="Cho xem đáp án đúng sau khi có kết quả" disabled={!draft} checked={s.showAnswers} onChange={(v) => setS({ ...s, showAnswers: v })} />

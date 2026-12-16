@@ -38,7 +38,7 @@ export function FilterBar({ f, setF }: { f: Filters; setF: (f: Filters) => void 
   const topics = cur?.subjects.flatMap((s) => s.topics) ?? [];
   const lessons = topics.find((t) => t.id === f.topicId)?.lessons ?? [];
   return (
-    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-6">
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-6">
       <Input className="lg:col-span-2" placeholder="Tìm theo nội dung câu hỏi" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} />
       <Select aria-label="Chương" value={f.topicId} onChange={(e) => setF({ ...f, topicId: e.target.value, lessonId: '' })}>
         <option value="">Mọi chương</option>
@@ -86,7 +86,7 @@ export function QuestionCard({ q, actions, selected, onToggle, showAnswer = true
             <Badge className={q.ownerId ? 'bg-amber-50 text-amber-800' : 'bg-slate-50 text-slate-500'}>{q.ownerId ? 'Của tôi' : 'Ngân hàng chung'}</Badge>
           </div>
           <p className="text-sm font-medium whitespace-pre-wrap">{q.content}</p>
-          <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
+          <ul className="mt-2 grid grid-cols-1 gap-1 text-sm sm:grid-cols-2">
             {q.options.map((o) => (
               <li key={o.id} className={cn('rounded-lg px-3 py-1.5', showAnswer && o.isCorrect ? 'bg-emerald-50 font-medium text-emerald-800 ring-1 ring-emerald-200' : 'bg-slate-50 text-slate-700')}>
                 <span className="font-semibold">{o.code && o.code.length === 1 && 'ABCD'.includes(o.code) ? `${o.code}. ` : ''}</span>

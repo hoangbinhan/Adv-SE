@@ -277,7 +277,7 @@ export function TakeExamPage() {
         </Alert>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
         <section className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-900/[0.03] sm:p-6" aria-label={`Câu ${q.number}`}>
           <div className="flex items-start justify-between gap-2">
             <h2 className="text-sm font-semibold tracking-wide text-indigo-700">Câu {q.number}/{qs.length}</h2>

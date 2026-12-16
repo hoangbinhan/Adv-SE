@@ -15,3 +15,6 @@ fileMatchPattern: "frontend/src/**"
 - Font Be Vietnam Pro đóng gói sẵn (`@fontsource/be-vietnam-pro`), màu chính indigo-700 (`--color-primary`); không viết mã màu rời trong thành phần nền, dùng token trong `index.css` (xem spec `ui-refresh`).
 - Mức độ câu hỏi luôn hiện bằng `LevelBadge` (tên đầy đủ, mỗi mức một màu), không hiện mã NB/TH/VD/VDC cho người dùng.
 - Trang mới dùng `PageHeader` có dòng mô tả, danh sách rỗng dùng `Empty` có biểu tượng và nút hành động.
+- Lưới luôn có cột gốc `grid-cols-1` (Tailwind sinh `minmax(0,1fr)`), cột co giãn viết `minmax(0,1fr)` thay cho `1fr`, để chữ `truncate` không đẩy trang tràn ngang trên điện thoại.
+- Nút và nhãn ngắn không xuống dòng (`whitespace-nowrap` trong `Button`, thêm `shrink-0` khi nằm cạnh ô nhập). Thanh điều hướng hiện đủ từ `lg`, dưới `lg` dùng menu.
+- Trước khi gộp, chạy rà giao diện ở 360, 768, 1024 và 1366 px: không trang nào được tràn ngang, không nút nào bị gãy chữ.
