@@ -6,12 +6,13 @@ Hiện thực **Yêu cầu 9** của Spec 5: công bố điểm, quy tắc hiể
 ## Requirements
 
 ### Requirement 1: Công bố kết quả
+**User Story:** Là giáo viên, tôi muốn công bố kết quả khi bài đã đóng và chấm xong, để học sinh xem điểm cùng lúc.
 #### Acceptance Criteria
 1. IF bài chưa đóng hoặc còn lượt chưa chấm xong THEN THE Hệ thống SHALL chặn công bố và nêu lý do. (FR-29, BR-23)
 2. WHEN giáo viên công bố THEN THE Hệ thống SHALL chuyển đề sang Đã công bố và ghi thời điểm công bố.
 
 ### Requirement 2: Học sinh xem kết quả
-**User Story:** Là học sinh, tôi muốn xem kết quả đúng thời điểm.
+**User Story:** Là học sinh, tôi muốn xem điểm và đáp án đúng thời điểm giáo viên cho phép, để biết mình làm đúng sai ở đâu.
 
 #### Acceptance Criteria
 1. WHILE đề chưa công bố THE Hệ thống SHALL ẩn điểm với học sinh. (BR-22)
@@ -22,6 +23,7 @@ Hiện thực **Yêu cầu 9** của Spec 5: công bố điểm, quy tắc hiể
 6. THE Hệ thống SHALL lấy điểm chính thức theo cài đặt: cao nhất, lần cuối hoặc trung bình (làm tròn theo bước). (BR-21)
 
 ### Requirement 3: Thống kê cho giáo viên
+**User Story:** Là giáo viên, tôi muốn xem thống kê và xuất bảng điểm, để đánh giá lớp và lưu hồ sơ.
 #### Acceptance Criteria
 1. THE Hệ thống SHALL thống kê số học sinh đã nộp, điểm trung bình, cao nhất, thấp nhất (theo điểm chính thức), phổ điểm theo khoảng 1 điểm và tỉ lệ đúng từng câu. (FR-31)
 2. IF chưa ai nộp THEN THE Hệ thống SHALL hiện "Chưa có bài nộp". (FR-31)

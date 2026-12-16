@@ -12,7 +12,7 @@
   - _Requirements: 1.1, 1.2, 1.3, 1.4_
 
 - [x] 3. Chuyển trạng thái tự động
-- [x] 3.1 `ExamStatusScheduler` chạy mỗi 5 giây; đóng thì tự nộp
+- [x] 3.1 `ExamsService.syncAll()` chạy mỗi 5 giây; đóng thì tự nộp
   - _Requirements: 2.1, 2.2_
 - [x] 3.2 Đồng bộ trạng thái khi đọc đề
   - _Requirements: 2.3_

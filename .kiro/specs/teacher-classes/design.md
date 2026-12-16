@@ -3,31 +3,8 @@
 ## Overview
 Hai bảng mới trong Postgres, một module NestJS `classes`, một trang `Học sinh` ở frontend. Luật nằm trong hàm thuần `backend/src/domain/classes.ts`. Neo4j không tham gia.
 
-## Data Model (migration `20261216003322_teacher_classes`, chỉ thêm bảng)
-```prisma
-model Classroom {
-  id String @id @default(uuid())
-  teacherId String          // onDelete: Restrict
-  name String
-  description String?
-  members ClassMember[]
-  @@unique([teacherId, name]) // BR-32
-}
-model ClassMember {
-  classId String            // onDelete: Cascade: xóa lớp thì xóa danh sách
-  studentId String          // onDelete: Restrict
-  addedAt DateTime @default(now())
-  @@id([classId, studentId])
-}
-```
-Không có quan hệ nào từ lớp tới `Attempt`, nên xóa lớp không chạm bài làm (BR-24).
-
-## Hàm thuần
-- `validateClassName(name)` → lỗi tiếng Việt (trống, quá 100 ký tự).
-- `splitUsernames(text)` → tên đăng nhập chữ thường, bỏ trùng (frontend dùng bản tương tự).
-- `planAddMembers(requested, users, memberIds)` → `{toAdd, added, notFound, notStudent, already}` (BR-32).
-- `studentExamRows(studentId, exams, attempts)` → mỗi đề một dòng, điểm chính thức theo `officialScore()` (BR-21).
-- `summarizeStudents(students, classesOf, exams, attempts)` → mỗi học sinh một dòng, sắp theo họ tên tiếng Việt.
+## Architecture
+`ClassesModule` (`backend/src/classes/`): `ClassesController` + `ClassesService` dùng Prisma. Danh sách đề lấy qua `ExamsService.list()`, lượt làm lấy từ bảng `Attempt`. Luật nằm trong hàm thuần `backend/src/domain/classes.ts`. Frontend: `features/teacher/StudentsPage.tsx`.
 
 ## Components and Interfaces
 | Route | Vai trò | Mô tả |
@@ -47,6 +24,45 @@ Frontend `features/teacher/StudentsPage.tsx` ở `/teacher/students`, mục nav 
 - Cột trái: danh sách lớp (Tất cả học sinh + từng lớp với số thành viên), nút "Tạo lớp"; trên màn hình hẹp thành hàng chip cuộn ngang.
 - Cột phải: ô tìm, bảng học sinh (trên di động thành thẻ), nút "Thêm học sinh" (hộp dán tên đăng nhập, hiện báo cáo bốn nhóm), "Sửa lớp", "Xóa lớp", gỡ từng em.
 - Bấm học sinh mở hộp chi tiết với bảng kết quả từng đề, mỗi đề dẫn tới `/teacher/exams/:id/results`.
+
+### Hàm thuần
+- `validateClassName(name)` → lỗi tiếng Việt (trống, quá 100 ký tự).
+- `splitUsernames(text)` → tên đăng nhập chữ thường, bỏ trùng (frontend dùng bản tương tự).
+- `planAddMembers(requested, users, memberIds)` → `{toAdd, added, notFound, notStudent, already}` (BR-32).
+- `studentExamRows(studentId, exams, attempts)` → mỗi đề một dòng, điểm chính thức theo `officialScore()` (BR-21).
+- `summarizeStudents(students, classesOf, exams, attempts)` → mỗi học sinh một dòng, sắp theo họ tên tiếng Việt.
+
+## Data Models
+Migration `20261216003322_teacher_classes`, chỉ thêm bảng.
+
+### Prisma
+```prisma
+model Classroom {
+  id String @id @default(uuid())
+  teacherId String          // onDelete: Restrict
+  name String
+  description String?
+  members ClassMember[]
+  @@unique([teacherId, name]) // BR-32
+}
+model ClassMember {
+  classId String            // onDelete: Cascade: xóa lớp thì xóa danh sách
+  studentId String          // onDelete: Restrict
+  addedAt DateTime @default(now())
+  @@id([classId, studentId])
+}
+```
+Không có quan hệ nào từ lớp tới `Attempt`, nên xóa lớp không chạm bài làm (BR-24).
+
+## Error Handling
+| Mã | HTTP | Khi nào |
+|---|---|---|
+| `VALIDATION_ERROR` | 400 | tên lớp trống hoặc quá 100 ký tự, gửi quá 500 tên đăng nhập |
+| `CLASS_NAME_TAKEN` | 409 | đã có lớp cùng tên của chính giáo viên đó |
+| `NOT_FOUND` | 404 | lớp hoặc học sinh không thuộc giáo viên đang đăng nhập |
+| `FORBIDDEN` | 403 | vai trò khác TEACHER gọi các route này |
+
+Tên đăng nhập không tìm thấy, không phải học sinh hoặc đã trong lớp không phải lỗi: được trả về trong ba nhóm `notFound`, `notStudent`, `already`.
 
 ## Testing Strategy
 - Unit `classes.spec.ts`: tên lớp; tách tên đăng nhập; bốn nhóm khi thêm; điểm chính thức theo cách tính của đề; chỉ tính đề được đưa vào.

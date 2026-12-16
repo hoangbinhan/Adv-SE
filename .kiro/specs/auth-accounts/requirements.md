@@ -11,7 +11,7 @@ Spec này hiện thực **Spec 1 – Tài khoản** trong `requirements.md` gố
 ## Requirements
 
 ### Requirement 1: Đăng nhập và đăng xuất
-**User Story:** Là người dùng, tôi muốn đăng nhập bằng tên đăng nhập và mật khẩu để dùng đúng chức năng của vai trò mình.
+**User Story:** Là người dùng, tôi muốn đăng nhập bằng tên đăng nhập và mật khẩu, để dùng đúng chức năng của vai trò mình.
 
 #### Acceptance Criteria
 1. WHEN người dùng nhập đúng tên đăng nhập và mật khẩu THEN THE Hệ thống SHALL cấp JWT, trả thông tin vai trò và điều hướng tới trang chủ của vai trò đó. (FR-01)
@@ -20,7 +20,7 @@ Spec này hiện thực **Spec 1 – Tài khoản** trong `requirements.md` gố
 4. IF tài khoản bị khóa THEN THE Hệ thống SHALL từ chối đăng nhập với thông báo "Tài khoản đã bị khóa" và giữ nguyên dữ liệu. (BR-30)
 
 ### Requirement 2: Học sinh đăng ký
-**User Story:** Là học sinh, tôi muốn tự tạo tài khoản bằng mã học sinh để vào thi.
+**User Story:** Là học sinh, tôi muốn tự tạo tài khoản, để vào thi bằng mã giáo viên gửi mà không phải chờ ai cấp.
 
 #### Acceptance Criteria
 1. WHEN học sinh gửi tên đăng nhập (có thể là mã học sinh), họ tên và mật khẩu hợp lệ THEN THE Hệ thống SHALL tạo tài khoản vai trò STUDENT và đăng nhập luôn. (FR-02)
@@ -28,7 +28,7 @@ Spec này hiện thực **Spec 1 – Tài khoản** trong `requirements.md` gố
 3. IF mật khẩu ngắn hơn 6 ký tự hoặc tên đăng nhập không thuộc `[A-Za-z0-9_.]{3,32}` THEN THE Hệ thống SHALL từ chối và chỉ rõ trường lỗi.
 
 ### Requirement 3: ADMIN quản trị tài khoản
-**User Story:** Là ADMIN, tôi muốn quản lý tài khoản giáo viên và học sinh.
+**User Story:** Là ADMIN, tôi muốn tạo, khóa, đặt lại mật khẩu và đổi vai trò tài khoản, để nhà trường kiểm soát được ai dùng hệ thống.
 
 #### Acceptance Criteria
 1. THE Hệ thống SHALL chỉ cho ADMIN tạo tài khoản, khóa, mở khóa, đặt lại mật khẩu và đổi vai trò. (FR-03)
@@ -38,13 +38,13 @@ Spec này hiện thực **Spec 1 – Tài khoản** trong `requirements.md` gố
 5. WHEN ADMIN tạo tài khoản THE Hệ thống SHALL cho chọn vai trò Giáo viên, Học sinh hoặc Quản trị; mặc định là Giáo viên. Tài khoản học sinh do ADMIN tạo giống hệt tài khoản tự đăng ký. (FR-03)
 
 ### Requirement 4: Hồ sơ cá nhân (nên có)
-**User Story:** Là người dùng, tôi muốn đổi họ tên và mật khẩu.
+**User Story:** Là người dùng, tôi muốn đổi họ tên và mật khẩu của mình, để thông tin đúng và tài khoản an toàn.
 
 #### Acceptance Criteria
 1. WHERE có trang hồ sơ THE Hệ thống SHALL cho đổi họ tên và đổi mật khẩu sau khi nhập đúng mật khẩu hiện tại. (FR-04)
 
 ### Requirement 5: Kiểm tra quyền
-**User Story:** Là nhà trường, tôi muốn dữ liệu chỉ đến đúng người được phép.
+**User Story:** Là nhà trường, tôi muốn mọi yêu cầu đều được kiểm tra quyền, để dữ liệu chỉ đến đúng người được phép.
 
 #### Acceptance Criteria
 1. THE Hệ thống SHALL băm mật khẩu bằng bcrypt và không bao giờ trả mật khẩu băm qua API. (NFR-04)

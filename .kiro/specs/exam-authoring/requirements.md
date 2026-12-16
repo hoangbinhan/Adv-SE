@@ -10,7 +10,7 @@ Hiện thực **Yêu cầu 3 – Tạo đề** của Spec 3: cài đặt đề, 
 ## Requirements
 
 ### Requirement 1: Cài đặt đề
-**User Story:** Là giáo viên, tôi muốn tạo đề nhanh và đúng thang điểm.
+**User Story:** Là giáo viên, tôi muốn đặt loại đề, thời lượng, số lần làm và cách tính điểm, để đề chạy đúng như tôi định.
 
 #### Acceptance Criteria
 1. THE Hệ thống SHALL cho đặt tiêu đề, kiểu (thi/kiểm tra), thời lượng (phút), giờ mở, giờ đóng, số lần làm, cách lấy điểm (cao nhất, lần cuối, trung bình), bước làm tròn (0,1; 0,25; 0,5), trộn câu, trộn đáp án, xem đáp án, xem điểm ngay, chống gian lận và cách xử lý khi vượt ngưỡng (tự nộp hoặc chỉ ghi nhận). (FR-09)
@@ -19,7 +19,7 @@ Hiện thực **Yêu cầu 3 – Tạo đề** của Spec 3: cài đặt đề, 
 4. THE Hệ thống SHALL chỉ cho sửa toàn bộ cài đặt khi đề ở trạng thái Nháp (đề đã xuất bản theo spec exam-lifecycle).
 
 ### Requirement 2: Chọn câu hỏi
-**User Story:** Là giáo viên, tôi muốn chọn câu hỏi linh hoạt.
+**User Story:** Là giáo viên, tôi muốn chọn câu bằng tay hoặc bốc ngẫu nhiên theo mức độ, để ra đề nhanh mà vẫn cân đối.
 
 #### Acceptance Criteria
 1. THE Hệ thống SHALL cho chọn câu bằng tay từ ngân hàng (câu của tôi và ngân hàng chung), sắp xếp thứ tự và bỏ câu. (FR-10)
@@ -29,7 +29,7 @@ Hiện thực **Yêu cầu 3 – Tạo đề** của Spec 3: cài đặt đề, 
 5. WHEN giáo viên mở hộp bốc ngẫu nhiên THEN THE Hệ thống SHALL chỉ hiện ô nhập cho mức độ còn câu để bốc (theo chương đã chọn, trừ câu đã có trong đề), ghi số câu còn lại dưới mỗi ô và không cho bốc quá số đó; mức độ không còn câu (ví dụ ngân hàng hiện chưa có câu Vận dụng cao) được ẩn và nêu tên trong một dòng ghi chú. (FR-11)
 
 ### Requirement 3: Điểm từng câu
-**User Story:** Là giáo viên, tôi muốn thang điểm luôn đúng 10.
+**User Story:** Là giáo viên, tôi muốn điểm các câu luôn cộng đúng 10, để không phải tự tính lại thang điểm.
 
 #### Acceptance Criteria
 1. THE Hệ thống SHALL cho đặt điểm từng câu (số dương, tối đa 2 chữ số thập phân). (FR-12)
@@ -37,7 +37,7 @@ Hiện thực **Yêu cầu 3 – Tạo đề** của Spec 3: cài đặt đề, 
 3. THE Hệ thống SHALL luôn hiển thị tổng điểm hiện tại của đề.
 
 ### Requirement 4: Xem trước
-**User Story:** Là giáo viên, tôi muốn thấy đề như học sinh thấy.
+**User Story:** Là giáo viên, tôi muốn xem trước đề như học sinh thấy, để phát hiện lỗi trước khi phát hành.
 
 #### Acceptance Criteria
 1. THE Hệ thống SHALL cho xem trước đề như học sinh (cùng giao diện làm bài, không lưu, không tính giờ). (FR-13)
