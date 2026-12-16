@@ -28,3 +28,6 @@
 
 - [x] 6. Kiểm thử e2e cho đăng ký trùng, tài khoản khóa, phân quyền
   - _Requirements: 1.4, 2.2, 5.3_
+
+- [x] 7. ADMIN tạo được tài khoản học sinh: thêm lựa chọn "Học sinh" trong hộp Tạo tài khoản, e2e tạo và đăng nhập
+  - _Requirements: 3.5_

@@ -31,10 +31,11 @@ Spec này hiện thực **Spec 1 – Tài khoản** trong `requirements.md` gố
 **User Story:** Là ADMIN, tôi muốn quản lý tài khoản giáo viên và học sinh.
 
 #### Acceptance Criteria
-1. THE Hệ thống SHALL chỉ cho ADMIN tạo tài khoản giáo viên, khóa, mở khóa, đặt lại mật khẩu và đổi vai trò. (FR-03)
+1. THE Hệ thống SHALL chỉ cho ADMIN tạo tài khoản, khóa, mở khóa, đặt lại mật khẩu và đổi vai trò. (FR-03)
 2. WHEN ADMIN khóa một tài khoản đang có lượt làm `IN_PROGRESS` THEN THE Hệ thống SHALL tự nộp các lượt đó và ngừng nhận câu trả lời. (BR-27)
 3. IF ADMIN tự khóa hoặc tự hạ vai trò của chính mình THEN THE Hệ thống SHALL từ chối để luôn còn ít nhất một ADMIN.
 4. THE Hệ thống SHALL cho ADMIN tìm tài khoản theo tên đăng nhập, họ tên và lọc theo vai trò.
+5. WHEN ADMIN tạo tài khoản THE Hệ thống SHALL cho chọn vai trò Giáo viên, Học sinh hoặc Quản trị; mặc định là Giáo viên. Tài khoản học sinh do ADMIN tạo giống hệt tài khoản tự đăng ký. (FR-03)
 
 ### Requirement 4: Hồ sơ cá nhân (nên có)
 **User Story:** Là người dùng, tôi muốn đổi họ tên và mật khẩu.

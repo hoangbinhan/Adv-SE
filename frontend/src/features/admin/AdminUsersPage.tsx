@@ -41,7 +41,7 @@ export function AdminUsersPage() {
           <Plus className="h-4 w-4" /> Tạo tài khoản giáo viên
         </Button>
       </PageHeader>
-      <div className="mb-4 grid gap-2 sm:grid-cols-[1fr_200px]">
+      <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_200px]">
         <Input placeholder="Tìm theo tên đăng nhập hoặc họ tên" value={q} onChange={(e) => setQ(e.target.value)} />
         <Select value={role} onChange={(e) => setRole(e.target.value)}>
           <option value="">Mọi vai trò</option>
@@ -157,6 +157,7 @@ function CreateUserDialog({ open, onClose }: { open: boolean; onClose: () => voi
         <Field label="Vai trò">
           <Select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
             <option value="TEACHER">Giáo viên</option>
+            <option value="STUDENT">Học sinh</option>
             <option value="ADMIN">Quản trị</option>
           </Select>
         </Field>
