@@ -51,8 +51,7 @@ function chapter6() {
     ], [0.3, 0.4, 0.3], { center: [1, 2] }),
     p('Kết quả cho thấy độ trễ lưu thấp hơn ngưỡng khoảng năm lần. Cần lưu ý đây là phép đo trên máy cục bộ, không qua mạng Internet; trên máy chủ EC2 thật, độ trễ còn cộng thêm thời gian truyền mạng của học sinh.'),
     h2('6.5. Tích hợp liên tục'),
-    p('Quy trình GitHub Actions trong `.github/workflows/ci.yml` gồm ba công việc (Hình 6.1). Công việc backend kiểm tra dữ liệu câu hỏi không còn dính chữ, cài gói, sinh Prisma client, kiểm tra kiểu, chạy kiểm thử đơn vị, biên dịch, di trú cơ sở dữ liệu, nạp dữ liệu mẫu và chạy kiểm thử đầu cuối với PostgreSQL và Neo4j chạy dưới dạng dịch vụ. Công việc frontend cài gói và biên dịch giao diện. Công việc docker chạy sau hai công việc trên, dựng toàn bộ ảnh Docker. Lần chạy CI trên commit mới nhất của nhánh `master` (84f7dfc) thành công.'),
-    ...figure(D('ci-pipeline'), 'Hình 6.1. Quy trình tích hợp liên tục trên GitHub Actions'),
+    p('Quy trình GitHub Actions trong `.github/workflows/ci.yml` gồm ba công việc. Công việc backend kiểm tra dữ liệu câu hỏi không còn dính chữ, cài gói, sinh Prisma client, kiểm tra kiểu, chạy kiểm thử đơn vị, biên dịch, di trú cơ sở dữ liệu, nạp dữ liệu mẫu và chạy kiểm thử đầu cuối với PostgreSQL và Neo4j chạy dưới dạng dịch vụ. Công việc frontend cài gói và biên dịch giao diện. Công việc docker chạy sau hai công việc trên, dựng toàn bộ ảnh Docker. Lần chạy CI trên commit mới nhất của nhánh `master` (84f7dfc) thành công.'),
     h2('6.6. Đánh giá mức đáp ứng yêu cầu'),
     p('Bảng 6.4 tổng hợp mức đáp ứng các yêu cầu phi chức năng, phân biệt rõ phần đã kiểm chứng bằng kiểm thử tự động với phần mới được kiểm tra thủ công hoặc chưa kiểm tra.'),
     ...table('Bảng 6.4. Đánh giá mức đáp ứng yêu cầu phi chức năng', ['Mã', 'Đánh giá', 'Bằng chứng'], [
@@ -61,7 +60,7 @@ function chapter6() {
       ['NFR-03', 'Đạt theo thiết kế', 'Đồng hồ dựa trên `serverNow` và sự kiện `time`; chưa đo sai lệch tự động'],
       ['NFR-04', 'Đạt', 'Kiểm thử đầu cuối về vai trò và quyền sở hữu; đáp án không gửi khi đang làm'],
       ['NFR-05', 'Đạt một phần', 'Kiểm tra giao diện ở 360, 768, 1024, 1366 px trên Chromium; chưa thử trên Safari, Firefox, Edge thật'],
-      ['NFR-06', 'Đạt', 'Giao diện tiếng Việt toàn bộ (Hình 5.1 – 5.13)'],
+      ['NFR-06', 'Đạt', 'Giao diện tiếng Việt toàn bộ (Hình 5.1, 5.2)'],
       ['NFR-07', 'Đạt', 'Bảng `AttemptEvent`, cột `startedAt`, `submittedAt`'],
     ], [0.13, 0.32, 0.55]),
     h2('6.7. Đánh giá phương pháp SDD với Kiro'),
@@ -90,7 +89,7 @@ function chapter7() {
     ], [0.13, 0.27, 0.25, 0.35]),
     h2('7.2. Triển khai trên Amazon EC2'),
     p('Hướng dẫn `deploy/AWS-DEPLOY.md` mô tả cách triển khai lên một máy ảo EC2 chạy Ubuntu Server 24.04 LTS, ổ đĩa 20 GB gp3, vùng `ap-southeast-1` (Singapore), mở cổng 22, 80 và 443 (Hình 7.1). HTTPS được cung cấp bằng Caddy qua tệp `deploy/docker-compose.https.yml`, tự xin chứng chỉ Let\'s Encrypt. Bảng 7.2 là các phương án cấu hình máy.'),
-    ...figure(D('deployment'), 'Hình 7.1. Sơ đồ triển khai trên Amazon EC2', { maxH: 620 }),
+    ...figure(D('deployment'), 'Hình 7.1. Sơ đồ triển khai trên Amazon EC2', { maxH: 380 }),
     ...table('Bảng 7.2. Phương án cấu hình máy EC2', ['Phương án', 'Loại máy', 'RAM', 'Ghi chú'], [
       ['Khuyên dùng', 'c7i-flex.large', '4 GB', 'Chạy đủ 4 dịch vụ với cấu hình mặc định'],
       ['Tiết kiệm', 't3.small hoặc t4g.small', '2 GB', 'Phải bật swap 2 GB và giảm bộ nhớ các dịch vụ'],
@@ -113,7 +112,7 @@ function chapter8() {
   return [
     chapter(8, 'KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN'),
     h2('8.1. Kết quả đạt được'),
-    p('Đề tài đã áp dụng trọn vẹn quy trình phát triển hướng đặc tả với Kiro cho một hệ thống thi và kiểm tra trực tuyến. Từ một tài liệu yêu cầu viết theo EARS, đề tài xây dựng bộ steering 8 tệp, 11 đặc tả tính năng với 109 công việc và 4 hook; hiện thực hệ thống gồm API NestJS, giao diện React tiếng Việt, kiến trúc lưu trữ đa mô hình PostgreSQL và Neo4j với 517 câu hỏi Tin học 12 lấy từ dữ liệu thật. Hệ thống đáp ứng các luật nghiệp vụ khó như hạn nộp khi vào muộn, khóa thiết bị, tự nộp phía máy chủ, ẩn điểm đến khi công bố, chống rời màn hình. Chất lượng được kiểm chứng bằng 73 kiểm thử đơn vị, 13 kịch bản đầu cuối, kiểm thử tải 100 học sinh và CI tự động.'),
+    p('Đề tài đã áp dụng trọn vẹn quy trình SDD với Kiro: từ tài liệu yêu cầu EARS, xây dựng 8 tệp steering, 11 đặc tả với 109 công việc và 4 hook; hiện thực hệ thống NestJS, React, PostgreSQL và Neo4j với 517 câu hỏi Tin học 12 từ dữ liệu thật. Các luật khó như hạn nộp khi vào muộn, khóa thiết bị, tự nộp phía máy chủ, ẩn điểm đến khi công bố đều được hiện thực và kiểm chứng bằng 73 kiểm thử đơn vị, 13 kịch bản đầu cuối, kiểm thử tải 100 học sinh và CI.'),
     p('Về phương pháp, đề tài cho thấy SDD giúp yêu cầu không bị trôi khi thay đổi, giúp truy vết hai chiều giữa yêu cầu và mã, và giúp tác tử AI làm việc nhất quán nhờ steering. Đổi lại là chi phí viết đặc tả ban đầu và cần kỷ luật giữ đặc tả đồng bộ với mã.'),
     h2('8.2. Hạn chế'),
     bullet('Chưa triển khai và đo kiểm trên máy chủ EC2 thật; kiểm thử tải mới chạy trên máy cục bộ.'),
@@ -151,10 +150,10 @@ function references() {
   return [
     chapter(null, 'TÀI LIỆU THAM KHẢO'),
     ...REFS.map((r, i) => new Paragraph({
-      alignment: AlignmentType.JUSTIFIED,
-      spacing: { line: 312, lineRule: "auto", after: 100 },
+      alignment: AlignmentType.LEFT,
+      spacing: { line: 288, lineRule: "auto", after: 80 },
       indent: { left: 567, hanging: 567 },
-      children: [new TextRun({ text: `[${i + 1}]\t${r}` })],
+      children: [new TextRun({ text: `[${i + 1}]\t${r}`, size: 24 })],
       tabStops: [{ type: 'left', position: 567 }],
     })),
   ];
