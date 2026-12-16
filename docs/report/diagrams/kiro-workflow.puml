@@ -1,0 +1,19 @@
+@startuml
+!include _style.iuml
+start
+:requirements.md\n(đặc tả gốc dạng EARS: FR, BR, NFR);
+:Steering (.kiro/steering)\nproduct, tech, structure, business-rules,\napi-conventions, frontend-ui, testing, neo4j;
+:Tách thành spec theo tính năng\n(.kiro/specs/<feature>/);
+repeat
+  :requirements.md của spec\n(user story + tiêu chí chấp nhận EARS);
+  :design.md\n(kiến trúc, mô hình dữ liệu, API,\nhàm thuần, lỗi, chiến lược kiểm thử);
+  :tasks.md\n(danh sách việc rời rạc, mỗi việc\ntruy vết về tiêu chí chấp nhận);
+  :Agent thực hiện từng task\n(mã nguồn + unit test);
+  :Hooks tự chạy khi lưu tệp\n(test luật nghiệp vụ, migrate,\nđồng bộ tasks, soát chữ tiếng Việt);
+  :Tick [x] task, commit theo nhóm task;
+repeat while (Còn spec / yêu cầu mới?) is (có)
+->không;
+:CI (GitHub Actions): typecheck, unit, e2e,\nbuild frontend, build Docker;
+:Triển khai Docker Compose (EC2);
+stop
+@enduml

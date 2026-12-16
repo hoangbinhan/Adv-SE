@@ -1,0 +1,17 @@
+@startuml
+!include _style.iuml
+hide empty description
+state "Đang làm\n(IN_PROGRESS)" as IP
+state "Đã nộp\n(SUBMITTED)" as SUB
+state "Đã chấm\n(GRADED)" as GR
+[*] --> IP : bắt đầu (BR-12, BR-14)
+IP --> IP : lưu câu trả lời / rời màn hình ≤ 3 lần
+IP --> SUB : nộp tay (MANUAL)
+IP --> SUB : hết giờ (TIMEOUT)
+IP --> SUB : đề đóng (EXAM_CLOSED)
+IP --> SUB : rời màn hình > 3 lần (ANTI_CHEAT)
+IP --> SUB : tài khoản bị khóa (ACCOUNT_LOCKED)
+SUB --> GR : gradeAttempt() trong cùng transaction
+GR --> [*]
+note right of GR : không bao giờ xóa\nlượt làm và câu trả lời (BR-24)
+@enduml

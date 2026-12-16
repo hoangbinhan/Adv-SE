@@ -1,0 +1,30 @@
+@startuml
+!include _style.iuml
+actor "Người dùng" as U
+participant "LoginPage\n(React)" as UI
+participant "AuthController" as C
+participant "AuthService" as S
+database "PostgreSQL" as DB
+U -> UI : nhập tên đăng nhập, mật khẩu
+UI -> C : POST /api/auth/login
+C -> S : login(username, password)
+S -> DB : findUnique(username chữ thường)
+DB --> S : user | null
+alt không có user hoặc bcrypt sai
+  S --> C : 401 INVALID_CREDENTIALS
+  C --> UI : "Tên đăng nhập hoặc mật khẩu không đúng"
+else tài khoản bị khóa (BR-30)
+  S --> C : 401 ACCOUNT_LOCKED
+  C --> UI : "Tài khoản đã bị khóa"
+else hợp lệ
+  S -> S : ký JWT {sub, role}, hạn 12 giờ
+  S --> C : {accessToken, user}
+  C --> UI : 200
+  UI -> UI : lưu token, chuyển tới trang theo vai trò
+end
+== Mỗi yêu cầu sau đó (NFR-04) ==
+UI -> C : GET /api/... (Authorization: Bearer)
+C -> C : JwtAuthGuard → JwtStrategy.validate()
+C -> DB : nạp lại user (còn tồn tại, chưa khóa?)
+C -> C : RolesGuard kiểm tra @Roles()
+@enduml

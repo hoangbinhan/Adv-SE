@@ -1,0 +1,26 @@
+@startuml
+!include _style.iuml
+participant "AutoSubmitScheduler\n@Interval(5000)" as SCH
+participant "ExamsService.syncAll\n@Interval(5000)" as ESC
+participant "domain" as D
+participant "GradingService" as G
+database "PostgreSQL" as P
+== Chuyển trạng thái đề (BR-09) ==
+ESC -> P : đề SCHEDULED/OPEN có mốc giờ đã qua
+loop mỗi đề
+  ESC -> D : nextExamStatus(exam, now) (chỉ đi tiến)
+  ESC -> P : cập nhật status
+end
+== Tự nộp khi hết giờ hoặc đề đóng (BR-25) ==
+SCH -> SCH : cờ running chống chạy chồng
+SCH -> P : Attempt IN_PROGRESS có deadlineAt + 30s < now\n(index (status, deadlineAt))
+loop mỗi lượt quá hạn
+  SCH -> G : submit(attemptId, TIMEOUT)
+  G -> P : chấm và ghi điểm (như nộp tay)
+end
+SCH -> P : Attempt IN_PROGRESS thuộc đề CLOSED/PUBLISHED
+loop mỗi lượt
+  SCH -> G : submit(attemptId, EXAM_CLOSED)
+end
+note over SCH, P : cũng chạy một lần khi ứng dụng khởi động,\nnên khởi động lại máy chủ không bỏ sót (NFR-02)
+@enduml

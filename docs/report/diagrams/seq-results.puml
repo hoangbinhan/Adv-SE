@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+actor "Giáo viên" as T
+actor "Học sinh" as St
+participant "ResultsController" as C
+participant "ResultsService" as S
+participant "domain" as D
+database "PostgreSQL" as P
+T -> C : POST /exams/:id/publish-results
+C -> S : publishResults()
+S -> D : canPublishResults({status, ungradedCount}) (BR-23)
+alt đề chưa đóng hoặc còn lượt chưa chấm
+  S --> T : 409
+else
+  S -> P : status = PUBLISHED, resultsPublishedAt
+  S --> T : 200
+end
+St -> C : GET /me/attempts
+C -> S : myAttempts()
+S -> P : lượt làm của học sinh + đề
+S -> D : resultVisibility() cho từng lượt
+S -> D : officialScore(scores, method, step) (BR-21)
+S --> St : lịch sử, điểm (nếu được xem)
+T -> C : GET /exams/:id/stats
+S -> D : buildStats(officialScores, perQuestion)
+S --> T : số bài nộp, TB, cao nhất, thấp nhất,\nphổ điểm 10 khoảng, tỉ lệ đúng từng câu
+@enduml

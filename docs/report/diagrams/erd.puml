@@ -1,0 +1,106 @@
+@startuml
+!include _style.iuml
+hide circle
+skinparam linetype ortho
+entity "User" as User {
+  * id : uuid <<PK>>
+  --
+  * username : text <<UNIQUE>>
+  * passwordHash : text
+  * fullName : text
+  * role : Role (ADMIN|TEACHER|STUDENT)
+  * locked : bool
+  createdAt, updatedAt
+}
+entity "Exam" as Exam {
+  * id : uuid <<PK>>
+  --
+  * ownerId : uuid <<FK>>
+  * title : text
+  * type : ExamType (EXAM|QUIZ)
+  * durationMinutes : int
+  openAt, closeAt : timestamptz
+  * maxAttempts : int
+  * scoringMethod : HIGHEST|LATEST|AVERAGE
+  * roundingStep : decimal(3,2)
+  shuffleQuestions, shuffleOptions : bool
+  showAnswers, showScoreImmediately : bool
+  antiCheat : bool, antiCheatAction
+  * status : DRAFT..PUBLISHED
+  archived : bool
+  code : char(6) <<UNIQUE>>
+  publishedAt, closedAt, resultsPublishedAt
+}
+entity "ExamQuestion" as EQ {
+  * id : uuid <<PK>>
+  --
+  * examId : uuid <<FK>>
+  * questionId : text (id Neo4j)
+  * position : int
+  * points : decimal(5,2)
+  .. snapshot khi xuất bản ..
+  content : text
+  type : SINGLE_CHOICE|TRUE_FALSE
+  options : jsonb
+  levelId, topicId : text
+}
+entity "Attempt" as Attempt {
+  * id : uuid <<PK>>
+  --
+  * examId : uuid <<FK>>
+  * studentId : uuid <<FK>>
+  * attemptNo : int
+  * status : IN_PROGRESS|SUBMITTED|GRADED
+  * startedAt, deadlineAt
+  submittedAt, gradedAt
+  submitReason : SubmitReason
+  questionOrder : text[]
+  optionOrder : jsonb
+  activeSession : text
+  blurCount : int
+  rawScore, score : decimal
+}
+entity "Answer" as Answer {
+  * id : uuid <<PK>>
+  --
+  * attemptId : uuid <<FK>>
+  * examQuestionId : uuid <<FK>>
+  optionId : text
+  flagged : bool
+  savedAt : timestamptz
+  isCorrect : bool
+  pointsAwarded : decimal(5,2)
+}
+entity "AttemptEvent" as Ev {
+  * id : uuid <<PK>>
+  --
+  * attemptId : uuid <<FK>>
+  * type : START|RESUME|DEVICE_TAKEOVER|\nBLUR|COPY|SAVE_REJECTED|SUBMIT
+  * at : timestamptz
+  meta : jsonb
+}
+entity "Classroom" as Cls {
+  * id : uuid <<PK>>
+  --
+  * teacherId : uuid <<FK>>
+  * name : text
+  description : text
+  <<UNIQUE(teacherId, name)>>
+}
+entity "ClassMember" as CM {
+  * classId : uuid <<PK, FK>>
+  * studentId : uuid <<PK, FK>>
+  --
+  addedAt : timestamptz
+}
+User ||--o{ Exam : "sở hữu"
+Exam ||--o{ EQ : "gồm"
+Exam ||--o{ Attempt : "có"
+User ||--o{ Attempt : "làm"
+Attempt ||--o{ Answer : "chứa"
+EQ ||--o{ Answer : "được trả lời"
+Attempt ||--o{ Ev : "nhật ký"
+User ||--o{ Cls : "dạy"
+Cls ||--o{ CM : "gồm"
+User ||--o{ CM : "thuộc"
+@enduml

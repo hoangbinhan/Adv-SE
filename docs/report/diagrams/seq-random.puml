@@ -1,0 +1,36 @@
+@startuml
+!include _style.iuml
+actor "Giáo viên" as T
+participant "ExamEditorPage" as UI
+participant "ExamsController" as C
+participant "ExamsService" as S
+participant "QuestionRepository" as R
+participant "domain\npickRandomByLevel" as D
+database "Neo4j" as N
+database "PostgreSQL" as P
+T -> UI : chọn chương/bài, số câu mỗi mức độ
+UI -> C : GET /exams/:id/random-pool
+C -> S : đếm câu còn bốc được
+S -> R : câu hỏi theo chương, bài, mức độ
+R -> N : MATCH (q:Question) ... RETURN id, level_id
+S --> UI : {levels: [{id, name, available}]}
+note right of UI : chỉ hiện mức độ còn câu\n("Còn N câu")
+T -> UI : bấm "Bốc câu"
+UI -> C : POST /exams/:id/random {counts, topicIds, replace}
+C -> S : random()
+S -> R : lấy kho câu theo mức độ
+R -> N : Cypher
+S -> D : pickRandomByLevel(pool, counts, rng, exclude)
+alt thiếu câu (BR-08)
+  D --> S : {ok:false, shortages}
+  S --> UI : 409 NOT_ENOUGH_QUESTIONS\n"Không đủ câu: ... cần 5, chỉ còn 3"
+else đủ
+  D --> S : danh sách id (Fisher–Yates, không lặp)
+  S -> P : tạo ExamQuestion(position, points)
+  S --> UI : đề cập nhật + tổng điểm
+end
+T -> UI : "Chia đều 10 điểm"
+UI -> C : POST /exams/:id/split-points
+C -> S : splitPoints(n) (BR-05)
+S -> P : cập nhật points
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+!include _style.iuml
+actor "Học sinh" as St
+participant "TakeExamPage" as UI
+participant "AttemptsController" as C
+participant "GradingService" as G
+participant "domain" as D
+participant "AttemptsGateway" as WS
+database "PostgreSQL" as P
+St -> UI : "Nộp bài"
+UI -> UI : hộp xác nhận kèm số câu chưa làm (BR-26)
+St -> UI : xác nhận
+UI -> C : POST /attempts/:id/submit (X-Attempt-Session)
+C -> G : submit(attemptId, MANUAL)
+G -> P : BEGIN
+G -> P : UPDATE Attempt SET status=SUBMITTED\nWHERE id=? AND status=IN_PROGRESS
+alt 0 dòng (đã nộp trước đó)
+  G --> C : trả kết quả hiện có (idempotent)
+else 1 dòng
+  G -> P : đọc snapshot câu hỏi + câu trả lời
+  G -> D : gradeAttempt(questions, answers) (BR-18, BR-26)
+  G -> D : roundToStep(raw, step) (BR-19)
+  G -> P : UPDATE Answer.isCorrect, pointsAwarded;\nAttempt.rawScore, score, status=GRADED
+  G -> P : AttemptEvent SUBMIT
+  G -> P : COMMIT
+  G -> WS : phát "submitted"
+end
+C -> D : resultVisibility(exam, attempt) (BR-22, BR-28)
+C --> UI : trạng thái, điểm nếu được phép xem
+@enduml

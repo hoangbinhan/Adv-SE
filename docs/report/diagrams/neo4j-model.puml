@@ -1,0 +1,70 @@
+@startuml
+!include _style.iuml
+hide circle
+hide methods
+class "Subject" as S {
+  id
+  ten
+}
+class "Grade" as G {
+  id
+  ten
+}
+class "Orientation" as O {
+  id
+  ten
+}
+class "Topic" as T {
+  id
+  ten
+  thu_tu
+}
+class "Lesson" as L {
+  id
+  ten
+  thu_tu
+  so_tiet
+}
+class "Knowledge" as K {
+  id
+  noi_dung
+}
+class "Skill" as Sk {
+  id
+  noi_dung
+  dong_tu
+}
+class "Question" as Q {
+  id
+  noi_dung | content
+  type
+  subject_id
+  topic_id
+  lesson_id
+  level_id
+  owner_id
+  nguon
+}
+class "AnswerOption" as A {
+  id
+  content | noi_dung
+  is_correct
+  thu_tu
+}
+class "CognitiveLevel" as C {
+  id
+  ten
+  thu_tu
+}
+S --> G : HAS_GRADE
+G --> O : HAS_ORIENTATION
+O --> T : HAS_TOPIC
+T --> L : HAS_LESSON
+L --> K : HAS_KNOWLEDGE
+L --> Sk : HAS_SKILL
+Q --> K : TESTS
+Q --> Sk : ASSESSES
+Q --> A : HAS_OPTION
+Q --> C : HAS_LEVEL
+Q ..> L : IN_LESSON\n(câu tạo trong ứng dụng)
+@enduml

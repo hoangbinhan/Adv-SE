@@ -1,0 +1,43 @@
+@startuml
+!include _style.iuml
+start
+:Học sinh nhập mã đề;
+if (Mã hợp lệ và đề đang mở?) then (không)
+  :Báo "Mã vào thi không đúng" /\n"Bài thi mở lúc …" / "Bài thi đã kết thúc";
+  stop
+endif
+if (Còn lượt làm?) then (không)
+  :Báo hết lượt, dẫn tới kết quả;
+  stop
+endif
+if (Có lượt đang làm?) then (có)
+  :Tiếp tục lượt cũ (BR-12);
+else (không)
+  :Tạo lượt mới, trộn và lưu cố định\nthứ tự câu, phương án (BR-14);
+endif
+:Nhận phiên thiết bị, khóa thiết bị cũ (BR-15);
+repeat
+  :Hiển thị câu hỏi, đồng hồ theo giờ máy chủ;
+  if (Học sinh rời màn hình?) then (có)
+    :Ghi BLUR, tăng blurCount, cảnh báo;
+    if (blurCount > 3 và đề bật tự nộp?) then (có)
+      :Tự nộp (ANTI_CHEAT);
+      break
+    endif
+  else (không)
+    :Chọn phương án → tự lưu (< 1 giây);
+    if (Mất mạng?) then (có)
+      :Giữ trong hàng đợi localStorage,\nhiện "Mất kết nối", gửi lại sau;
+    endif
+  endif
+repeat while (Chưa nộp và còn thời gian?) is (đúng)
+->hết giờ hoặc bấm nộp;
+:Nộp bài (MANUAL / TIMEOUT / EXAM_CLOSED);
+:Chấm điểm tự động, làm tròn theo bước;
+if (Được xem điểm ngay?) then (có)
+  :Hiện điểm;
+else (không)
+  :Chờ giáo viên công bố;
+endif
+stop
+@enduml

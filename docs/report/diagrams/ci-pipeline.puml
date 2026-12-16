@@ -1,0 +1,32 @@
+@startuml
+!include _style.iuml
+left to right direction
+rectangle "git push / pull request" as push
+package "job backend" {
+  rectangle "Kiểm tra chữ dính\nfix_glued_words --check" as b0
+  rectangle "npm ci,\nprisma generate" as b1
+  rectangle "typecheck (tsc)" as b2
+  rectangle "unit test\n(73 test)" as b3
+  rectangle "build" as b4
+  rectangle "migrate deploy\n+ seed" as b5
+  rectangle "e2e\n(Postgres + Neo4j thật)" as b6
+}
+package "job frontend" {
+  rectangle "npm ci" as f1
+  rectangle "tsc + vite build" as f2
+}
+package "job docker" {
+  rectangle "docker compose build" as d1
+}
+push --> b0
+b0 --> b1
+b1 --> b2
+b2 --> b3
+b3 --> b4
+b4 --> b5
+b5 --> b6
+push --> f1
+f1 --> f2
+b6 --> d1
+f2 --> d1
+@enduml

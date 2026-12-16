@@ -1,0 +1,18 @@
+@startuml
+!include _style.iuml
+hide empty description
+state "Nháp\n(DRAFT)" as DRAFT
+state "Chờ mở\n(SCHEDULED)" as SCHEDULED
+state "Đang mở\n(OPEN)" as OPEN
+state "Đã đóng\n(CLOSED)" as CLOSED
+state "Đã công bố\n(PUBLISHED)" as PUBLISHED
+[*] --> DRAFT : tạo đề
+DRAFT --> SCHEDULED : xuất bản [openAt > now]
+DRAFT --> OPEN : xuất bản [openAt ≤ now\nhoặc QUIZ không đặt giờ]
+SCHEDULED --> OPEN : now ≥ openAt
+OPEN --> CLOSED : now ≥ closeAt / đóng sớm\n/ tự nộp lượt đang làm
+CLOSED --> PUBLISHED : công bố kết quả\n[mọi lượt đã chấm] (BR-23)
+DRAFT --> [*] : xóa
+note right of OPEN : chỉ sửa tiêu đề\nvà lùi giờ đóng (BR-06)
+note right of CLOSED : không mở lại (BR-06)\nlưu trữ nếu có lượt làm (BR-24)
+@enduml
