@@ -7,12 +7,12 @@ state "Đang mở\n(OPEN)" as OPEN
 state "Đã đóng\n(CLOSED)" as CLOSED
 state "Đã công bố\n(PUBLISHED)" as PUBLISHED
 [*] --> DRAFT : tạo đề
-DRAFT --> SCHEDULED : xuất bản [openAt > now]
-DRAFT --> OPEN : xuất bản [openAt ≤ now\nhoặc QUIZ không đặt giờ]
+DRAFT --> SCHEDULED : xuất bản bài kiểm tra\n[openAt > now]
+DRAFT --> OPEN : xuất bản [bài tập (BR-34)\nhoặc openAt ≤ now]
 SCHEDULED --> OPEN : now ≥ openAt
 OPEN --> CLOSED : now ≥ closeAt / đóng sớm\n/ tự nộp lượt đang làm
 CLOSED --> PUBLISHED : công bố kết quả\n[mọi lượt đã chấm] (BR-23)
 DRAFT --> [*] : xóa
 note right of OPEN : chỉ sửa tiêu đề\nvà lùi giờ đóng (BR-06)
-note right of CLOSED : không mở lại (BR-06)\nlưu trữ nếu có lượt làm (BR-24)
+note right of CLOSED : không mở lại (BR-06)\nlưu trữ nếu có lượt làm (BR-24)\nbài kiểm tra: tải file báo cáo\nvà thống kê điểm (BR-36)
 @enduml

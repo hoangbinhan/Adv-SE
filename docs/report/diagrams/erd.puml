@@ -17,10 +17,10 @@ entity "Exam" as Exam {
   --
   * ownerId : uuid <<FK>>
   * title : text
-  * type : ExamType (EXAM|QUIZ)
+  * type : ExamType (EXAM = bài kiểm tra | QUIZ = bài tập)
   * durationMinutes : int
   openAt, closeAt : timestamptz
-  * maxAttempts : int
+  maxAttempts : int (null = không giới hạn)
   * scoringMethod : HIGHEST|LATEST|AVERAGE
   * roundingStep : decimal(3,2)
   shuffleQuestions, shuffleOptions : bool

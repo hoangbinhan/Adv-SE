@@ -13,14 +13,14 @@ rectangle "Hệ thống thi và kiểm tra trực tuyến" {
   usecase "Đăng nhập, đăng xuất,\ncập nhật hồ sơ" as UC1
   usecase "Quản lý tài khoản" as UC2
   usecase "Quản lý ngân hàng câu hỏi" as UC3
-  usecase "Tạo và cấu hình đề" as UC4
+  usecase "Tạo và cấu hình đề\n(bài tập, bài kiểm tra)" as UC4
   usecase "Quản lý vòng đời đề\n(xuất bản, đóng, lưu trữ)" as UC5
   usecase "Vào thi bằng mã" as UC6
   usecase "Làm bài, tự lưu" as UC7
   usecase "Nộp bài" as UC8
   usecase "Chấm điểm tự động" as UC9
   usecase "Công bố và xem kết quả" as UC10
-  usecase "Thống kê, xuất bảng điểm" as UC11
+  usecase "Thống kê, tải file báo cáo\nđiểm và thống kê điểm" as UC11
   usecase "Tổng quan và lớp\ncủa giáo viên" as UC12
   usecase "Chuyển trạng thái đề\ntheo giờ, tự nộp" as UC13
 }
