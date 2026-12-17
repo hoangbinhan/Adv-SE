@@ -58,6 +58,9 @@ export const LEVEL_STYLE: Record<string, { label: string; className: string }> =
   VDC: { label: 'Vận dụng cao', className: 'bg-rose-50 text-rose-800' },
 };
 
+/** Tên hiển thị hai loại đề (FR-37): mã QUIZ = Bài tập, EXAM = Bài kiểm tra. */
+export const EXAM_TYPE_LABEL: Record<string, string> = { QUIZ: 'Bài tập', EXAM: 'Bài kiểm tra' };
+
 export const ROLE_LABEL: Record<string, string> = { ADMIN: 'Quản trị', TEACHER: 'Giáo viên', STUDENT: 'Học sinh' };
 
 export const SUBMIT_REASON: Record<string, string> = {

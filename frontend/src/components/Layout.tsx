@@ -11,12 +11,12 @@ const LINKS = {
   ADMIN: [{ to: '/admin/users', label: 'Tài khoản', icon: Users }],
   TEACHER: [
     { to: '/teacher', label: 'Tổng quan', icon: LayoutDashboard, end: true },
-    { to: '/teacher/exams', label: 'Đề thi', icon: ClipboardList },
+    { to: '/teacher/exams', label: 'Đề', icon: ClipboardList },
     { to: '/teacher/questions', label: 'Ngân hàng câu hỏi', icon: BookOpen },
     { to: '/teacher/students', label: 'Học sinh', icon: Users },
   ],
   STUDENT: [
-    { to: '/join', label: 'Vào thi', icon: GraduationCap },
+    { to: '/join', label: 'Vào làm bài', icon: GraduationCap },
     { to: '/me/results', label: 'Kết quả của tôi', icon: ClipboardList },
   ],
 } as const;

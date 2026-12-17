@@ -8,7 +8,7 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { formatVN } from '@/lib/format';
+import { EXAM_TYPE_LABEL, formatVN } from '@/lib/format';
 
 export function JoinPage() {
   const nav = useNavigate();
@@ -31,7 +31,7 @@ export function JoinPage() {
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/25">
           <KeyRound className="h-7 w-7" />
         </span>
-        <h1 className="mt-4 text-2xl font-bold tracking-tight">Vào thi</h1>
+        <h1 className="mt-4 text-2xl font-bold tracking-tight">Vào làm bài</h1>
         <p className="mt-1 text-sm text-slate-500">Nhập mã 6 ký tự giáo viên gửi cho bạn.</p>
       </div>
       <Card>
@@ -62,7 +62,7 @@ export function JoinPage() {
       {info && (
         <Card className="overflow-hidden">
           <div className="bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-4 text-white">
-            <p className="text-xs font-medium tracking-wide text-indigo-100 uppercase">{info.type === 'EXAM' ? 'Bài thi' : 'Bài kiểm tra'} · mã {info.code}</p>
+            <p className="text-xs font-medium tracking-wide text-indigo-100 uppercase">{EXAM_TYPE_LABEL[info.type]} · mã {info.code}</p>
             <h2 className="mt-1 text-lg font-semibold">{info.title}</h2>
           </div>
           <CardContent className="flex flex-col gap-4 text-sm">
@@ -79,7 +79,7 @@ export function JoinPage() {
             {info.late && <Alert kind="warning">Bạn vào muộn, chỉ còn {info.effectiveMinutes} trên {info.durationMinutes} phút.</Alert>}
             <ul className="flex flex-col gap-1.5 text-slate-600">
               {info.closeAt && <li className="flex items-center gap-2"><CalendarClock className="h-4 w-4 text-slate-400" /> Đóng lúc {formatVN(info.closeAt)}</li>}
-              <li className="flex items-center gap-2"><RotateCcw className="h-4 w-4 text-slate-400" /> Còn {info.attemptsLeft}/{info.maxAttempts} lượt làm</li>
+              <li className="flex items-center gap-2"><RotateCcw className="h-4 w-4 text-slate-400" /> {info.attemptsLeft === null || info.maxAttempts === null ? 'Không giới hạn số lần làm' : `Còn ${info.attemptsLeft}/${info.maxAttempts} lượt làm`}</li>
             </ul>
             {info.antiCheat && (
               <Alert kind="warning">

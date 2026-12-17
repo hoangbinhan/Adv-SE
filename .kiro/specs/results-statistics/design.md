@@ -15,14 +15,16 @@ Mọi quyết định "được thấy gì" tập trung trong một hàm thuần
 | `GET /exams/:id/stats` | TEACHER | thống kê; `{empty: true}` → "Chưa có bài nộp" |
 | `GET /exams/:id/attempts` | TEACHER | danh sách lượt (học sinh, lần, nộp lúc, lý do nộp, điểm, rời màn hình) |
 | `GET /exams/:id/attempts/:attemptId` | TEACHER | chi tiết bài làm + nhật ký `AttemptEvent` |
-| `GET /exams/:id/export` | TEACHER | `bang-diem-<mã>.xlsx` (exceljs) |
+| `GET /exams/:id/reports/scores` (cũ: `/exams/:id/export`) | TEACHER | file báo cáo điểm `bao-cao-diem-<mã>.xlsx` (exceljs) |
+| `GET /exams/:id/reports/stats` | TEACHER | file thống kê điểm `thong-ke-diem-<mã>.xlsx` |
 
 Không có route xóa `Attempt`/`Answer`; quan hệ Prisma dùng `onDelete: Restrict` (BR-24).
 
 ### Hàm thuần
 - `resultVisibility({exam: {type, status, showAnswers, showScoreImmediately, maxAttempts}, attempt: {status}, attemptsUsed, now})` → `{showScore, showAnswers}`:
-  - `showScore` = `attempt GRADED` và (`exam.status = PUBLISHED` hoặc (`QUIZ` và `showScoreImmediately`)) (BR-22).
-  - `showAnswers` = `showAnswers` bật và `attempt GRADED` và: `EXAM` → `PUBLISHED`; `QUIZ` → (`attemptsUsed >= maxAttempts` hoặc đề `CLOSED/PUBLISHED`) (BR-22, BR-28).
+  - `showScore` = `attempt GRADED` và (`exam.status = PUBLISHED` hoặc (`QUIZ` (bài tập) và `showScoreImmediately`)) (BR-22).
+  - `showAnswers` = `showAnswers` bật và `attempt GRADED` và: `EXAM` → `PUBLISHED`; `QUIZ` → (`maxAttempts = null` (BR-35) hoặc `attemptsUsed >= maxAttempts` hoặc đề `CLOSED/PUBLISHED`) (BR-22, BR-28).
+- `canExportReports({type, status})`: bài kiểm tra chỉ xuất file khi `CLOSED/PUBLISHED`, bài tập luôn được (BR-36). `gradeBand`, `scoreSummary` cho nội dung file. Chi tiết ở #[[file:.kiro/specs/exercise-and-test/design.md]].
 - `officialScore(scores[] theo thứ tự lượt, method, step)` → HIGHEST/LATEST/AVERAGE, trung bình làm tròn theo bước (BR-21).
 - `canPublishResults({status, ungradedCount})` (BR-23).
 - `buildStats(officialScores[], perQuestion[])` → `{submitted, avg, max, min, histogram[10], questionCorrectRate[]}`; bin cuối gồm cả 10.
@@ -33,12 +35,13 @@ Không thêm bảng. Spec này đọc `Exam.status`, `resultsPublishedAt`, `Atte
 ## Error Handling
 | Mã | Thông điệp |
 |---|---|
-| `EXAM_NOT_CLOSED` | Chỉ công bố được khi bài thi đã đóng |
+| `EXAM_NOT_CLOSED` | Chỉ công bố được khi đề đã đóng |
+| `TEST_NOT_ENDED` | Bài kiểm tra chưa kết thúc, chưa xuất được báo cáo |
 | `UNGRADED_ATTEMPTS` | Còn N lượt làm chưa chấm xong |
 | `ALREADY_PUBLISHED` | Kết quả đã được công bố |
 | `ATTEMPT_IN_PROGRESS` | Bài làm chưa được nộp |
 | `NOT_FOUND` | Lượt làm hoặc đề không thuộc quyền xem (404) |
 
 ## Testing Strategy
-- Unit: `resultVisibility` đủ nhánh EXAM/QUIZ; `officialScore` 3 cách; `buildStats` rỗng và có dữ liệu; `canPublishResults`.
+- Unit: `resultVisibility` đủ nhánh EXAM/QUIZ; `officialScore` 3 cách; `buildStats` rỗng và có dữ liệu; `canPublishResults`; `canExportReports`, `gradeBand`, `scoreSummary`.
 - E2E: học sinh không thấy điểm trước công bố; sau công bố thấy; thống kê đúng số liệu; xuất Excel trả file.

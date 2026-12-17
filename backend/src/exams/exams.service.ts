@@ -130,7 +130,7 @@ export class ExamsService {
       if (errors.length) throw this.settingsError(errors);
       return examView(await this.prisma.exam.update({ where: { id }, data: settings }));
     }
-    if (mode === 'NONE') throw new AppError('EXAM_ALREADY_CLOSED', 'Bài thi đã đóng, không thể sửa', 409);
+    if (mode === 'NONE') throw new AppError('EXAM_ALREADY_CLOSED', 'Đề đã đóng, không thể sửa', 409);
     const current = settingsOf(exam);
     const changed = (Object.keys(dto) as (keyof ExamSettingsDto)[]).filter((k) => {
       if (k === 'title' || k === 'closeAt') return false;
@@ -309,7 +309,13 @@ export class ExamsService {
           }),
           this.prisma.exam.update({
             where: { id, status: 'DRAFT' },
-            data: { code, status, publishedAt: now, closedAt: status === 'CLOSED' ? now : null },
+            data: {
+              code,
+              status,
+              publishedAt: now,
+              closedAt: status === 'CLOSED' ? now : null,
+              ...(exam.type === 'QUIZ' ? { openAt: null } : {}), // BR-34: bài tập mở ngay
+            },
           }),
         ]);
         return this.detail(id, userId);
@@ -332,7 +338,7 @@ export class ExamsService {
   async close(id: string, userId: string) {
     const exam = await this.owned(id, userId);
     if (exam.status === 'CLOSED' || exam.status === 'PUBLISHED')
-      throw new AppError('EXAM_ALREADY_CLOSED', 'Bài thi đã đóng, không thể mở lại', 409);
+      throw new AppError('EXAM_ALREADY_CLOSED', 'Đề đã đóng, không thể mở lại', 409);
     if (exam.status === 'DRAFT') throw new AppError('EXAM_NOT_PUBLISHED', 'Đề chưa xuất bản', 409);
     const now = new Date();
     await this.prisma.exam.update({

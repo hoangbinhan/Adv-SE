@@ -10,7 +10,7 @@ export class ExamSettingsDto {
   @IsOptional() @IsInt() durationMinutes?: number;
   @IsOptional() @Type(() => Date) @IsDate() openAt?: Date | null;
   @IsOptional() @Type(() => Date) @IsDate() closeAt?: Date | null;
-  @IsOptional() @IsInt() maxAttempts?: number;
+  @IsOptional() @IsInt() maxAttempts?: number | null; // null = không giới hạn (bài tập)
   @IsOptional() @IsIn(['HIGHEST', 'LATEST', 'AVERAGE']) scoringMethod?: 'HIGHEST' | 'LATEST' | 'AVERAGE';
   @IsOptional() @IsNumber() roundingStep?: number;
   @IsOptional() @IsBoolean() shuffleQuestions?: boolean;

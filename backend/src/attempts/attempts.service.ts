@@ -13,10 +13,10 @@ import { SaveAnswerDto } from './dto';
 const JOIN_ERRORS = {
   INVALID_CODE: () => new AppError('INVALID_CODE', 'Mã vào thi không đúng', 404),
   NOT_OPEN_YET: (e: Exam) =>
-    new AppError('NOT_OPEN_YET', e.openAt ? `Bài thi mở lúc ${formatVN(e.openAt)}` : 'Bài thi chưa mở', 409, {
+    new AppError('NOT_OPEN_YET', e.openAt ? `Bài mở lúc ${formatVN(e.openAt)}` : 'Bài chưa mở', 409, {
       openAt: e.openAt,
     }),
-  EXAM_ENDED: () => new AppError('EXAM_ENDED', 'Bài thi đã kết thúc', 409),
+  EXAM_ENDED: () => new AppError('EXAM_ENDED', 'Bài đã kết thúc', 409),
   NO_ATTEMPTS_LEFT: () => new AppError('NO_ATTEMPTS_LEFT', 'Bạn đã hết lượt làm bài', 409),
 };
 

@@ -39,7 +39,7 @@ sequenceDiagram
 ### Hàm thuần
 - `computeDeadline(startedAt, durationMinutes, closeAt)` = min (BR-10).
 - `buildAttemptOrder(examQuestions, {shuffleQuestions, shuffleOptions}, rng)`; câu `TRUE_FALSE` không trộn phương án.
-- `joinCheck(exam, now, {attemptsUsed, hasInProgress})` → `{ok, info}` hoặc mã lỗi `INVALID_CODE | NOT_OPEN_YET | EXAM_ENDED | NO_ATTEMPTS_LEFT`.
+- `joinCheck(exam, now, {attemptsUsed, hasInProgress})` → `{ok, info}` (`attemptsLeft = null` khi bài tập không giới hạn số lần, BR-34) hoặc mã lỗi `INVALID_CODE | NOT_OPEN_YET | EXAM_ENDED | NO_ATTEMPTS_LEFT`.
 - `acceptsAnswerAt(deadlineAt, now, graceSeconds = 30)` (BR-16).
 - `blurOutcome(blurCount, antiCheatAction)` → `'WARN' | 'AUTO_SUBMIT' | 'LOG'` (BR-17, ngưỡng 3).
 
@@ -93,8 +93,8 @@ model AttemptEvent {      // NFR-07
 | Mã | Thông điệp |
 |---|---|
 | `INVALID_CODE` | Mã vào thi không đúng |
-| `NOT_OPEN_YET` | Bài thi mở lúc … |
-| `EXAM_ENDED` | Bài thi đã kết thúc |
+| `NOT_OPEN_YET` | Bài mở lúc … |
+| `EXAM_ENDED` | Bài đã kết thúc |
 | `NO_ATTEMPTS_LEFT` | Bạn đã hết lượt làm bài |
 | `DEVICE_LOCKED` | Bài làm đã được mở trên thiết bị khác |
 | `ANSWER_TOO_LATE` | Đã quá hạn nộp, câu trả lời không được ghi nhận |

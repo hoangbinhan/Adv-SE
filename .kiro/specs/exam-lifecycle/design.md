@@ -9,7 +9,7 @@ Trạng thái được lưu trong `Exam.status` nhưng nguồn sự thật là h
 stateDiagram-v2
   [*] --> DRAFT
   DRAFT --> SCHEDULED: publish (openAt > now)
-  DRAFT --> OPEN: publish (openAt <= now hoặc QUIZ không giờ)
+  DRAFT --> OPEN: publish (openAt <= now hoặc bài tập QUIZ)
   SCHEDULED --> OPEN: now >= openAt
   OPEN --> CLOSED: now >= closeAt / đóng sớm
   CLOSED --> PUBLISHED: công bố kết quả (results-statistics)
@@ -30,7 +30,7 @@ Vòng đời đề nằm trong `ExamsModule` (`backend/src/exams/`). Xuất bả
 
 ### Hàm thuần
 - `nextExamStatus({status, type, openAt, closeAt}, now)`: chỉ đi tiến, không bao giờ lùi.
-- `statusAfterPublish(exam, now)`.
+- `statusAfterPublish(exam, now)`: bài tập (QUIZ) bỏ `openAt` nên luôn mở ngay (BR-34); khi xuất bản service cũng ghi `openAt = null` cho bài tập.
 - `canPublish({questionCount, totalPoints, closeAt}, now)` → `{ok, errors}`.
 - `generateExamCode(rng)`: 6 ký tự từ `A-Z0-9`; service thử lại tối đa 10 lần khi trùng (ràng buộc `@unique`).
 - `allowedEditsFor(status)` → `'ALL' | 'TITLE_AND_EXTEND_CLOSE' | 'NONE'`.
@@ -50,7 +50,7 @@ Không thêm bảng. Spec này dùng `Exam.status` (`DRAFT | SCHEDULED | OPEN | 
 |---|---|
 | `EXAM_EMPTY` | Đề chưa có câu hỏi |
 | `TOTAL_POINTS_NOT_10` | Tổng điểm hiện tại là 9,5. Tổng điểm phải bằng 10. |
-| `EXAM_ALREADY_CLOSED` | Bài thi đã đóng, không thể mở lại |
+| `EXAM_ALREADY_CLOSED` | Đề đã đóng, không thể mở lại |
 | `EDIT_NOT_ALLOWED` | Đề đã xuất bản chỉ cho sửa tiêu đề và lùi giờ đóng |
 | `EXAM_HAS_ATTEMPTS` | Đề đã có người làm, chỉ có thể lưu trữ |
 | `EXAM_STILL_OPEN` | Đóng bài trước khi lưu trữ |

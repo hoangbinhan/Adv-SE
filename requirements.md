@@ -5,6 +5,8 @@ Hệ thống web để giáo viên soạn câu hỏi, tạo đề, tổ chức t
 
 **Vai trò:** ADMIN, TEACHER, STUDENT. **Tác nhân tự động:** Hệ thống.
 
+**Loại đề:** Bài tập (luyện tập, làm nhiều lần, mở ngay khi giáo viên xuất bản) và Bài kiểm tra (làm 1 lần trong khung giờ quy định, kết thúc thì xuất file báo cáo điểm và thống kê điểm). Trong mã nguồn Bài tập là `QUIZ`, Bài kiểm tra là `EXAM`.
+
 **Loại câu hỏi:** một đáp án đúng, đúng/sai (một mệnh đề). Cả hai đều được chấm tự động.
 
 **Giờ:** hiển thị theo giờ Việt Nam, UTC+7 (BR-31), tính theo giờ máy chủ (BR-13).
@@ -19,7 +21,7 @@ Hệ thống web để giáo viên soạn câu hỏi, tạo đề, tổ chức t
 4. THE Hệ thống SHALL chỉ cho ADMIN tạo tài khoản (giáo viên, học sinh hoặc quản trị), khóa, mở khóa, đặt lại mật khẩu, đổi vai trò. Học sinh vẫn tự đăng ký được (FR-02); ADMIN tạo thêm cho trường hợp nhà trường cấp sẵn tài khoản. (FR-03)
 5. IF tài khoản bị khóa, THEN THE Hệ thống SHALL từ chối đăng nhập và giữ nguyên dữ liệu. (BR-30)
 6. WHERE có chức năng hồ sơ, THE Hệ thống SHALL cho đổi mật khẩu và họ tên. (FR-04, nên có)
-7. IF người dùng truy cập chức năng hoặc dữ liệu không thuộc quyền, THEN THE Hệ thống SHALL từ chối. ADMIN không được sửa điểm hay câu hỏi; giáo viên không được xem bài thi của người khác. (NFR-04)
+7. IF người dùng truy cập chức năng hoặc dữ liệu không thuộc quyền, THEN THE Hệ thống SHALL từ chối. ADMIN không được sửa điểm hay câu hỏi; giáo viên không được xem đề của người khác. (NFR-04)
 
 ## Spec 2 – Ngân hàng câu hỏi
 
@@ -34,12 +36,12 @@ Hệ thống web để giáo viên soạn câu hỏi, tạo đề, tổ chức t
 7. IF câu hỏi đã nằm trong đề đã xuất bản, THEN THE Hệ thống SHALL chặn sửa, xóa và gợi ý nhân bản. (BR-04)
 8. WHEN giáo viên xóa câu chỉ nằm trong đề nháp, THE Hệ thống SHALL gỡ câu khỏi các đề đó và thông báo. (BR-04)
 
-## Spec 3 – Tạo và quản lý bài thi
+## Spec 3 – Tạo và quản lý đề (bài tập, bài kiểm tra)
 
 ### Yêu cầu 3: Tạo đề
 **User story:** Là giáo viên, tôi muốn tạo đề nhanh và đúng thang điểm.
-1. THE Hệ thống SHALL cho đặt tiêu đề, kiểu (thi/kiểm tra), thời lượng, giờ mở, giờ đóng, số lần làm, cách lấy điểm (cao nhất, lần cuối, trung bình), bước làm tròn (0,1; 0,25; 0,5), trộn câu, trộn đáp án, xem đáp án, xem điểm ngay, chống gian lận và cách xử lý khi vượt ngưỡng. (FR-09)
-2. WHERE kiểu là bài thi, THE Hệ thống SHALL bắt buộc giờ mở, giờ đóng, đặt 1 lần làm và mặc định bật chống gian lận. (BR-11)
+1. THE Hệ thống SHALL cho đặt tiêu đề, kiểu (bài tập/bài kiểm tra), thời lượng, giờ mở, giờ đóng, số lần làm, cách lấy điểm (cao nhất, lần cuối, trung bình), bước làm tròn (0,1; 0,25; 0,5), trộn câu, trộn đáp án, xem đáp án, xem điểm ngay, chống gian lận và cách xử lý khi vượt ngưỡng. (FR-09)
+2. WHERE kiểu là bài kiểm tra, THE Hệ thống SHALL bắt buộc giờ mở, giờ đóng, đặt 1 lần làm và mặc định bật chống gian lận. (BR-11)
 3. THE Hệ thống SHALL cho chọn câu bằng tay. (FR-10)
 4. WHEN giáo viên bốc ngẫu nhiên theo mức độ, THE Hệ thống SHALL chọn một lần, mọi học sinh cùng bộ câu, không lặp. (FR-11, BR-08)
 5. IF thiếu câu ở một mức độ, THEN THE Hệ thống SHALL báo số câu thiếu và không tạo đề. (BR-08)
@@ -47,15 +49,15 @@ Hệ thống web để giáo viên soạn câu hỏi, tạo đề, tổ chức t
 7. THE Hệ thống SHALL cho xem trước đề như học sinh. (FR-13)
 
 ### Yêu cầu 4: Xuất bản, đóng, nhân bản
-**User story:** Là giáo viên, tôi muốn kiểm soát vòng đời bài thi.
+**User story:** Là giáo viên, tôi muốn kiểm soát vòng đời đề.
 1. IF đề không có câu hoặc tổng điểm khác 10, THEN THE Hệ thống SHALL chặn xuất bản và báo tổng hiện tại. (BR-05)
 2. WHEN giáo viên xuất bản, THE Hệ thống SHALL sinh mã 6 ký tự in hoa và số, không trùng. (FR-14, BR-07)
-3. WHILE bài thi đã xuất bản và chưa đóng, THE Hệ thống SHALL chỉ cho sửa tiêu đề và lùi giờ đóng. (BR-06)
-4. WHILE bài thi đã đóng, THE Hệ thống SHALL không cho mở lại. (BR-06)
+3. WHILE đề đã xuất bản và chưa đóng, THE Hệ thống SHALL chỉ cho sửa tiêu đề và lùi giờ đóng. (BR-06)
+4. WHILE đề đã đóng, THE Hệ thống SHALL không cho mở lại. (BR-06)
 5. WHEN giáo viên đóng sớm, THE Hệ thống SHALL hỏi xác nhận kèm số người đang làm, rồi tự nộp các bài. (FR-15, BR-25)
-6. WHERE có chức năng nhân bản, THE Hệ thống SHALL tạo bản nháp mới từ bài thi. (FR-16, nên có)
-7. IF bài thi đã có người làm, THEN THE Hệ thống SHALL chỉ cho lưu trữ khi không còn đang mở, không cho xóa. (BR-24)
-8. THE Hệ thống SHALL chuyển trạng thái một chiều: Nháp → Chờ mở → Đang mở → Đã đóng → Đã công bố, tự động theo giờ. Bài kiểm tra không đặt giờ chuyển thẳng sang Đang mở. (BR-09)
+6. WHERE có chức năng nhân bản, THE Hệ thống SHALL tạo bản nháp mới từ đề. (FR-16, nên có)
+7. IF đề đã có người làm, THEN THE Hệ thống SHALL chỉ cho lưu trữ khi không còn đang mở, không cho xóa. (BR-24)
+8. THE Hệ thống SHALL chuyển trạng thái một chiều: Nháp → Chờ mở → Đang mở → Đã đóng → Đã công bố, tự động theo giờ. Bài tập chuyển thẳng sang Đang mở khi xuất bản. (BR-09, BR-34)
 
 ## Spec 4 – Làm bài và nộp bài
 
@@ -63,8 +65,8 @@ Hệ thống web để giáo viên soạn câu hỏi, tạo đề, tổ chức t
 **User story:** Là học sinh, tôi muốn vào thi bằng mã và biết rõ điều kiện làm bài.
 1. WHEN học sinh nhập mã hợp lệ, THE Hệ thống SHALL hiển thị số câu, thời lượng, số lần còn lại, số phút thực còn nếu vào muộn. (FR-17, BR-10)
 2. IF mã sai hoặc bài đang nháp/lưu trữ, THEN THE Hệ thống SHALL báo "Mã vào thi không đúng". (BR-09)
-3. IF chưa đến giờ mở, THEN THE Hệ thống SHALL báo "Bài thi mở lúc …". (BR-09)
-4. IF bài đã đóng, THEN THE Hệ thống SHALL báo "Bài thi đã kết thúc" và dẫn tới kết quả nếu có. (BR-09)
+3. IF chưa đến giờ mở, THEN THE Hệ thống SHALL báo "Bài mở lúc …". (BR-09)
+4. IF bài đã đóng, THEN THE Hệ thống SHALL báo "Bài đã kết thúc" và dẫn tới kết quả nếu có. (BR-09)
 5. IF đã hết lượt, THEN THE Hệ thống SHALL báo và dẫn tới trang kết quả. (BR-11)
 6. WHEN học sinh bắt đầu, THE Hệ thống SHALL tạo lượt làm, trộn và lưu cố định thứ tự câu, phương án. (FR-18, BR-14)
 7. IF đã có lượt đang làm, THEN THE Hệ thống SHALL tiếp tục lượt đó, không tạo mới. (BR-12)
@@ -87,7 +89,7 @@ Hệ thống web để giáo viên soạn câu hỏi, tạo đề, tổ chức t
 ### Yêu cầu 7: Nộp bài
 **User story:** Là học sinh, tôi muốn bài luôn được ghi nhận khi kết thúc.
 1. WHEN học sinh bấm nộp, THE Hệ thống SHALL hỏi xác nhận kèm số câu chưa làm và vẫn cho nộp. (FR-24, BR-26)
-2. WHEN hết giờ hoặc bài thi đóng, THE Hệ thống SHALL tự nộp các câu đã lưu, kể cả khi trình duyệt đã đóng. (FR-25, BR-25)
+2. WHEN hết giờ hoặc đề đóng, THE Hệ thống SHALL tự nộp các câu đã lưu, kể cả khi trình duyệt đã đóng. (FR-25, BR-25)
 3. IF câu trả lời đến sau hạn quá 30 giây, THEN THE Hệ thống SHALL từ chối. (BR-16)
 4. IF tài khoản bị khóa khi đang làm, THEN THE Hệ thống SHALL ngừng lưu và tự nộp. (BR-27)
 5. THE Hệ thống SHALL chuyển lượt làm một chiều: Đang làm → Đã nộp → Đã chấm.
@@ -101,16 +103,16 @@ Hệ thống web để giáo viên soạn câu hỏi, tạo đề, tổ chức t
 
 ### Yêu cầu 9: Công bố, xem kết quả, thống kê
 **User story:** Là giáo viên và học sinh, tôi muốn xem kết quả đúng thời điểm.
-1. IF bài thi chưa đóng hoặc còn lượt chưa chấm xong, THEN THE Hệ thống SHALL chặn công bố. (FR-29, BR-23)
-2. WHILE bài thi chưa công bố, THE Hệ thống SHALL ẩn điểm với học sinh. (BR-22)
-3. WHERE bài kiểm tra bật xem điểm ngay, THE Hệ thống SHALL hiện điểm khi chấm xong. (BR-22)
-4. THE Hệ thống SHALL cho xem lịch sử bài làm; đáp án chỉ hiện khi giáo viên bật. Bài thi: sau khi đóng và công bố. (FR-30, BR-22)
-5. IF bài kiểm tra làm nhiều lần, THEN THE Hệ thống SHALL chỉ hiện đáp án khi hết lượt hoặc bài đã đóng. (BR-28)
+1. IF đề chưa đóng hoặc còn lượt chưa chấm xong, THEN THE Hệ thống SHALL chặn công bố. (FR-29, BR-23)
+2. WHILE đề chưa công bố, THE Hệ thống SHALL ẩn điểm với học sinh. (BR-22)
+3. WHERE bài tập bật xem điểm ngay, THE Hệ thống SHALL hiện điểm khi chấm xong. (BR-22)
+4. THE Hệ thống SHALL cho xem lịch sử bài làm; đáp án chỉ hiện khi giáo viên bật. Bài kiểm tra: sau khi đóng và công bố. (FR-30, BR-22)
+5. IF bài tập giới hạn số lần, THEN THE Hệ thống SHALL chỉ hiện đáp án khi hết lượt hoặc bài đã đóng. Bài tập không giới hạn số lần theo Yêu cầu 11. (BR-28, BR-35)
 6. THE Hệ thống SHALL lấy điểm chính thức theo cài đặt: cao nhất, lần cuối hoặc trung bình. (BR-21)
 7. THE Hệ thống SHALL thống kê số đã nộp, điểm trung bình, cao nhất, thấp nhất, phổ điểm, tỉ lệ đúng từng câu. (FR-31)
 8. IF chưa ai nộp, THEN THE Hệ thống SHALL hiện "Chưa có bài nộp". (FR-31)
 9. THE Hệ thống SHALL cho giáo viên xem từng bài làm và số lần rời màn hình. (FR-32)
-10. WHERE có xuất Excel, THE Hệ thống SHALL xuất bảng điểm. (FR-33, nên có)
+10. WHERE có xuất Excel, THE Hệ thống SHALL xuất bảng điểm; với bài kiểm tra theo Yêu cầu 11. (FR-33, FR-39)
 11. THE Hệ thống SHALL không bao giờ xóa lượt làm và câu trả lời. (BR-24)
 
 ### Yêu cầu 10: Tổng quan và học sinh của giáo viên
@@ -121,6 +123,22 @@ Hệ thống web để giáo viên soạn câu hỏi, tạo đề, tổ chức t
 4. THE Hệ thống SHALL coi "học sinh của tôi" là học sinh trong các lớp của giáo viên cộng với học sinh đã làm đề của giáo viên đó. (BR-33)
 5. THE Hệ thống SHALL cho giáo viên xem từng học sinh: lớp, số đề đã làm, điểm chính thức từng đề, lần nộp gần nhất, số lần bị nộp tự động vì rời màn hình; chỉ tính trên đề của chính giáo viên đó. (FR-36, BR-33, NFR-04)
 6. WHEN giáo viên xóa lớp hoặc gỡ học sinh khỏi lớp, THE Hệ thống SHALL chỉ xóa danh sách lớp, không xóa tài khoản và bài làm. (BR-32, BR-24)
+
+## Spec 6 – Bài tập và bài kiểm tra
+
+### Yêu cầu 11: Phân biệt bài tập và bài kiểm tra
+**User story:** Là giáo viên, tôi muốn tách bài tập cho học sinh luyện nhiều lần với bài kiểm tra làm một lần theo giờ, để mỗi loại có luật riêng và mỗi bài kiểm tra xong có sẵn file điểm.
+1. THE Hệ thống SHALL gọi hai loại đề là "Bài tập" và "Bài kiểm tra" trên mọi màn hình và file xuất. (FR-37)
+2. WHEN giáo viên xuất bản bài tập, THE Hệ thống SHALL mở bài ngay, không dùng giờ mở; giờ đóng là hạn chót, không bắt buộc. (BR-34)
+3. THE Hệ thống SHALL cho học sinh làm bài tập nhiều lần: mặc định không giới hạn, giáo viên có thể đặt từ 1 đến 20 lần; điểm chính thức theo cách tính đã chọn, mặc định lần cao nhất. (FR-38, BR-21, BR-34)
+4. WHERE bài tập không giới hạn số lần và giáo viên bật xem đáp án, THE Hệ thống SHALL hiện đáp án sau mỗi lượt đã chấm. (BR-35)
+5. THE Hệ thống SHALL chỉ cho làm bài kiểm tra 1 lần, trong khung giờ mở và giờ đóng. (BR-11)
+6. WHEN bài kiểm tra kết thúc (đã đóng hoặc đã công bố), THE Hệ thống SHALL cho giáo viên tải file báo cáo điểm và file thống kê điểm dạng Excel. (FR-39)
+7. IF bài kiểm tra chưa kết thúc, THEN THE Hệ thống SHALL không xuất hai file và báo "Bài kiểm tra chưa kết thúc, chưa xuất được báo cáo". (BR-36)
+8. WHERE đề là bài tập, THE Hệ thống SHALL cho tải hai file bất cứ lúc nào, số liệu tính đến lúc tải. (FR-39)
+9. THE Hệ thống SHALL đưa vào file báo cáo điểm thông tin đề và mỗi học sinh đã nộp một dòng: tên đăng nhập, họ tên, lớp, số lượt, giờ nộp, lý do nộp, số lần rời màn hình, điểm chính thức, xếp loại. (FR-39)
+10. THE Hệ thống SHALL đưa vào file thống kê điểm: số bài nộp, điểm trung bình, trung vị, độ lệch chuẩn, cao nhất, thấp nhất, tỉ lệ đạt (≥ 5), phổ điểm 10 khoảng, số học sinh theo xếp loại và tỉ lệ đúng từng câu. (FR-39)
+11. WHEN hệ thống được nâng cấp, THE Hệ thống SHALL giữ nguyên đề và lượt làm cũ: đề cũ loại "kiểm tra" thành Bài tập, đề cũ loại "thi" thành Bài kiểm tra, số lần làm đã đặt giữ nguyên.
 
 ## Yêu cầu phi chức năng
 1. THE Hệ thống SHALL chịu 100 học sinh đồng thời, lưu một câu dưới 1 giây. (NFR-01)

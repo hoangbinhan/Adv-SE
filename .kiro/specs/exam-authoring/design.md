@@ -22,7 +22,7 @@ Frontend: `features/teacher/ExamEditorPage.tsx` (cài đặt, danh sách câu, c
 | `GET /exams/:id/preview` | đề ở dạng học sinh thấy (không có `isCorrect`), đã trộn nếu bật |
 
 ### Hàm thuần (`backend/src/domain/`)
-- `normalizeExamSettings(input)`: EXAM → `maxAttempts = 1`, `antiCheat` mặc định `true`, bắt buộc `openAt/closeAt`; kiểm tra `closeAt > openAt`, thời lượng > 0. Trả `{settings, errors}`.
+- `normalizeExamSettings(input)`: EXAM (bài kiểm tra) → `maxAttempts = 1`, `antiCheat` mặc định `true`, bắt buộc `openAt/closeAt`; QUIZ (bài tập) → `openAt = null`, `maxAttempts` mặc định `null` (không giới hạn) hoặc 1–20, `showScoreImmediately` mặc định `true` (BR-34, xem #[[file:.kiro/specs/exercise-and-test/design.md]]); kiểm tra `closeAt > openAt`, thời lượng > 0. Trả `{settings, errors}`.
 - `splitPoints(n)`: `base = floor(10/n * 100)/100`; n-1 câu nhận `base`, câu cuối nhận `10 - base*(n-1)` làm tròn 2 chữ số. Tính bằng số nguyên "phần trăm điểm" để tránh sai số dấu phẩy động.
 - `sumPoints(points[])` tính theo phần trăm điểm.
 - `availableByLevel(poolByLevel, exclude)`: số câu khác nhau còn lại ở mỗi mức sau khi trừ câu đã có trong đề.
@@ -34,11 +34,11 @@ model Exam {
   id                   String        @id @default(uuid())
   ownerId              String
   title                String
-  type                 ExamType      // EXAM | QUIZ
+  type                 ExamType      // EXAM (bài kiểm tra) | QUIZ (bài tập)
   durationMinutes      Int
   openAt               DateTime?
   closeAt              DateTime?
-  maxAttempts          Int           @default(1)
+  maxAttempts          Int?          @default(1) // null = không giới hạn (bài tập)
   scoringMethod        ScoringMethod @default(HIGHEST)   // HIGHEST | LATEST | AVERAGE
   roundingStep         Decimal       @default(0.25) @db.Decimal(3, 2)
   shuffleQuestions     Boolean       @default(true)
@@ -77,5 +77,5 @@ model ExamQuestion {
 | `EXAM_NOT_DRAFT` | Chỉ sửa được câu hỏi khi đề còn Nháp |
 
 ## Testing Strategy
-- Unit: `splitPoints(3) = [3.33, 3.33, 3.34]`, `splitPoints(7)` tổng = 10; `pickRandomByLevel` không lặp, thiếu câu báo đúng số; `normalizeExamSettings` cho EXAM.
+- Unit: `splitPoints(3) = [3.33, 3.33, 3.34]`, `splitPoints(7)` tổng = 10; `pickRandomByLevel` không lặp, thiếu câu báo đúng số; `normalizeExamSettings` cho EXAM và QUIZ (không giới hạn, 1–20).
 - E2E: tạo đề, bốc ngẫu nhiên, chia điểm, xem trước không chứa `isCorrect`.

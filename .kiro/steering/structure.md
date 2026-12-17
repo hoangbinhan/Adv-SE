@@ -22,7 +22,7 @@ backend/               # NestJS API + Socket.IO
     exams/             # tạo đề, vòng đời, xuất bản (snapshot), lịch chuyển trạng thái
     attempts/          # vào thi, làm bài, tự lưu, chống gian lận, gateway realtime
     grading/           # chấm điểm, tự nộp
-    results/           # kết quả, thống kê, xuất Excel, tổng quan giáo viên
+    results/           # kết quả, thống kê, file báo cáo điểm và thống kê điểm (Excel), tổng quan giáo viên
     classes/           # lớp của giáo viên, học sinh của tôi
   test/                # e2e (*.e2e-spec.ts)
 frontend/              # React + Vite

@@ -5,7 +5,7 @@ import { api } from '@/api/client';
 import type { MyExamResult } from '@/api/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Empty, PageHeader, Spinner } from '@/components/ui/misc';
-import { formatScore, formatVN, SUBMIT_REASON } from '@/lib/format';
+import { EXAM_TYPE_LABEL, formatScore, formatVN, SUBMIT_REASON } from '@/lib/format';
 
 const METHOD: Record<string, string> = { HIGHEST: 'lần cao nhất', LATEST: 'lần cuối', AVERAGE: 'trung bình các lần' };
 
@@ -17,14 +17,14 @@ export function MyResultsPage() {
       {!q.data ? (
         <Spinner />
       ) : !q.data.length ? (
-        <Empty icon={ClipboardList} title="Chưa có kết quả">Bạn chưa làm bài nào. Vào thi bằng mã đề để bắt đầu.</Empty>
+        <Empty icon={ClipboardList} title="Chưa có kết quả">Bạn chưa làm bài nào. Nhập mã đề ở trang Vào làm bài để bắt đầu.</Empty>
       ) : (
         q.data.map((e) => (
           <Card key={e.examId}>
             <CardHeader className="flex-row items-start justify-between gap-2">
               <div>
                 <CardTitle>{e.title}</CardTitle>
-                <p className="text-xs text-slate-500">{e.type === 'EXAM' ? 'Bài thi' : `Bài kiểm tra · tính điểm theo ${METHOD[e.scoringMethod] ?? e.scoringMethod}`}</p>
+                <p className="text-xs text-slate-500">{e.type === 'EXAM' ? EXAM_TYPE_LABEL.EXAM : `${EXAM_TYPE_LABEL.QUIZ} · tính điểm theo ${METHOD[e.scoringMethod] ?? e.scoringMethod}`}</p>
               </div>
               <div className="text-right">
                 <p className="text-xs text-slate-500">Điểm</p>

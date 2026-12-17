@@ -69,7 +69,7 @@ model Exam {
   durationMinutes      Int
   openAt               DateTime?
   closeAt              DateTime?
-  maxAttempts          Int             @default(1)
+  maxAttempts          Int?            @default(1) // null = không giới hạn (bài tập, BR-34)
   scoringMethod        ScoringMethod   @default(HIGHEST)
   roundingStep         Decimal         @default(0.25) @db.Decimal(3, 2)
   shuffleQuestions     Boolean         @default(true)

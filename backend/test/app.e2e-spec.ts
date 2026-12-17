@@ -105,7 +105,7 @@ describe('exam flow', () => {
     const exam = await http
       .post('/api/exams')
       .set(auth(teacher))
-      .send({ title: `Quiz ${run}`, type: 'QUIZ', durationMinutes: 15, maxAttempts: 2, scoringMethod: 'HIGHEST' })
+      .send({ title: `Quiz ${run}`, type: 'QUIZ', durationMinutes: 15, maxAttempts: 2, scoringMethod: 'HIGHEST', showScoreImmediately: false })
       .expect(201);
     examId = exam.body.id;
     const short = await http.post(`/api/exams/${examId}/random`).set(auth(teacher)).send({ counts: { VD: 999 } }).expect(400);
@@ -229,7 +229,10 @@ describe('exam flow', () => {
     const detail = await http.get(`/api/exams/${examId}/attempts/${list.body[0].attemptId}`).set(auth(teacher)).expect(200);
     expect(detail.body.events.length).toBeGreaterThan(0);
     const xlsx = await http.get(`/api/exams/${examId}/export`).set(auth(teacher)).expect(200);
-    expect(xlsx.headers['content-disposition']).toContain('bang-diem-');
+    expect(xlsx.headers['content-disposition']).toContain('bao-cao-diem-');
+    const stx = await http.get(`/api/exams/${examId}/reports/stats`).set(auth(teacher)).expect(200);
+    expect(stx.headers['content-disposition']).toContain('thong-ke-diem-');
+    expect(stx.headers['content-type']).toContain('spreadsheetml');
     const del = await http.delete(`/api/exams/${examId}`).set(auth(teacher)).expect(409);
     expect(del.body.code).toBe('EXAM_HAS_ATTEMPTS');
     const dash = await http.get('/api/teacher/dashboard').set(auth(teacher)).expect(200);
@@ -336,5 +339,45 @@ describe('excel import and anti-cheat', () => {
     expect(a.submitReason).toBe('ANTI_CHEAT');
     const no = await http.get(`/api/join/${pub.body.code}`).set(auth(student2)).expect(409);
     expect(no.body.code).toBe('NO_ATTEMPTS_LEFT');
+    // BR-36: the two report files exist only after the test ends
+    for (const kind of ['scores', 'stats']) {
+      const early = await http.get(`/api/exams/${exam.body.id}/reports/${kind}`).set(auth(teacher)).expect(409);
+      expect(early.body.code).toBe('TEST_NOT_ENDED');
+    }
+    await http.post(`/api/exams/${exam.body.id}/close`).set(auth(teacher)).expect(200);
+    const scores = await http.get(`/api/exams/${exam.body.id}/reports/scores`).set(auth(teacher)).expect(200);
+    expect(scores.headers['content-disposition']).toContain('bao-cao-diem-');
+    await http.get(`/api/exams/${exam.body.id}/reports/stats`).set(auth(teacher)).expect(200);
+    await http.get(`/api/exams/${exam.body.id}/reports/stats`).set(auth(teacher2)).expect(404);
+  });
+});
+
+describe('exercise-and-test', () => {
+  it('Bài tập opens at publish, allows unlimited attempts and shows answers each time (BR-34, BR-35)', async () => {
+    const exam = await http
+      .post('/api/exams')
+      .set(auth(teacher))
+      .send({ title: `Bai tap ${run}`, type: 'QUIZ', durationMinutes: 10, showAnswers: true, openAt: new Date(Date.now() + 86_400_000) })
+      .expect(201);
+    expect(exam.body.maxAttempts).toBeNull();
+    expect(exam.body.openAt).toBeNull();
+    expect(exam.body.showScoreImmediately).toBe(true);
+    await http.post(`/api/exams/${exam.body.id}/random`).set(auth(teacher)).send({ counts: { NB: 2 } }).expect(200);
+    const pub = await http.post(`/api/exams/${exam.body.id}/publish`).set(auth(teacher)).expect(200);
+    expect(pub.body.status).toBe('OPEN');
+    for (let i = 0; i < 3; i++) {
+      const info = await http.get(`/api/join/${pub.body.code}`).set(auth(student)).expect(200);
+      expect(info.body.attemptsLeft).toBeNull();
+      const { body } = await http.post(`/api/join/${pub.body.code}/start`).set(auth(student)).expect(200);
+      const s = await http.post(`/api/attempts/${body.attemptId}/session`).set(auth(student)).expect(200);
+      await http
+        .post(`/api/attempts/${body.attemptId}/submit`)
+        .set({ ...auth(student), 'X-Attempt-Session': s.body.sessionToken })
+        .expect(200);
+      const r = await http.get(`/api/attempts/${body.attemptId}/result`).set(auth(student)).expect(200);
+      expect(r.body.showScore).toBe(true);
+      expect(r.body.showAnswers).toBe(true);
+    }
+    await http.get(`/api/exams/${exam.body.id}/reports/scores`).set(auth(teacher)).expect(200);
   });
 });

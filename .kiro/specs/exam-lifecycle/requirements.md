@@ -12,7 +12,7 @@ Hiện thực **Yêu cầu 4** của Spec 3. Đề đi một chiều `DRAFT → 
 1. IF đề không có câu hoặc tổng điểm khác 10 THEN THE Hệ thống SHALL chặn xuất bản và báo tổng hiện tại. (BR-05)
 2. WHEN giáo viên xuất bản THEN THE Hệ thống SHALL sinh mã vào thi 6 ký tự gồm chữ in hoa và số, không trùng với mã nào đã có. (FR-14, BR-07)
 3. WHEN giáo viên xuất bản THEN THE Hệ thống SHALL chụp nội dung, phương án và đáp án của từng câu sang Postgres để đề không đổi về sau. (BR-04)
-4. WHEN xuất bản đề có giờ mở trong tương lai THEN THE Hệ thống SHALL chuyển sang Chờ mở; khi không đặt giờ mở hoặc giờ mở đã qua THEN SHALL chuyển sang Đang mở. Bài kiểm tra không đặt giờ chuyển thẳng sang Đang mở. (BR-09)
+4. WHEN xuất bản đề có giờ mở trong tương lai THEN THE Hệ thống SHALL chuyển sang Chờ mở; khi không đặt giờ mở hoặc giờ mở đã qua THEN SHALL chuyển sang Đang mở. Bài tập chuyển thẳng sang Đang mở khi xuất bản. (BR-09, BR-34)
 5. IF giờ đóng đã qua tại thời điểm xuất bản THEN THE Hệ thống SHALL chặn xuất bản.
 
 ### Requirement 2: Chuyển trạng thái tự động
@@ -30,7 +30,7 @@ Hiện thực **Yêu cầu 4** của Spec 3. Đề đi một chiều `DRAFT → 
 3. WHILE đề đã đóng THE Hệ thống SHALL không cho mở lại hay sửa giờ. (BR-06)
 
 ### Requirement 4: Đóng sớm
-**User Story:** Là giáo viên, tôi muốn đóng bài thi sớm, để kết thúc khi cả lớp đã xong hoặc khi có sự cố.
+**User Story:** Là giáo viên, tôi muốn đóng đề sớm, để kết thúc khi cả lớp đã xong hoặc khi có sự cố.
 
 #### Acceptance Criteria
 1. WHEN giáo viên bấm "Đóng bài" THEN THE Hệ thống SHALL hỏi xác nhận kèm số học sinh đang làm. (FR-15)
@@ -39,7 +39,7 @@ Hiện thực **Yêu cầu 4** của Spec 3. Đề đi một chiều `DRAFT → 
 ### Requirement 5: Nhân bản, lưu trữ, xóa
 **User Story:** Là giáo viên, tôi muốn nhân bản, lưu trữ hoặc xóa đề, để dùng lại đề cũ và giữ danh sách gọn mà không mất bài làm.
 #### Acceptance Criteria
-1. WHERE có chức năng nhân bản THE Hệ thống SHALL tạo bản Nháp mới với cùng cài đặt và câu hỏi, không có mã, giờ để trống với bài thi. (FR-16)
+1. WHERE có chức năng nhân bản THE Hệ thống SHALL tạo bản Nháp mới với cùng cài đặt và câu hỏi, không có mã, giờ để trống với bài kiểm tra. (FR-16)
 2. IF đề đã có người làm THEN THE Hệ thống SHALL không cho xóa và chỉ cho lưu trữ khi đề không còn Đang mở. (BR-24)
 3. WHEN đề chưa ai làm và đang Nháp THEN THE Hệ thống SHALL cho xóa hẳn.
 4. WHILE đề đang lưu trữ THE Hệ thống SHALL coi mã vào thi là không hợp lệ và ẩn khỏi danh sách mặc định.

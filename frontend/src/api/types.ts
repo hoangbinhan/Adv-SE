@@ -63,7 +63,7 @@ export interface Exam {
   durationMinutes: number;
   openAt: string | null;
   closeAt: string | null;
-  maxAttempts: number;
+  maxAttempts: number | null; // null = không giới hạn (bài tập)
   scoringMethod: 'HIGHEST' | 'LATEST' | 'AVERAGE';
   roundingStep: number;
   shuffleQuestions: boolean;
@@ -109,8 +109,8 @@ export interface JoinInfo {
   late: boolean;
   closeAt: string | null;
   questionCount: number;
-  maxAttempts: number;
-  attemptsLeft: number;
+  maxAttempts: number | null; // null = không giới hạn (bài tập)
+  attemptsLeft: number | null;
   antiCheat: boolean;
   resume: boolean;
   attemptId: string | null;
