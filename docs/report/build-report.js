@@ -80,7 +80,7 @@ function frontMatter() {
       ['ACID', 'Atomicity, Consistency, Isolation, Durability', 'Bốn tính chất của giao dịch'],
       ['EC2', 'Elastic Compute Cloud', 'Dịch vụ máy ảo của Amazon Web Services'],
       ['ADMIN, TEACHER, STUDENT', '—', 'Vai trò quản trị viên, giáo viên, học sinh'],
-      ['EXAM, QUIZ', '—', 'Kiểu đề: bài thi, bài kiểm tra'],
+      ['EXAM, QUIZ', '—', 'Loại đề: bài kiểm tra (EXAM), bài tập (QUIZ)'],
     ], [0.24, 0.38, 0.38]).slice(1),
   ];
 }

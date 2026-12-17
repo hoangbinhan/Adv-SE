@@ -9,22 +9,22 @@ function chapter6() {
     h2('6.1. Chiến lược kiểm thử'),
     p('Chiến lược kiểm thử ghi trong `.kiro/steering/testing.md` và đặc tả `platform-deployment` gồm bốn lớp. Lớp dưới cùng là kiểm thử đơn vị cho các hàm luật nghiệp vụ thuần, chạy nhanh và bao phủ mọi nhánh của từng luật. Lớp thứ hai là kiểm thử đầu cuối gọi API thật trên PostgreSQL và Neo4j thật, kiểm tra các luồng nghiệp vụ trọn vẹn. Lớp thứ ba là kiểm thử tải cho NFR-01. Lớp ngoài cùng là quy trình CI chạy tự động mọi lớp trên mỗi lần đẩy mã.'),
     h2('6.2. Kiểm thử đơn vị'),
-    p('Có 10 tệp kiểm thử đơn vị với 73 ca, tất cả đều đạt khi chạy lệnh `npx jest src/domain` ngày 16/12/2026. Mỗi luật có ít nhất một ca dương và một ca âm, tên ca bắt đầu bằng mã luật (Bảng 6.1).'),
+    p('Có 10 tệp kiểm thử đơn vị với 83 ca, tất cả đều đạt khi chạy lệnh `npx jest src/domain` ngày 17/12/2026. Mỗi luật có ít nhất một ca dương và một ca âm, tên ca bắt đầu bằng mã luật (Bảng 6.1).'),
     ...table('Bảng 6.1. Kiểm thử đơn vị theo tệp', ['Tệp kiểm thử', 'Số ca', 'Luật được kiểm tra'], [
-      ['attempt.spec.ts', '14', 'BR-09, BR-10, BR-11, BR-12, BR-14, BR-16, BR-17'],
-      ['exam-status.spec.ts', '12', 'BR-05, BR-06, BR-07, BR-09, BR-24'],
-      ['results.spec.ts', '10', 'BR-21, BR-22, BR-23, BR-28'],
+      ['attempt.spec.ts', '15', 'BR-09 – BR-12, BR-14, BR-16, BR-17, FR-38'],
+      ['exam-status.spec.ts', '13', 'BR-05, BR-06, BR-07, BR-09, BR-24, BR-34'],
+      ['results.spec.ts', '15', 'BR-21 – BR-23, BR-28, BR-35, BR-36, xếp loại điểm'],
       ['random.spec.ts', '6', 'BR-08'],
       ['dashboard.spec.ts', '6', 'BR-21, cách tính tỉ lệ đạt của trang tổng quan'],
       ['points.spec.ts', '5', 'BR-05'],
       ['question.spec.ts', '5', 'BR-01'],
       ['grading.spec.ts', '5', 'BR-18, BR-19, BR-26'],
-      ['exam-settings.spec.ts', '5', 'BR-11'],
+      ['exam-settings.spec.ts', '8', 'BR-11, BR-34, FR-38'],
       ['classes.spec.ts', '5', 'BR-32, BR-33'],
-      ['Tổng', '73', ''],
+      ['Tổng', '83', ''],
     ], [0.3, 0.12, 0.58], { center: [1] }),
     h2('6.3. Kiểm thử đầu cuối'),
-    p('Tệp `backend/test/app.e2e-spec.ts` khởi động ứng dụng NestJS đầy đủ và gọi API thật bằng Supertest. Bảng 6.2 liệt kê 13 kịch bản. Các kịch bản chạy trong CI sau khi di trú và nạp dữ liệu mẫu.'),
+    p('Tệp `backend/test/app.e2e-spec.ts` khởi động ứng dụng NestJS đầy đủ và gọi API thật bằng Supertest. Bảng 6.2 liệt kê 14 kịch bản. Các kịch bản chạy trong CI sau khi di trú và nạp dữ liệu mẫu; lần chạy CI trên commit `ea0af1c` ngày 17/12/2026 đạt toàn bộ.'),
     ...table('Bảng 6.2. Kịch bản kiểm thử đầu cuối', ['Nhóm', 'Kịch bản', 'Yêu cầu liên quan'], [
       ['auth-accounts', 'Từ chối sai mật khẩu và tên đăng nhập trùng', 'FR-01, FR-02, BR-30'],
       ['auth-accounts', 'Kiểm tra vai trò ở mọi yêu cầu', 'NFR-04'],
@@ -34,11 +34,12 @@ function chapter6() {
       ['exam flow', 'Học sinh làm bài, khóa thiết bị và chấm điểm', 'FR-17 – FR-27, BR-15'],
       ['exam flow', 'Từ chối câu trả lời muộn, tự nộp lượt quá hạn', 'BR-16, BR-25'],
       ['exam flow', 'Tự nộp bài của tài khoản bị khóa', 'BR-27'],
-      ['exam flow', 'Đóng đề, công bố kết quả và xem thống kê', 'FR-15, FR-29 – FR-31'],
+      ['exam flow', 'Đóng đề, công bố kết quả, xem và tải thống kê', 'FR-15, FR-29 – FR-31, FR-39'],
       ['teacher classes', 'Quản lý lớp, giáo viên chỉ thấy kết quả đề của mình', 'FR-35, FR-36, BR-32, BR-33'],
       ['teacher classes', 'Quản trị viên tạo tài khoản học sinh', 'FR-03'],
       ['excel import', 'Nhập câu hỏi từ Excel và báo dòng lỗi', 'FR-08'],
-      ['anti-cheat', 'Tự nộp khi rời màn hình quá 3 lần ở bài thi', 'FR-26, BR-17'],
+      ['anti-cheat', 'Tự nộp khi rời màn hình quá 3 lần ở bài kiểm tra; chỉ tải được file báo cáo điểm sau khi đóng đề', 'FR-26, BR-17, FR-39, BR-36'],
+      ['exercise-and-test', 'Bài tập mở ngay khi xuất bản, làm nhiều lần, xem đáp án sau mỗi lượt', 'BR-34, BR-35, FR-38'],
     ], [0.18, 0.5, 0.32]),
     h2('6.4. Kiểm thử tải'),
     p('Kịch bản `backend/scripts/load-test.ts` đăng ký 100 tài khoản học sinh, cho cả 100 cùng vào một đề và thực hiện 5 vòng lưu câu trả lời đồng thời, rồi in độ trễ p50, p95, lớn nhất; kịch bản báo lỗi nếu p95 vượt 1 giây. Kết quả chạy ngày 16/12/2026 trên máy làm việc 4 nhân, 15 GB RAM, API chạy bằng Node.js 22 cùng PostgreSQL 16 và Neo4j 5.26 trong Docker, được trình bày ở Bảng 6.3.'),
@@ -51,7 +52,7 @@ function chapter6() {
     ], [0.3, 0.4, 0.3], { center: [1, 2] }),
     p('Kết quả cho thấy độ trễ lưu thấp hơn ngưỡng khoảng năm lần. Cần lưu ý đây là phép đo trên máy cục bộ, không qua mạng Internet; trên máy chủ EC2 thật, độ trễ còn cộng thêm thời gian truyền mạng của học sinh.'),
     h2('6.5. Tích hợp liên tục'),
-    p('Quy trình GitHub Actions trong `.github/workflows/ci.yml` gồm ba công việc. Công việc backend kiểm tra dữ liệu câu hỏi không còn dính chữ, cài gói, sinh Prisma client, kiểm tra kiểu, chạy kiểm thử đơn vị, biên dịch, di trú cơ sở dữ liệu, nạp dữ liệu mẫu và chạy kiểm thử đầu cuối với PostgreSQL và Neo4j chạy dưới dạng dịch vụ. Công việc frontend cài gói và biên dịch giao diện. Công việc docker chạy sau hai công việc trên, dựng toàn bộ ảnh Docker. Lần chạy CI trên commit mới nhất của nhánh `master` (84f7dfc) thành công.'),
+    p('Quy trình GitHub Actions trong `.github/workflows/ci.yml` gồm ba công việc. Công việc backend kiểm tra dữ liệu câu hỏi không còn dính chữ, cài gói, sinh Prisma client, kiểm tra kiểu, chạy kiểm thử đơn vị, biên dịch, di trú cơ sở dữ liệu, nạp dữ liệu mẫu và chạy kiểm thử đầu cuối với PostgreSQL và Neo4j chạy dưới dạng dịch vụ. Công việc frontend cài gói và biên dịch giao diện. Công việc docker chạy sau hai công việc trên, dựng toàn bộ ảnh Docker. Lần chạy CI trên commit `ea0af1c` của nhánh `master` (ngày 17/12/2026, thêm bài tập và bài kiểm tra) đạt cả ba công việc.'),
     h2('6.6. Đánh giá mức đáp ứng yêu cầu'),
     p('Bảng 6.4 tổng hợp mức đáp ứng các yêu cầu phi chức năng, phân biệt rõ phần đã kiểm chứng bằng kiểm thử tự động với phần mới được kiểm tra thủ công hoặc chưa kiểm tra.'),
     ...table('Bảng 6.4. Đánh giá mức đáp ứng yêu cầu phi chức năng', ['Mã', 'Đánh giá', 'Bằng chứng'], [
@@ -112,15 +113,15 @@ function chapter8() {
   return [
     chapter(8, 'KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN'),
     h2('8.1. Kết quả đạt được'),
-    p('Đề tài đã áp dụng trọn vẹn quy trình SDD với Kiro: từ tài liệu yêu cầu EARS, xây dựng 8 tệp steering, 11 đặc tả với 109 công việc và 4 hook; hiện thực hệ thống NestJS, React, PostgreSQL và Neo4j với 517 câu hỏi Tin học 12 từ dữ liệu thật. Các luật khó như hạn nộp khi vào muộn, khóa thiết bị, tự nộp phía máy chủ, ẩn điểm đến khi công bố đều được hiện thực và kiểm chứng bằng 73 kiểm thử đơn vị, 13 kịch bản đầu cuối, kiểm thử tải 100 học sinh và CI.'),
+    p('Đề tài đã áp dụng trọn vẹn quy trình SDD với Kiro: từ tài liệu yêu cầu EARS, xây dựng 8 tệp steering, 12 đặc tả với 120 công việc và 4 hook; hiện thực hệ thống NestJS, React, PostgreSQL và Neo4j với 517 câu hỏi Tin học 12 từ dữ liệu thật. Các luật khó như hạn nộp khi vào muộn, khóa thiết bị, tự nộp phía máy chủ, ẩn điểm đến khi công bố đều được hiện thực và kiểm chứng bằng 83 kiểm thử đơn vị, 14 kịch bản đầu cuối, kiểm thử tải 100 học sinh và CI.'),
     p('Về phương pháp, đề tài cho thấy SDD giúp yêu cầu không bị trôi khi thay đổi, giúp truy vết hai chiều giữa yêu cầu và mã, và giúp tác tử AI làm việc nhất quán nhờ steering. Đổi lại là chi phí viết đặc tả ban đầu và cần kỷ luật giữ đặc tả đồng bộ với mã.'),
     h2('8.2. Hạn chế'),
-    bullet('Chưa triển khai và đo kiểm trên máy chủ EC2 thật; kiểm thử tải mới chạy trên máy cục bộ.'),
+    bullet('Chưa đo tải trên máy chủ EC2; kiểm thử tải mới chạy trên máy cục bộ.'),
     bullet('Chống gian lận dựa trên sự kiện của trình duyệt (rời tab, sao chép) nên không ngăn được dùng thiết bị khác; chưa có kiểm thử tự động trên trình duyệt thật cho tính năng này.'),
     bullet('Ngân hàng câu hỏi chưa có câu vận dụng cao và số câu vận dụng còn ít (17 câu), hạn chế việc ra đề phân hóa.'),
     bullet('Chưa kiểm tra trên Safari, Firefox và Edge thật.'),
     h2('8.3. Hướng phát triển'),
-    bullet('Triển khai lên EC2, đo tải qua Internet và theo dõi bằng nhật ký, cảnh báo.'),
+    bullet('Đo tải trên EC2 qua Internet và theo dõi bằng nhật ký, cảnh báo.'),
     bullet('Bổ sung kiểm thử giao diện tự động trên nhiều trình duyệt bằng Playwright, gồm kịch bản rời màn hình và mất mạng.'),
     bullet('Khai thác cấu trúc đồ thị: gợi ý câu hỏi theo kiến thức và kỹ năng, phân tích kết quả theo kiến thức để chỉ ra phần học sinh còn yếu.'),
     bullet('Thêm loại câu hỏi mới như nhiều đáp án đúng, đúng/sai nhiều mệnh đề theo định dạng thi tốt nghiệp, trả lời ngắn.'),
@@ -168,7 +169,7 @@ function appendices() {
 ├── .kiro/
 │   ├── steering/              8 tệp: product, tech, structure, api-conventions,
 │   │                          business-rules, frontend-ui, neo4j-question-bank, testing
-│   ├── specs/<tính năng>/     requirements.md, design.md, tasks.md (11 tính năng)
+│   ├── specs/<tính năng>/     requirements.md, design.md, tasks.md (12 tính năng)
 │   └── hooks/                 4 tệp *.kiro.hook
 ├── backend/
 │   ├── prisma/                schema.prisma, migrations/
