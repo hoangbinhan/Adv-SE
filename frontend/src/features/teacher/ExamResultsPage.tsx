@@ -26,6 +26,11 @@ interface AttemptDetail {
   questions: ResultQuestion[];
 }
 
+const REPORTS = [
+  { kind: 'scores', file: 'bao-cao-diem', label: 'File báo cáo điểm' },
+  { kind: 'stats', file: 'thong-ke-diem', label: 'File thống kê điểm' },
+];
+
 const STATUS_VN: Record<string, string> = { IN_PROGRESS: 'Đang làm', SUBMITTED: 'Đã nộp', GRADED: 'Đã chấm' };
 
 export function ExamResultsPage() {
@@ -34,7 +39,7 @@ export function ExamResultsPage() {
   const toast = useToast();
   const { data: cur } = useCurriculum();
   const lk = curriculumLookup(cur);
-  const exam = useQuery({ queryKey: ['exam', id], queryFn: () => api<ExamDetail>(`/exams/${id}`) });
+  const exam = useQuery({ queryKey: ['exam', id], queryFn: () => api<ExamDetail>(`/exams/${id}`), refetchInterval: 15_000 });
   const stats = useQuery({ queryKey: ['stats', id], queryFn: () => api<ExamStats>(`/exams/${id}/stats`), refetchInterval: 15_000 });
   const rows = useQuery({ queryKey: ['attempts', id], queryFn: () => api<AttemptRow[]>(`/exams/${id}/attempts`), refetchInterval: 15_000 });
   const [detailId, setDetailId] = useState<string | null>(null);
@@ -48,40 +53,48 @@ export function ExamResultsPage() {
     },
     onError: (e) => toast(errorMessage(e), 'error'),
   });
-  const [exporting, setExporting] = useState(false);
+  const [exporting, setExporting] = useState<string | null>(null);
 
   if (exam.isLoading) return <Spinner />;
   if (!exam.data) return <Alert kind="error">Không tìm thấy đề</Alert>;
   const s = stats.data;
+  // BR-36: bài kiểm tra chỉ xuất file khi đã kết thúc; bài tập xuất lúc nào cũng được
+  const reportsReady = exam.data.type === 'QUIZ' || exam.data.status === 'CLOSED' || exam.data.status === 'PUBLISHED';
   const maxBin = Math.max(1, ...(s?.histogram ?? []));
 
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
-          <Link to={`/teacher/exams/${id}`} className="text-sm text-indigo-700 hover:underline">← Về đề thi</Link>
+          <Link to={`/teacher/exams/${id}`} className="text-sm text-indigo-700 hover:underline">← Về đề</Link>
           <h1 className="mt-1 flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight">
             Kết quả: {exam.data.title} <StatusBadge status={exam.data.status} />
           </h1>
         </div>
         <div className="flex flex-wrap gap-2">
           {exam.data.status === 'CLOSED' && <Button variant="success" onClick={() => setConfirm(true)}>Công bố kết quả</Button>}
-          <Button
-            variant="outline"
-            loading={exporting}
-            onClick={async () => {
-              setExporting(true);
-              try {
-                await download(`/exams/${id}/export`, `bang-diem-${exam.data?.code ?? id}.xlsx`);
-              } catch (e) {
-                toast(errorMessage(e), 'error');
-              } finally {
-                setExporting(false);
-              }
-            }}
-          >
-            <Download className="h-4 w-4" /> Xuất bảng điểm
-          </Button>
+          {REPORTS.map((r) => (
+            <Button
+              key={r.kind}
+              variant="outline"
+              loading={exporting === r.kind}
+              disabled={!reportsReady}
+              title={reportsReady ? undefined : 'Có sau khi bài kiểm tra kết thúc'}
+              onClick={async () => {
+                setExporting(r.kind);
+                try {
+                  await download(`/exams/${id}/reports/${r.kind}`, `${r.file}-${exam.data?.code ?? id}.xlsx`);
+                } catch (e) {
+                  toast(errorMessage(e), 'error');
+                } finally {
+                  setExporting(null);
+                }
+              }}
+            >
+              <Download className="h-4 w-4" /> {r.label}
+            </Button>
+          ))}
+          {!reportsReady && <p className="basis-full text-xs text-slate-500 md:text-right">Có sau khi bài kiểm tra kết thúc</p>}
         </div>
       </div>
 

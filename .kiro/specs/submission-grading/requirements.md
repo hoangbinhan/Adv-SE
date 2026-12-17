@@ -16,7 +16,7 @@ Hiện thực **Yêu cầu 7 (Nộp bài)** của Spec 4 và **Yêu cầu 8 (Ch�
 **User Story:** Là giáo viên, tôi muốn bài tự nộp khi hết giờ hoặc khi đề đóng, để mọi lượt làm đều có kết quả kể cả khi học sinh đóng trình duyệt.
 #### Acceptance Criteria
 1. WHEN hết giờ của lượt làm THEN THE Hệ thống SHALL tự nộp các câu đã lưu, kể cả khi trình duyệt đã đóng. (FR-25, BR-25)
-2. WHEN bài thi đóng (theo giờ hoặc đóng sớm) THEN THE Hệ thống SHALL tự nộp mọi lượt đang làm. (BR-25)
+2. WHEN đề đóng (theo giờ hoặc đóng sớm) THEN THE Hệ thống SHALL tự nộp mọi lượt đang làm. (BR-25)
 3. IF câu trả lời đến sau hạn quá 30 giây THEN THE Hệ thống SHALL từ chối câu đó. (BR-16)
 4. IF tài khoản bị khóa khi đang làm THEN THE Hệ thống SHALL ngừng lưu và tự nộp. (BR-27)
 5. THE Hệ thống SHALL chuyển lượt làm một chiều: Đang làm → Đã nộp → Đã chấm; nộp lặp lại không làm thay đổi kết quả.

@@ -1,4 +1,6 @@
-import { buildStats, canPublishResults, officialScore, resultVisibility, VisibilityInput } from './results';
+import {
+  buildStats, canExportReports, canPublishResults, gradeBand, officialScore, resultVisibility, scoreSummary, VisibilityInput,
+} from './results';
 
 const quiz: VisibilityInput['exam'] = {
   type: 'QUIZ', status: 'OPEN', showAnswers: true, showScoreImmediately: true, maxAttempts: 3,
@@ -21,6 +23,10 @@ describe('resultVisibility (BR-22, BR-28)', () => {
     expect(resultVisibility({ exam: quiz, attempt: graded, attemptsUsed: 1 }).showAnswers).toBe(false);
     expect(resultVisibility({ exam: quiz, attempt: graded, attemptsUsed: 3 }).showAnswers).toBe(true);
     expect(resultVisibility({ exam: { ...quiz, status: 'CLOSED' }, attempt: graded, attemptsUsed: 1 }).showAnswers).toBe(true);
+  });
+  it('BR-35: Bài tập with unlimited attempts shows answers after each graded attempt', () => {
+    expect(resultVisibility({ exam: { ...quiz, maxAttempts: null }, attempt: graded, attemptsUsed: 1 }).showAnswers).toBe(true);
+    expect(resultVisibility({ exam: { ...quiz, maxAttempts: null, showAnswers: false }, attempt: graded, attemptsUsed: 1 }).showAnswers).toBe(false);
   });
   it('FR-30: answers stay hidden when the teacher did not enable them', () => {
     expect(resultVisibility({ exam: { ...quiz, showAnswers: false }, attempt: graded, attemptsUsed: 3 }).showAnswers).toBe(false);
@@ -61,5 +67,29 @@ describe('buildStats (FR-31)', () => {
     expect(s.histogram[7]).toBe(1);
     expect(s.histogram[4]).toBe(1);
     expect(s.questions[0].rate).toBe(66.7);
+  });
+});
+
+describe('reports after the test (FR-39, BR-36)', () => {
+  it('BR-36: Bài kiểm tra reports only after it ends', () => {
+    expect(canExportReports({ type: 'EXAM', status: 'OPEN' })).toMatchObject({ ok: false, code: 'TEST_NOT_ENDED' });
+    expect(canExportReports({ type: 'EXAM', status: 'SCHEDULED' }).ok).toBe(false);
+    expect(canExportReports({ type: 'EXAM', status: 'CLOSED' }).ok).toBe(true);
+    expect(canExportReports({ type: 'EXAM', status: 'PUBLISHED' }).ok).toBe(true);
+    expect(canExportReports({ type: 'QUIZ', status: 'OPEN' }).ok).toBe(true);
+  });
+  it('gradeBand uses the 10-point bands', () => {
+    expect([10, 8, 7.9, 6.5, 6.4, 5, 4.9, 3.5, 3.4, 0].map(gradeBand)).toEqual([
+      'Giỏi', 'Giỏi', 'Khá', 'Khá', 'Trung bình', 'Trung bình', 'Yếu', 'Yếu', 'Kém', 'Kém',
+    ]);
+  });
+  it('scoreSummary counts, averages and splits by band', () => {
+    const s = scoreSummary([9, 7, 5, 3]);
+    expect(s).toMatchObject({ count: 4, average: 6, median: 6, highest: 9, lowest: 3, passCount: 3, passRate: 75 });
+    expect(s.stdDev).toBe(2.24);
+    expect(s.bands).toMatchObject({ 'Giỏi': 1, 'Khá': 1, 'Trung bình': 1, 'Yếu': 0, 'Kém': 1 });
+  });
+  it('scoreSummary of no scores is empty', () => {
+    expect(scoreSummary([])).toMatchObject({ count: 0, average: null, passCount: 0 });
   });
 });

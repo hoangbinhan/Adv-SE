@@ -45,7 +45,8 @@ export interface JoinExam {
   openAt: Date | null;
   closeAt: Date | null;
   durationMinutes: number;
-  maxAttempts: number;
+  /** null = không giới hạn (BR-34) */
+  maxAttempts: number | null;
 }
 
 /** FR-17, BR-09, BR-10, BR-11, BR-12 */
@@ -54,16 +55,16 @@ export function joinCheck(
   now: Date,
   ctx: { attemptsUsed: number; hasInProgress: boolean },
 ):
-  | { ok: true; resume: boolean; attemptsLeft: number; effectiveMinutes: number; late: boolean }
+  | { ok: true; resume: boolean; attemptsLeft: number | null; effectiveMinutes: number; late: boolean }
   | { ok: false; error: JoinError } {
   if (!exam || exam.archived || exam.status === 'DRAFT') return { ok: false, error: 'INVALID_CODE' };
   if (exam.status === 'SCHEDULED') return { ok: false, error: 'NOT_OPEN_YET' };
   if (exam.status === 'CLOSED' || exam.status === 'PUBLISHED') return { ok: false, error: 'EXAM_ENDED' };
-  const attemptsLeft = Math.max(0, exam.maxAttempts - ctx.attemptsUsed);
+  const attemptsLeft = exam.maxAttempts === null ? null : Math.max(0, exam.maxAttempts - ctx.attemptsUsed);
   if (ctx.hasInProgress) {
     return { ok: true, resume: true, attemptsLeft, effectiveMinutes: exam.durationMinutes, late: false };
   }
-  if (attemptsLeft <= 0) return { ok: false, error: 'NO_ATTEMPTS_LEFT' };
+  if (attemptsLeft !== null && attemptsLeft <= 0) return { ok: false, error: 'NO_ATTEMPTS_LEFT' };
   const deadline = computeDeadline(now, exam.durationMinutes, exam.closeAt);
   const effectiveMinutes = Math.max(0, Math.floor((deadline.getTime() - now.getTime()) / 60_000));
   return { ok: true, resume: false, attemptsLeft, effectiveMinutes, late: effectiveMinutes < exam.durationMinutes };

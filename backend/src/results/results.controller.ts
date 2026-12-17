@@ -48,10 +48,21 @@ export class ResultsController {
     return this.results.attemptDetail(id, attemptId, me.id);
   }
 
-  @Get('exams/:id/export')
+  /** FR-39: file báo cáo điểm. `/export` is kept as an alias of the old score sheet route. */
+  @Get(['exams/:id/reports/scores', 'exams/:id/export'])
   @Roles('TEACHER')
-  async export(@CurrentUser() me: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Res({ passthrough: true }) res: Response) {
-    const { filename, buffer } = await this.results.export(id, me.id);
+  async scoreReport(@CurrentUser() me: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Res({ passthrough: true }) res: Response) {
+    return ResultsController.xlsx(res, await this.results.scoreReport(id, me.id));
+  }
+
+  /** FR-39: file thống kê điểm. */
+  @Get('exams/:id/reports/stats')
+  @Roles('TEACHER')
+  async statsReport(@CurrentUser() me: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Res({ passthrough: true }) res: Response) {
+    return ResultsController.xlsx(res, await this.results.statsReport(id, me.id));
+  }
+
+  private static xlsx(res: Response, { filename, buffer }: { filename: string; buffer: Buffer }) {
     res.set({
       'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       'Content-Disposition': `attachment; filename="${filename}"`,

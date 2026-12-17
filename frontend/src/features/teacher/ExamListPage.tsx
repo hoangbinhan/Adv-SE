@@ -11,7 +11,7 @@ import { Card } from '@/components/ui/card';
 import { Dialog } from '@/components/ui/dialog';
 import { Field, Input, Select } from '@/components/ui/input';
 import { Empty, PageHeader, Spinner, StatCard } from '@/components/ui/misc';
-import { EXAM_STATUS, formatVN } from '@/lib/format';
+import { EXAM_STATUS, EXAM_TYPE_LABEL, formatVN } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 export function ExamListPage() {
@@ -25,7 +25,7 @@ export function ExamListPage() {
   const exams = useQuery({ queryKey: ['exams', archived], queryFn: () => api<Exam[]>(`/exams?archived=${archived}`), refetchInterval: 15_000 });
   return (
     <div>
-      <PageHeader title="Đề thi của tôi" description="Tạo đề, theo dõi trạng thái và gửi mã vào thi cho học sinh.">
+      <PageHeader title="Đề của tôi" description="Tạo bài tập, bài kiểm tra, theo dõi trạng thái và gửi mã cho học sinh.">
         <Select aria-label="Hiển thị" className="w-40" value={String(archived)} onChange={(e) => setArchived(e.target.value === 'true')}>
           <option value="false">Đang dùng</option>
           <option value="true">Đã lưu trữ</option>
@@ -53,7 +53,7 @@ export function ExamListPage() {
             title="Chưa có đề nào"
             action={<Button onClick={() => setCreating(true)}><Plus className="h-4 w-4" /> Tạo đề</Button>}
           >
-            Tạo đề đầu tiên, chọn câu từ ngân hàng rồi xuất bản để lấy mã vào thi.
+            Tạo đề đầu tiên, chọn câu từ ngân hàng rồi xuất bản để lấy mã làm bài.
           </Empty>
         )
       ) : (
@@ -64,7 +64,7 @@ export function ExamListPage() {
                 <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1.5', EXAM_STATUS[e.status]?.accent)} />
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{e.type === 'EXAM' ? 'Bài thi' : 'Bài kiểm tra'}</p>
+                    <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{EXAM_TYPE_LABEL[e.type]}</p>
                     <h2 className="mt-0.5 line-clamp-2 text-lg break-words font-semibold tracking-tight text-slate-900 group-hover:text-indigo-700">{e.title}</h2>
                   </div>
                   <StatusBadge status={e.status} />
@@ -117,10 +117,10 @@ function CreateExamDialog({ open, onClose }: { open: boolean; onClose: () => voi
       <form className="flex flex-col gap-4" onSubmit={submit}>
         {error && <Alert kind="error">{error}</Alert>}
         <Field label="Tiêu đề"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={200} /></Field>
-        <Field label="Loại" hint={type === 'EXAM' ? 'Bài thi: 1 lượt làm, có giờ mở/đóng, mặc định bật chống gian lận' : 'Bài kiểm tra: có thể cho làm nhiều lần'}>
+        <Field label="Loại" hint={type === 'EXAM' ? 'Bài kiểm tra: làm 1 lần trong giờ mở/đóng, có file báo cáo điểm và thống kê khi kết thúc' : 'Bài tập: mở ngay khi xuất bản, học sinh làm nhiều lần'}>
           <Select value={type} onChange={(e) => setType(e.target.value as 'QUIZ' | 'EXAM')}>
-            <option value="QUIZ">Bài kiểm tra</option>
-            <option value="EXAM">Bài thi</option>
+            <option value="QUIZ">Bài tập</option>
+            <option value="EXAM">Bài kiểm tra</option>
           </Select>
         </Field>
         <Field label="Thời lượng (phút)"><Input type="number" min={1} max={600} value={duration} onChange={(e) => setDuration(Number(e.target.value))} required /></Field>

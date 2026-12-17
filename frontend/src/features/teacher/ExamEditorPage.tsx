@@ -63,7 +63,7 @@ export function ExamEditorPage() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div>
-          <Link to="/teacher/exams" className="text-sm text-indigo-700 hover:underline">← Đề thi của tôi</Link>
+          <Link to="/teacher/exams" className="text-sm text-indigo-700 hover:underline">← Đề của tôi</Link>
           <h1 className="mt-1 flex flex-wrap items-center gap-2 text-xl font-semibold">
             {d.title} <StatusBadge status={d.status} />
           </h1>
@@ -195,7 +195,7 @@ function SettingsCard({ exam, onSaved }: { exam: ExamDetail; onSaved: (d: ExamDe
     <Card>
       <CardHeader>
         <CardTitle>Cài đặt</CardTitle>
-        {!draft && !locked && <p className="text-xs text-slate-500">Đề đã xuất bản: chỉ sửa tiêu đề và lùi giờ đóng.</p>}
+        {!draft && !locked && <p className="text-xs text-slate-500">Đề đã xuất bản: chỉ sửa tiêu đề và lùi giờ đóng (hạn chót).</p>}
       </CardHeader>
       <CardContent>
         <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); setErrors([]); save.mutate(); }}>
@@ -203,18 +203,24 @@ function SettingsCard({ exam, onSaved }: { exam: ExamDetail; onSaved: (d: ExamDe
           <Field label="Tiêu đề"><Input value={s.title} disabled={locked} onChange={(e) => setS({ ...s, title: e.target.value })} /></Field>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Loại">
-              <Select value={s.type} disabled={!draft} onChange={(e) => setS({ ...s, type: e.target.value as 'EXAM' | 'QUIZ', antiCheat: e.target.value === 'EXAM' ? true : s.antiCheat })}>
-                <option value="QUIZ">Bài kiểm tra</option>
-                <option value="EXAM">Bài thi</option>
+              <Select value={s.type} disabled={!draft} onChange={(e) => setS(e.target.value === 'EXAM'
+                ? { ...s, type: 'EXAM', antiCheat: true, maxAttempts: 1 }
+                : { ...s, type: 'QUIZ', openAt: '', maxAttempts: null, showScoreImmediately: true })}>
+                <option value="QUIZ">Bài tập</option>
+                <option value="EXAM">Bài kiểm tra</option>
               </Select>
             </Field>
             <Field label="Thời lượng (phút)"><Input type="number" min={1} max={600} disabled={!draft} value={s.durationMinutes} onChange={(e) => setS({ ...s, durationMinutes: Number(e.target.value) })} /></Field>
           </div>
-          <Field label={`Giờ mở${isExam ? '' : ' (không bắt buộc)'}`}><Input type="datetime-local" disabled={!draft} value={s.openAt} onChange={(e) => setS({ ...s, openAt: e.target.value })} /></Field>
-          <Field label={`Giờ đóng${isExam ? '' : ' (không bắt buộc)'}`} hint="Giờ Việt Nam (UTC+7)"><Input type="datetime-local" disabled={locked} value={s.closeAt} onChange={(e) => setS({ ...s, closeAt: e.target.value })} /></Field>
+          {isExam ? (
+            <Field label="Giờ mở"><Input type="datetime-local" disabled={!draft} value={s.openAt} onChange={(e) => setS({ ...s, openAt: e.target.value })} /></Field>
+          ) : (
+            <p className="rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-800">Bài tập mở ngay khi xuất bản, không cần giờ mở.</p>
+          )}
+          <Field label={isExam ? 'Giờ đóng' : 'Hạn chót (không bắt buộc)'} hint="Giờ Việt Nam (UTC+7)"><Input type="datetime-local" disabled={locked} value={s.closeAt} onChange={(e) => setS({ ...s, closeAt: e.target.value })} /></Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Số lần làm" hint={isExam ? 'Bài thi chỉ 1 lần' : undefined}>
-              <Input type="number" min={1} max={20} disabled={!draft || isExam} value={isExam ? 1 : s.maxAttempts} onChange={(e) => setS({ ...s, maxAttempts: Number(e.target.value) })} />
+            <Field label="Số lần làm" hint={isExam ? 'Bài kiểm tra chỉ 1 lần' : 'Từ 1 đến 20'}>
+              <Input type="number" min={1} max={20} disabled={!draft || isExam || s.maxAttempts === null} value={isExam ? 1 : (s.maxAttempts ?? '')} placeholder="Không giới hạn" onChange={(e) => setS({ ...s, maxAttempts: Number(e.target.value) })} />
             </Field>
             <Field label="Cách tính điểm">
               <Select disabled={!draft || isExam} value={s.scoringMethod} onChange={(e) => setS({ ...s, scoringMethod: e.target.value as typeof s.scoringMethod })}>
@@ -224,6 +230,7 @@ function SettingsCard({ exam, onSaved }: { exam: ExamDetail; onSaved: (d: ExamDe
               </Select>
             </Field>
           </div>
+          {!isExam && <Checkbox label="Không giới hạn số lần làm" disabled={!draft} checked={s.maxAttempts === null} onChange={(v) => setS({ ...s, maxAttempts: v ? null : 3 })} />}
           <Field label="Làm tròn điểm">
             <Select disabled={!draft} value={String(s.roundingStep)} onChange={(e) => setS({ ...s, roundingStep: Number(e.target.value) })}>
               <option value="0.1">0,1</option>

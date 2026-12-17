@@ -1,0 +1,23 @@
+# Implementation Plan – Bài tập và bài kiểm tra
+
+- [x] 1. Cập nhật `requirements.md` (Yêu cầu 11), steering `business-rules.md` (BR-34, BR-35, BR-36, xếp loại) và `product.md`
+  - _Requirements: 1.1, 2.1, 3.1, 5.2_
+- [x] 2. Migration `maxAttempts` cho phép rỗng (rỗng = không giới hạn), giữ nguyên dữ liệu cũ
+  - _Requirements: 2.3, 6.1_
+- [x] 3. Hàm thuần và unit test
+  - [x] 3.1 `normalizeExamSettings`: bài tập bỏ giờ mở, mặc định không giới hạn, hiện điểm ngay; kiểm tra 1–20 hoặc không giới hạn
+    - _Requirements: 2.3, 2.4, 2.7, 4.1, 4.2, 6.3_
+  - [x] 3.2 `statusAfterPublish`: bài tập mở ngay; `joinCheck` với không giới hạn
+    - _Requirements: 2.1, 2.5, 6.2_
+  - [x] 3.3 `resultVisibility`: đáp án sau mỗi lượt của bài tập không giới hạn
+    - _Requirements: 3.1, 3.2_
+  - [x] 3.4 `canExportReports`, `gradeBand`, `scoreSummary`
+    - _Requirements: 5.2, 5.3, 5.5_
+- [x] 4. Service: xuất bản bài tập xóa giờ mở; route `GET /exams/:id/reports/scores` và `/reports/stats`; giữ `/exams/:id/export`
+  - _Requirements: 2.1, 5.1, 5.2, 5.4, 5.5, 5.6, 5.7, 6.3_
+- [x] 5. E2E: bài tập mở ngay, làm quá 2 lần khi không giới hạn, đáp án sau mỗi lượt; bài kiểm tra chặn tải file khi chưa kết thúc, tải được sau khi đóng
+  - _Requirements: 2.1, 2.3, 3.1, 5.2, 5.3_
+- [x] 6. Giao diện: tên hai loại, ẩn giờ mở với bài tập, ô "Không giới hạn", trang vào thi, kết quả học sinh, hai nút tải ở trang kết quả
+  - _Requirements: 1.1, 1.2, 1.3, 2.3, 2.5, 5.1, 5.2_
+- [x] 7. Cập nhật design các spec liên quan và chạy thử trên trình duyệt
+  - _Requirements: 1.1, 5.1_

@@ -4,7 +4,7 @@
 Hiện thực **Yêu cầu 3 – Tạo đề** của Spec 3: cài đặt đề, chọn câu bằng tay hoặc bốc ngẫu nhiên theo mức độ, đặt điểm và xem trước. Nguồn: #[[file:requirements.md]]
 
 ## Glossary
-- **Đề (Exam)**: một bài thi (`EXAM`) hoặc bài kiểm tra (`QUIZ`).
+- **Đề (Exam)**: một bài kiểm tra (`EXAM`) hoặc bài tập (`QUIZ`).
 - **Câu trong đề (ExamQuestion)**: liên kết đề ↔ câu hỏi Neo4j, có thứ tự và điểm.
 
 ## Requirements
@@ -14,7 +14,7 @@ Hiện thực **Yêu cầu 3 – Tạo đề** của Spec 3: cài đặt đề, 
 
 #### Acceptance Criteria
 1. THE Hệ thống SHALL cho đặt tiêu đề, kiểu (thi/kiểm tra), thời lượng (phút), giờ mở, giờ đóng, số lần làm, cách lấy điểm (cao nhất, lần cuối, trung bình), bước làm tròn (0,1; 0,25; 0,5), trộn câu, trộn đáp án, xem đáp án, xem điểm ngay, chống gian lận và cách xử lý khi vượt ngưỡng (tự nộp hoặc chỉ ghi nhận). (FR-09)
-2. WHERE kiểu là bài thi THE Hệ thống SHALL bắt buộc giờ mở và giờ đóng, đặt cố định 1 lần làm và mặc định bật chống gian lận. (BR-11)
+2. WHERE kiểu là bài kiểm tra THE Hệ thống SHALL bắt buộc giờ mở và giờ đóng, đặt cố định 1 lần làm và mặc định bật chống gian lận. (BR-11)
 3. IF giờ đóng không sau giờ mở, hoặc thời lượng ≤ 0, hoặc số lần làm < 1 THEN THE Hệ thống SHALL từ chối lưu và chỉ ra trường lỗi.
 4. THE Hệ thống SHALL chỉ cho sửa toàn bộ cài đặt khi đề ở trạng thái Nháp (đề đã xuất bản theo spec exam-lifecycle).
 

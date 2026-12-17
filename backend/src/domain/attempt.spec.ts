@@ -67,6 +67,10 @@ describe('joinCheck (FR-17, BR-09, BR-11, BR-12)', () => {
   it('BR-11: no attempts left', () => {
     expect(joinCheck(exam, now, { attemptsUsed: 1, hasInProgress: false })).toEqual({ ok: false, error: 'NO_ATTEMPTS_LEFT' });
   });
+  it('FR-38: Bài tập with unlimited attempts never runs out', () => {
+    const quiz = { ...exam, type: 'QUIZ' as const, maxAttempts: null, openAt: null, closeAt: null };
+    expect(joinCheck(quiz, now, { attemptsUsed: 25, hasInProgress: false })).toMatchObject({ ok: true, attemptsLeft: null });
+  });
   it('BR-12: resumes the attempt in progress', () => {
     expect(joinCheck(exam, now, { attemptsUsed: 1, hasInProgress: true })).toMatchObject({ ok: true, resume: true });
   });

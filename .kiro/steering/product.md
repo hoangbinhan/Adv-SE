@@ -15,7 +15,7 @@ inclusion: always
 | Vai trò | Được làm | Không được làm |
 |---|---|---|
 | ADMIN | Tạo tài khoản giáo viên, khóa/mở khóa, đặt lại mật khẩu, đổi vai trò | Sửa điểm, sửa câu hỏi (NFR-04) |
-| TEACHER | Quản lý câu hỏi của mình, tạo và quản lý đề của mình, xem kết quả đề của mình | Xem bài thi/đề của giáo viên khác |
+| TEACHER | Quản lý câu hỏi của mình, tạo và quản lý đề của mình, xem kết quả đề của mình | Xem đề của giáo viên khác |
 | STUDENT | Đăng ký, vào thi bằng mã, làm bài, xem lịch sử và kết quả khi được phép | Thấy đáp án đúng khi đang làm |
 | Hệ thống | Chuyển trạng thái theo giờ, tự nộp khi hết giờ, chấm điểm | – |
 
@@ -23,7 +23,7 @@ inclusion: always
 - **Câu hỏi**: hai loại `SINGLE_CHOICE` (4 phương án, đúng 1) và `TRUE_FALSE` (một mệnh đề, đáp án Đúng hoặc Sai).
 - **Mức độ nhận thức**: dữ liệu gốc (Neo4j) có 4 mức: Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao. requirements.md chỉ nêu 3 mức; hệ thống hỗ trợ cả 4 (quyết định thiết kế D-01).
 - **Chương**: ánh xạ tới `Topic` (chủ đề) trong chương trình Tin học 12; có thể lọc thêm theo `Lesson` (bài).
-- **Bài thi (EXAM)** và **bài kiểm tra (QUIZ)**: cùng một thực thể `Exam`, khác nhau ở ràng buộc BR-11.
+- **Bài tập (mã `QUIZ`)** và **bài kiểm tra (mã `EXAM`)**: cùng một thực thể `Exam`. Bài tập mở ngay khi xuất bản, làm nhiều lần (BR-34, BR-35). Bài kiểm tra làm 1 lần trong giờ quy định (BR-11), kết thúc thì có file báo cáo điểm và file thống kê điểm (BR-36). Mã nội bộ giữ nguyên để dữ liệu cũ dùng tiếp.
 - **Trạng thái đề** (một chiều, BR-09): `DRAFT` (Nháp) → `SCHEDULED` (Chờ mở) → `OPEN` (Đang mở) → `CLOSED` (Đã đóng) → `PUBLISHED` (Đã công bố). Cờ `archived` là lưu trữ.
 - **Lượt làm (Attempt)**: `IN_PROGRESS` (Đang làm) → `SUBMITTED` (Đã nộp) → `GRADED` (Đã chấm).
 

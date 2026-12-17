@@ -23,9 +23,10 @@ export function nextExamStatus(exam: ExamTiming, now: Date): ExamStatus {
   return next;
 }
 
-/** BR-09: status right after publishing a DRAFT. A QUIZ without times goes straight to OPEN. */
+/** BR-09, BR-34: status right after publishing a DRAFT. A QUIZ (bài tập) ignores openAt and opens at once. */
 export function statusAfterPublish(exam: Omit<ExamTiming, 'status'>, now: Date): ExamStatus {
-  return nextExamStatus({ ...exam, status: 'SCHEDULED' }, now);
+  const openAt = exam.type === 'QUIZ' ? null : exam.openAt;
+  return nextExamStatus({ ...exam, openAt, status: 'SCHEDULED' }, now);
 }
 
 /** BR-05 + timing sanity before publishing. */

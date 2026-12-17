@@ -15,6 +15,9 @@ describe('exam status machine (BR-09)', () => {
   it('BR-09: QUIZ without times opens immediately', () => {
     expect(statusAfterPublish({ type: 'QUIZ', openAt: null, closeAt: null }, t('2026-12-20T00:00:00Z'))).toBe('OPEN');
   });
+  it('BR-34: Bài tập (QUIZ) opens at publish even if it has an open time', () => {
+    expect(statusAfterPublish({ type: 'QUIZ', openAt: open, closeAt: close }, t('2026-12-20T00:00:00Z'))).toBe('OPEN');
+  });
   it('BR-09: moves SCHEDULED → OPEN → CLOSED by time', () => {
     const e = { type: 'EXAM' as const, openAt: open, closeAt: close };
     expect(nextExamStatus({ ...e, status: 'SCHEDULED' }, t('2026-12-20T01:00:00Z'))).toBe('OPEN');

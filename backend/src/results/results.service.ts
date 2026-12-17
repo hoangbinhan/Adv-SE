@@ -1,12 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { Attempt, Exam } from '@prisma/client';
 import ExcelJS from 'exceljs';
-import { buildStats, canPublishResults, officialScore, resultVisibility } from '../domain';
+import {
+  buildStats, canExportReports, canPublishResults, EXAM_TYPE_LABEL, GRADE_BANDS, gradeBand, officialScore, PASS_MARK, resultVisibility,
+  scoreSummary,
+} from '../domain';
 import { AppError, Errors } from '../common/errors';
 import { formatVN, num } from '../common/util';
 import { ExamsService } from '../exams/exams.service';
 import { SnapshotOption } from '../grading/grading.service';
 import { PrismaService } from '../prisma/prisma.service';
+
+const LEVEL_VN: Record<string, string> = { NB: 'Nhận biết', TH: 'Thông hiểu', VD: 'Vận dụng', VDC: 'Vận dụng cao' };
 
 const REASON_VN: Record<string, string> = {
   MANUAL: 'Tự nộp',
@@ -206,23 +211,132 @@ export class ResultsService {
     };
   }
 
-  /** FR-32: score sheet as .xlsx */
-  async export(examId: string, teacherId: string) {
+  /** BR-36: the export guard shared by both report files. */
+  private async exportable(examId: string, teacherId: string) {
     const exam = await this.exams.owned(examId, teacherId);
-    const { students } = await this.officialByStudent(exam);
-    const wb = new ExcelJS.Workbook();
-    const ws = wb.addWorksheet('Bang diem');
-    ws.addRow([exam.title]).font = { bold: true, size: 14 };
-    ws.addRow([`Mã đề: ${exam.code ?? ''}`]);
+    const check = canExportReports(exam);
+    if (!check.ok) throw new AppError(check.code!, check.message!, 409);
+    return exam;
+  }
+
+  private sheetHeader(ws: ExcelJS.Worksheet, exam: Exam, title: string) {
+    ws.addRow([title]).font = { bold: true, size: 14 };
+    ws.addRow([exam.title]).font = { bold: true };
+    const rows: [string, string][] = [
+      ['Loại', EXAM_TYPE_LABEL[exam.type]],
+      ['Mã đề', exam.code ?? ''],
+      ['Giờ mở', exam.openAt ? formatVN(exam.openAt) : exam.publishedAt ? `${formatVN(exam.publishedAt)} (khi xuất bản)` : ''],
+      ['Giờ đóng', exam.closeAt ? formatVN(exam.closeAt) : 'Không đặt'],
+      ['Thời lượng', `${exam.durationMinutes} phút`],
+      ['Ngày xuất', formatVN(new Date())],
+    ];
+    for (const r of rows) ws.addRow(r).getCell(1).font = { bold: true };
     ws.addRow([]);
-    ws.addRow(['STT', 'Tên đăng nhập', 'Họ tên', 'Số lượt', 'Nộp lần cuối', 'Điểm']).font = { bold: true };
-    students
-      .sort((a, b) => a.student.username.localeCompare(b.student.username))
-      .forEach((s, i) =>
-        ws.addRow([i + 1, s.student.username, s.student.fullName, s.attemptCount, s.lastSubmittedAt ? formatVN(s.lastSubmittedAt) : '', s.official]),
+  }
+
+  private static headerRow(row: ExcelJS.Row) {
+    row.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+    row.eachCell((c) => (c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF4338CA' } }));
+  }
+
+  private static file(kind: string, exam: Exam) {
+    return `${kind}-${exam.code ?? exam.id.slice(0, 6)}.xlsx`;
+  }
+
+  /** FR-39: file báo cáo điểm, one row per student who has a graded attempt. */
+  async scoreReport(examId: string, teacherId: string) {
+    const exam = await this.exportable(examId, teacherId);
+    const { attempts, students } = await this.officialByStudent(exam);
+    const blurs = await this.prisma.attempt.groupBy({ by: ['studentId'], where: { examId }, _sum: { blurCount: true } });
+    const blurBy = new Map(blurs.map((b) => [b.studentId, b._sum.blurCount ?? 0]));
+    const memberships = await this.prisma.classMember.findMany({
+      where: { studentId: { in: students.map((s) => s.student.id) }, classroom: { teacherId } },
+      select: { studentId: true, classroom: { select: { name: true } } },
+    });
+    const classesBy = new Map<string, string[]>();
+    for (const m of memberships) classesBy.set(m.studentId, [...(classesBy.get(m.studentId) ?? []), m.classroom.name]);
+    const lastBy = new Map<string, (typeof attempts)[number]>();
+    for (const a of attempts) lastBy.set(a.studentId, a); // attempts are ordered by attemptNo
+
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet('Bao cao diem');
+    this.sheetHeader(ws, exam, 'BÁO CÁO ĐIỂM');
+    if (!students.length) {
+      ws.addRow(['Chưa có bài nộp']).font = { italic: true };
+    } else {
+      ResultsService.headerRow(
+        ws.addRow(['STT', 'Tên đăng nhập', 'Họ tên', 'Lớp', 'Số lượt', 'Nộp lần cuối', 'Lý do nộp', 'Rời màn hình', 'Điểm', 'Xếp loại']),
       );
-    ws.columns.forEach((c, i) => (c.width = [6, 18, 28, 10, 20, 8][i]));
-    return { filename: `bang-diem-${exam.code ?? exam.id.slice(0, 6)}.xlsx`, buffer: Buffer.from(await wb.xlsx.writeBuffer()) };
+      students
+        .sort((a, b) => a.student.username.localeCompare(b.student.username))
+        .forEach((s, i) => {
+          const last = lastBy.get(s.student.id);
+          ws.addRow([
+            i + 1,
+            s.student.username,
+            s.student.fullName,
+            (classesBy.get(s.student.id) ?? []).sort((a, b) => a.localeCompare(b, 'vi')).join(', '),
+            s.attemptCount,
+            s.lastSubmittedAt ? formatVN(s.lastSubmittedAt) : '',
+            ResultsService.reasonVN(last?.submitReason ?? null),
+            blurBy.get(s.student.id) ?? 0,
+            s.official,
+            gradeBand(s.official),
+          ]);
+        });
+    }
+    ws.columns.forEach((c, i) => (c.width = [14, 18, 26, 18, 9, 18, 20, 13, 8, 12][i]));
+    return { filename: ResultsService.file('bao-cao-diem', exam), buffer: Buffer.from(await wb.xlsx.writeBuffer()) };
+  }
+
+  /** FR-39: file thống kê điểm. */
+  async statsReport(examId: string, teacherId: string) {
+    const exam = await this.exportable(examId, teacherId);
+    const stats = await this.stats(examId, teacherId);
+    const { students } = await this.officialByStudent(exam);
+    const sum = scoreSummary(students.map((s) => s.official));
+    const fmt = (x: number | null) => (x === null ? '' : x);
+
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet('Thong ke diem');
+    this.sheetHeader(ws, exam, 'THỐNG KÊ ĐIỂM');
+    if (!sum.count) {
+      ws.addRow(['Chưa có bài nộp']).font = { italic: true };
+    } else {
+      ResultsService.headerRow(ws.addRow(['Chỉ số', 'Giá trị']));
+      ws.addRow(['Số bài nộp', sum.count]);
+      ws.addRow(['Điểm trung bình', fmt(sum.average)]);
+      ws.addRow(['Trung vị', fmt(sum.median)]);
+      ws.addRow(['Độ lệch chuẩn', fmt(sum.stdDev)]);
+      ws.addRow(['Cao nhất', fmt(sum.highest)]);
+      ws.addRow(['Thấp nhất', fmt(sum.lowest)]);
+      ws.addRow([`Đạt (≥ ${PASS_MARK})`, `${sum.passCount} (${String(sum.passRate).replace('.', ',')}%)`]);
+      ws.addRow([]);
+
+      ResultsService.headerRow(ws.addRow(['Khoảng điểm', 'Số bài', 'Tỉ lệ (%)']));
+      const first = ws.rowCount + 1;
+      stats.histogram.forEach((count, i) =>
+        ws.addRow([i === 9 ? '9 – 10' : `${i} – dưới ${i + 1}`, count, Math.round((count / sum.count) * 1000) / 10]),
+      );
+      ws.addConditionalFormatting({
+        ref: `B${first}:B${ws.rowCount}`,
+        rules: [{ type: 'dataBar', priority: 1, cfvo: [{ type: 'min' }, { type: 'max' }], color: { argb: 'FF6366F1' } } as ExcelJS.ConditionalFormattingRule],
+      });
+      ws.addRow([]);
+
+      ResultsService.headerRow(ws.addRow(['Xếp loại', 'Số học sinh', 'Tỉ lệ (%)']));
+      for (const b of GRADE_BANDS) ws.addRow([b, sum.bands[b], Math.round((sum.bands[b] / sum.count) * 1000) / 10]);
+    }
+    ws.columns.forEach((c, i) => (c.width = [24, 18, 12][i]));
+
+    const wq = wb.addWorksheet('Theo cau hoi');
+    ResultsService.headerRow(wq.addRow(['Câu', 'Mức độ', 'Nội dung', 'Số lượt đúng', 'Tổng lượt', 'Tỉ lệ đúng (%)']));
+    for (const q of stats.questions) {
+      const text = (q.content ?? '').replace(/\s+/g, ' ').trim();
+      wq.addRow([q.position, LEVEL_VN[q.levelId ?? ''] ?? q.levelId ?? '', text.length > 120 ? `${text.slice(0, 117)}…` : text, q.correct, q.total, q.rate]);
+    }
+    wq.columns.forEach((c, i) => (c.width = [6, 14, 70, 13, 10, 14][i]));
+    return { filename: ResultsService.file('thong-ke-diem', exam), buffer: Buffer.from(await wb.xlsx.writeBuffer()) };
   }
 
   static reasonVN(reason: string | null) {
